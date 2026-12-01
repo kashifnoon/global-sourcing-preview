@@ -98,6 +98,28 @@
 .x-name{width:100%;box-sizing:border-box;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:400 15px "Geist",sans-serif}
 .x-name::placeholder{color:rgba(255,255,255,.5)}
 .x-name:focus,.x-chip:focus-visible,.x-ib:focus-visible,.x-send:focus-visible,.x-sbox:focus-visible{outline:2px solid #A3E635;outline-offset:2px}
+.x-sbox{width:auto!important;height:58px!important;border-radius:999px!important;padding:0 8px 0 18px;gap:10px;display:flex!important;align-items:center;font:600 15px "Geist",sans-serif;color:#fff!important;background:rgba(11,31,20,.88)!important;border:1px solid rgba(163,230,53,.55)!important;box-shadow:0 0 0 0 rgba(163,230,53,.5),0 14px 40px rgba(0,0,0,.45)!important;animation:x-glowp 2.4s ease-out infinite}
+.x-sbox svg{color:#A3E635;width:26px!important;height:26px!important}
+.x-sbox .x-cnt{position:static!important;margin-left:-4px}
+.x-sbox .x-go{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:999px;background:#25D366;color:#06210f;font:700 14px "Geist",sans-serif}
+.x-sbox .x-go svg{color:#06210f;width:18px!important;height:18px!important}
+@keyframes x-glowp{0%{box-shadow:0 0 0 0 rgba(163,230,53,.45),0 14px 40px rgba(0,0,0,.45)}70%{box-shadow:0 0 0 16px rgba(163,230,53,0),0 14px 40px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0),0 14px 40px rgba(0,0,0,.45)}}
+.x-tip{position:fixed;left:20px;bottom:90px;z-index:61;max-width:260px;padding:12px 14px;border-radius:16px;background:#fff;color:#0B1F14;font:500 14px/1.35 "Geist",sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.4);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;pointer-events:none}
+.x-tip.on{opacity:1;transform:none}
+.x-tip::after{content:"";position:absolute;left:28px;bottom:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg)}
+.x-flow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 0 18px;padding:14px 12px;border-radius:18px;background:rgba(255,255,255,.04)}
+.x-flow .st{flex:0 0 auto;display:grid;justify-items:center;gap:6px;font:500 11.5px "Geist",sans-serif;color:rgba(255,255,255,.75);text-align:center;width:72px}
+.x-flow .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(163,230,53,.12);color:#A3E635;animation:x-stp 3s ease-in-out infinite}
+.x-flow .st:nth-child(3) .ic{animation-delay:1s}.x-flow .st:nth-child(5) .ic{animation-delay:2s;background:#25D366;color:#06210f}
+.x-flow .ic svg{width:24px;height:24px}
+.x-flow .ln{flex:1;height:2px;position:relative;background:rgba(163,230,53,.18);border-radius:2px;overflow:hidden;margin-bottom:20px}
+.x-flow .ln::after{content:"";position:absolute;top:-1px;left:-30%;width:30%;height:4px;border-radius:2px;background:#A3E635;box-shadow:0 0 10px #A3E635;animation:x-run 1.5s linear infinite}
+.x-flow .ln:nth-of-type(4)::after{animation-delay:.75s}
+@keyframes x-run{to{left:100%}}
+@keyframes x-stp{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}}
+@media (max-width:760px){.x-sbox{left:12px!important;bottom:14px!important;height:54px!important}.x-tip{left:12px;bottom:80px}}
+@media (prefers-reduced-motion:reduce){.x-sbox,.x-flow .ic,.x-flow .ln::after{animation:none}}
+.x-grab:focus:not(:focus-visible){outline:none}
 .x-send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:24px;border:0;border-radius:999px;background:#25D366;color:#06210f;font:600 17px "Geist",sans-serif;cursor:pointer}
 .x-send svg{width:22px;height:22px}
 `;
@@ -220,7 +242,10 @@
     // Sourcing box
     var cart = []; // {i, qty}
     var q = 0, store = -1;
-    var boxBtn = el("button", "x-sbox", BOX_SVG + '<span class="x-cnt">0</span>');
+    var boxBtn = el("button", "x-sbox", BOX_SVG + '<span>My box</span><span class="x-cnt">0</span><span class="x-go">' + WA_SVG + 'Order</span>');
+    var tip = el("div", "x-tip", "Added to your box. Tap here to send your order on WhatsApp.");
+    tip.setAttribute("aria-hidden", "true"); document.body.appendChild(tip);
+    var tipDone = false;
     boxBtn.type = "button";
     boxBtn.setAttribute("aria-label", "Open sourcing box");
     boxBtn.setAttribute("aria-haspopup", "dialog");
@@ -233,7 +258,9 @@
     sheet.setAttribute("aria-label", "Your sourcing box");
     sheet.innerHTML =
       '<button type="button" class="x-grab" aria-label="Close sourcing box"></button>' +
-      '<h3>Your sourcing box</h3><ul class="x-list"></ul>' +
+      '<h3>Your sourcing box</h3>' +
+      '<div class="x-flow" aria-label="Pick products, they go in your box, then send the order on WhatsApp"><div class="st"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Pick products</div><span class="ln"></span><div class="st"><span class="ic">' + BOX_SVG + '</span>Your box</div><span class="ln"></span><div class="st"><span class="ic">' + WA_SVG + '</span>Order on WhatsApp</div></div>' +
+      '<ul class="x-list"></ul>' +
       '<p class="x-lbl">What do you want to ask?</p><div class="x-chips x-qs" role="radiogroup" aria-label="Question">' +
       QUESTIONS.map(function (t, k) { return '<button type="button" class="x-chip" role="radio" data-k="' + k + '" aria-checked="' + (k === 0) + '">' + t + "</button>"; }).join("") +
       '</div><p class="x-lbl">Your name <small>(optional)</small></p><input class="x-name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name">' +
@@ -321,6 +348,7 @@
       update(false);
       fly(it);
       setTimeout(function () { update(true); }, reduce ? 0 : (first ? 640 : 600));
+      if (!tipDone) { tipDone = true; setTimeout(function () { tip.classList.add("on"); }, 700); setTimeout(function () { tip.classList.remove("on"); }, 5200); }
     }
 
     function chipGroup(sel, cb) {
@@ -351,7 +379,7 @@
       sheet.inert = true;
       if (lastFocus && lastFocus.focus && document.contains(lastFocus) && boxBtn.classList.contains("is-on")) lastFocus.focus();
     }
-    boxBtn.addEventListener("click", open);
+    boxBtn.addEventListener("click", function () { tip.classList.remove("on"); open(); });
     back.addEventListener("click", close);
     sheet.querySelector(".x-grab").addEventListener("click", close);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.classList.contains("is-open")) close(); });

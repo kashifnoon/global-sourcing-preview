@@ -137,7 +137,52 @@ document.addEventListener("DOMContentLoaded", function () {
     '<a href="' + waHref + '" target="_blank" rel="noopener">WhatsApp</a></nav>' +
     "<p>© 2026 Global Sourcing</p>";
   var realMain = document.querySelector("main");
+
+  // E) Big contact number: digits fall in from the sides
+  var NUM = "+92 371 3310242";
+  var ncss = document.createElement("style");
+  ncss.textContent = [
+    "#call{position:relative;overflow:hidden;padding:clamp(80px,14vh,150px) 20px clamp(70px,12vh,130px);text-align:center;perspective:1000px;background:radial-gradient(ellipse at 50% 60%,rgba(37,211,102,.14),transparent 60%)}",
+    "#call .k{font:500 12px/1 'Geist Mono',monospace;letter-spacing:.3em;color:#A3E635;margin:0 0 22px}",
+    "#call .num{display:flex;justify-content:center;flex-wrap:nowrap;gap:.02em;font:800 clamp(38px,9.5vw,150px)/1 var(--sans);letter-spacing:-.02em;color:#fff;text-decoration:none;white-space:nowrap;text-shadow:0 0 40px rgba(163,230,53,.25)}",
+    "#call .num span{display:inline-block;will-change:transform,opacity;opacity:0;transition:transform 1.1s cubic-bezier(.2,1.3,.4,1),opacity .6s ease-out}",
+    "#call .num span{flex-shrink:0}#call .num span.sp{width:.26em}","@media (max-width:760px){#call .num{font-size:9.2vw}}",
+    "#call.in .num span{opacity:1;transform:none!important}",
+    "#call .num:hover span{color:#A3E635}",
+    "#call .acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px;opacity:0;transform:translateY(16px);transition:opacity .6s 1.4s,transform .6s 1.4s}",
+    "#call.in .acts{opacity:1;transform:none}",
+    "#call .acts a{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:600 15px var(--sans);text-decoration:none}",
+    "#call .acts .w{background:#25D366;color:#06210F;box-shadow:0 10px 30px rgba(37,211,102,.3)}",
+    "#call .acts .c{color:#fff;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05)}",
+    "#call .acts svg{width:20px;height:20px}",
+    "@media (prefers-reduced-motion:reduce){#call .num span,#call .acts{transition:none;opacity:1;transform:none!important}}"
+  ].join("\n");
+  document.head.appendChild(ncss);
+  var call = document.createElement("section");
+  call.id = "call";
+  call.setAttribute("aria-label", "Call or WhatsApp us");
+  var digits = NUM.split("").map(function (ch, k) {
+    if (ch === " ") return '<span class="sp"></span>';
+    var side = k % 2 ? 1 : -1, n = NUM.length;
+    var dx = side * (40 + Math.random() * 40), dy = -(60 + Math.random() * 60), rz = side * (40 + Math.random() * 80), rx = 60 + Math.random() * 60;
+    var d = (k * 0.06).toFixed(2);
+    return '<span style="transform:translate3d(' + dx.toFixed(0) + 'vw,' + dy.toFixed(0) + 'vh,0) rotateZ(' + rz.toFixed(0) + 'deg) rotateX(' + rx.toFixed(0) + 'deg);transition-delay:' + d + 's">' + ch + "</span>";
+  }).join("");
+  call.innerHTML = '<p class="k">05 / ORDER DIRECT</p>' +
+    '<a class="num" href="tel:+923713310242" aria-label="Call +92 371 3310242">' + digits + "</a>" +
+    '<div class="acts"><a class="w" href="' + waHref + '" target="_blank" rel="noopener">' + I.whatsapp + 'WhatsApp now</a>' +
+    '<a class="c" href="tel:+923713310242"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a></div>';
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) call.classList.add("in");
+        else if (e.boundingClientRect.top > 0) call.classList.remove("in");
+      });
+    }, { threshold: 0.35 });
+    io.observe(call);
+  } else call.classList.add("in");
   if (realMain) realMain.after(foot); else document.body.appendChild(foot);
+  foot.before(call);
 
   // D) Hero scrub video
   var top = document.getElementById("top");
