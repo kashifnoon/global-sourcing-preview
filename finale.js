@@ -1,4 +1,4 @@
-const WA_CHANNEL = "#";
+const WA_CHANNEL = "https://whatsapp.com/channel/0029Vb8oRJa002T8pTwHxR1n";
 const SOCIAL = { instagram: "#", facebook: "#", tiktok: "#", youtube: "#" };
 const AD_VIDEO = "";
 const HERO_VIDEO = "";
@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "#contact h2{font-family:var(--sans);font-weight:600;font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0 auto 16px;max-width:12em;color:#fff;position:relative;z-index:2}",
     "#contact .x-sub{font:var(--type-body);color:rgba(255,255,255,.75);max-width:30em;margin:0 auto 28px;position:relative;z-index:2}",
     "#contact .x-wa{display:inline-flex;align-items:center;gap:10px;min-height:var(--tap);padding:0 26px;border-radius:var(--r-pill);background:#25D366;color:#0B1F14;font:var(--type-label);font-weight:600;text-decoration:none;position:relative;z-index:2;transition:transform var(--dur-quick) var(--ease-out)}",
+    "#contact .x-direct{margin:18px 0 0;font:var(--type-small);color:rgba(255,255,255,.6);position:relative;z-index:2}#contact .x-direct a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(163,230,53,.5);padding-bottom:1px}#contact .x-direct a:hover{color:#A3E635}",
     "#contact .x-wa:hover{transform:translateY(-2px)}",
     "#contact .x-socrow{display:flex;justify-content:center;gap:14px;margin:40px auto 0;position:relative;z-index:2}",
     "#contact .x-soc{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),color .3s,border-color .3s,box-shadow .35s;animation:x-float 6s ease-in-out infinite}",
@@ -59,6 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var loud = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 
   function soc(name, href, label) {
+    if (!href || href === "#") return "";
     return '<a class="x-soc s-' + name + '" href="' + href + '" target="_blank" rel="noopener" aria-label="' + label + '">' + I[name] + "</a>";
   }
 
@@ -71,12 +73,14 @@ document.addEventListener("DOMContentLoaded", function () {
     "<h2>New products every week.</h2>" +
     '<p class="x-sub">Join our WhatsApp channel for new arrivals and sourcing tips.</p>' +
     '<a class="x-wa" href="' + WA_CHANNEL + '" target="_blank" rel="noopener">' + I.whatsapp.replace("<svg ", '<svg width="20" height="20" ') + "Join WhatsApp channel</a>" +
+    '<p class="x-direct">Direct order? <a href="' + waHref + '" target="_blank" rel="noopener">Chat on WhatsApp</a> \u00b7 <a href="tel:+923713310242">+92 371 3310242</a></p>' +
     '<div class="x-socrow">' +
     soc("instagram", SOCIAL.instagram, "Instagram") +
     soc("facebook", SOCIAL.facebook, "Facebook") +
     soc("tiktok", SOCIAL.tiktok, "TikTok") +
     soc("youtube", SOCIAL.youtube, "YouTube") +
-    soc("whatsapp", waHref, "WhatsApp") + "</div>";
+    soc("whatsapp", waHref, "WhatsApp") +
+    '<a class="x-soc s-whatsapp" href="' + WA_CHANNEL + '" target="_blank" rel="noopener" aria-label="WhatsApp channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></a>' + "</div>";
 
   // B) Ad
   var ad = document.createElement("section");
