@@ -5,8 +5,8 @@
 #process{position:relative;height:420vh;background:#0B1F14;color:#fff;margin:0 calc(50% - 50vw);width:100vw}
 #process .x-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #process .x-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-#process .x-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(6,18,11,.8) 0%,rgba(6,18,11,.35) 30%,rgba(6,18,11,0) 55%);pointer-events:none}
-#process .x-copy{position:absolute;z-index:1;left:var(--gutter,24px);bottom:48px;max-width:420px}
+#process .x-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(6,18,11,.55) 0%,rgba(6,18,11,.15) 30%,rgba(6,18,11,0) 50%);pointer-events:none}
+#process .x-copy{position:absolute;z-index:1;left:max(24px,calc((100vw - 1240px) / 2));bottom:56px;max-width:420px}
 #process .x-eye{font:400 12px/1 "Geist Mono",monospace;letter-spacing:.12em;color:#A3E635;margin:0 0 12px}
 #process h2{font:600 clamp(28px,4vw,44px)/1.1 var(--sans,Geist,sans-serif);color:#fff;margin:0 0 24px}
 #process ol{list-style:none;margin:0;padding:0 0 0 16px;position:relative}
@@ -98,13 +98,28 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       need = true;
     }
+    // the whole frame always shows (no crop), under the nav, right-aligned; edges fade into the page
     function rect(iw, ih) {
+      var top0 = 64;
       if (mob()) {
-        var w = Math.min(W * 1.04, H * 0.46 * iw / ih), h = w * ih / iw;
-        return { x: (W - w) / 2, y: 60, w: w, h: h, band: true };
+        var w = Math.min(W, (H * 0.46) * iw / ih), h = w * ih / iw;
+        return { x: (W - w) / 2, y: top0, w: w, h: h };
       }
-      var s = Math.max(W / iw, H / ih), w2 = iw * s, h2 = ih * s;
-      return { x: (W - w2) / 2, y: (H - h2) / 2, w: w2, h: h2, band: false };
+      var s = Math.min(W / iw, (H - top0) / ih), w2 = iw * s, h2 = ih * s;
+      return { x: W - w2, y: top0 + (H - top0 - h2) / 2, w: w2, h: h2 };
+    }
+    function fade(r) {
+      function band(x0, y0, x1, y1, fx, fy, fw, fh) {
+        var g = ctx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, "rgba(11,31,20,1)"); g.addColorStop(1, "rgba(11,31,20,0)");
+        ctx.fillStyle = g; ctx.fillRect(fx, fy, fw, fh);
+      }
+      var e = r.h * 0.12;
+      band(0, r.y, 0, r.y + e, 0, r.y - 1, W, e + 1);
+      band(0, r.y + r.h, 0, r.y + r.h - e * 1.4, 0, r.y + r.h - e * 1.4, W, e * 1.4 + 1);
+      e = mob() ? r.w * 0.08 : Math.min(r.w * 0.22, 260);
+      if (r.x > 1 || mob()) band(r.x, 0, r.x + e, 0, r.x - 1, 0, e + 1, H);
+      if (r.x + r.w < W - 1 || mob()) { e = r.w * 0.08; band(r.x + r.w, 0, r.x + r.w - e, 0, r.x + r.w - e, 0, e + 1, H); }
     }
     function draw(f) {
       var a = Math.floor(f), t = f - a, b = Math.min(N - 1, a + 1);
@@ -117,23 +132,7 @@
       ctx.fillRect(0, 0, W, H);
       ctx.drawImage(A, r.x, r.y, r.w, r.h);
       if (t > 0.02 && ok[b] && b !== ia) { ctx.globalAlpha = t; ctx.drawImage(imgs[b], r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
-      if (r.band) {
-        var e = r.w * 0.12;
-        [[0, r.y, 0, r.y + r.h * 0.14, r.y - 1, r.h * 0.14 + 1, 1],
-         [0, r.y + r.h * 0.8, 0, r.y + r.h, r.y + r.h * 0.8, r.h * 0.2 + 1, 0]].forEach(function (g) {
-          var gr = ctx.createLinearGradient(g[0], g[1], g[2], g[3]);
-          gr.addColorStop(0, "rgba(11,31,20," + g[6] + ")"); gr.addColorStop(1, "rgba(11,31,20," + (1 - g[6]) + ")");
-          ctx.fillStyle = gr; ctx.fillRect(0, g[4], W, g[5]);
-        });
-        if (r.x > -e) {
-          var gl = ctx.createLinearGradient(r.x, 0, r.x + e, 0);
-          gl.addColorStop(0, "rgba(11,31,20,1)"); gl.addColorStop(1, "rgba(11,31,20,0)");
-          ctx.fillStyle = gl; ctx.fillRect(r.x - 1, r.y, e + 1, r.h);
-          var gR = ctx.createLinearGradient(r.x + r.w - e, 0, r.x + r.w, 0);
-          gR.addColorStop(0, "rgba(11,31,20,0)"); gR.addColorStop(1, "rgba(11,31,20,1)");
-          ctx.fillStyle = gR; ctx.fillRect(r.x + r.w - e, r.y, e + 1, r.h);
-        }
-      }
+      fade(r);
     }
     function progress() {
       var r = sec.getBoundingClientRect(), span = sec.offsetHeight - stage.clientHeight;

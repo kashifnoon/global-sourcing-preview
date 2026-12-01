@@ -34,18 +34,18 @@
 #products .x-pill{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(163,230,53,.3);background:transparent;color:rgba(255,255,255,.8);font:500 14px/1 inherit;font-family:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 #products .x-pill:hover{border-color:#A3E635;color:#fff}
 #products .x-pill[aria-pressed="true"]{background:#A3E635;border-color:#A3E635;color:#0B1F14}
-#products .x-field{display:grid;grid-template-columns:repeat(4,1fr);column-gap:24px;row-gap:28px;align-items:start}
-#products .x-it{display:flex;flex-direction:column;align-items:center;margin-top:var(--oy,0px);transition:opacity .38s ease,transform .38s ease}
-#products .x-it:nth-child(even){transform:translateY(36px)}
+#products .x-field{display:grid;grid-template-columns:repeat(4,1fr);column-gap:24px;row-gap:56px;align-items:start}
+#products .x-it{display:flex;flex-direction:column;align-items:center;margin-top:0;transition:opacity .38s ease,transform .38s ease}
+
 #products .x-it.x-out{opacity:0;transform:translateY(-28px) scale(.9)}
-#products .x-it:nth-child(even).x-out{transform:translateY(8px) scale(.9)}
+
 #products .x-it.x-gone{display:none}
 #products .x-bob{animation:x-bob var(--t,5s) ease-in-out var(--d,0s) infinite alternate}
 @keyframes x-bob{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
-#products .x-tilt{width:170px;height:170px;transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+#products .x-tilt{width:180px;height:180px;transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
 #products .x-tilt img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.45));transition:filter .3s,transform .3s}
 #products .x-it:hover .x-tilt img{filter:drop-shadow(0 0 22px rgba(163,230,53,.55)) drop-shadow(0 18px 18px rgba(0,0,0,.4));transform:scale(1.04)}
-#products .x-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+#products .x-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;width:100%;max-width:200px}
 #products .x-nm{font-size:14px;color:rgba(255,255,255,.9);display:block}
 #products .x-txt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
 #products .x-meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px;line-height:1.2}
@@ -60,7 +60,7 @@
   #products{padding:72px 0 96px}
   #products .x-field{grid-template-columns:repeat(2,1fr);column-gap:12px}
   #products .x-tilt{width:120px;height:120px}
-  #products .x-it:nth-child(even){transform:translateY(28px)}
+
   #products .x-nm{font-size:13px}
   #products .x-meta{font-size:11px;flex-direction:column}
   #products .x-add{width:44px;height:44px}
@@ -145,7 +145,7 @@
       p.src = srcFor(i);
       var it = el("div", "x-it");
       it.dataset.cat = p.cat;
-      it.style.setProperty("--oy", Math.round(Math.random() * 56) + "px");
+
       it.innerHTML =
         '<div class="x-bob" style="--t:' + (4 + Math.random() * 3).toFixed(2) + "s;--d:-" + (Math.random() * 6).toFixed(2) + 's">' +
         '<div class="x-tilt"><img alt="' + p.name + '" loading="lazy" decoding="async"></div></div>' +
