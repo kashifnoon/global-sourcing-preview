@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Global Sourcing — Categories</title>
+<style>
+  :root { --lime:#A3E635; --wa:#25D366; --bg0:#0B1F14; --bg1:#0F2A1A; --grey:#8FA396;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg0); color:#F2F7EE; font-family:var(--sans); }
+  html { scroll-behavior:smooth; }
+  body { -webkit-tap-highlight-color:transparent; }
+  /* nav */
+  .x-nav { position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:24px; padding:14px 24px; background:transparent; }
+  .x-brand { display:flex; align-items:center; gap:10px; font:600 13px/1 var(--mono); letter-spacing:.18em; color:#E8F5DA; text-decoration:none; margin-right:auto; min-height:44px; }
+  .x-links { display:flex; gap:22px; }
+  .x-links a { font:500 12px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:#E8F5DA; text-decoration:none; opacity:.8; min-height:44px; display:inline-flex; align-items:center; }
+  .x-links a:hover { opacity:1; color:var(--lime); }
+  .x-pill { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border-radius:999px; font:600 14px var(--sans); text-decoration:none; white-space:nowrap; }
+  .x-pill svg { width:18px; height:18px; }
+  .x-lime { background:var(--lime); color:#0B1F14; }
+  .x-green { background:var(--wa); color:#06210F; box-shadow:0 6px 24px rgba(37,211,102,.25); }
+  /* hero */
+  .x-hero { position:relative; height:100vh; min-height:520px; overflow:hidden; background:var(--bg0); }
+  .x-hero__bg { position:absolute; inset:0; background:url("hero_poster.webp") 70% center/cover no-repeat; transform:scale(1); transform-origin:50% 50%; will-change:transform; }
+  @media (max-width:759px) { .x-hero__bg { background-position:88% center; } }
+  .x-hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top right, rgba(6,18,11,.92) 0%, rgba(6,18,11,.6) 35%, rgba(6,18,11,0) 70%); pointer-events:none; }
+  .x-hero__copy { position:absolute; z-index:1; left:48px; bottom:56px; right:48px; max-width:720px; }
+  .x-hero__k { font:500 12px var(--mono); letter-spacing:.3em; color:var(--lime); }
+  .x-hero h1 { margin-top:14px; font:800 clamp(34px,4.4vw,68px)/.95 var(--sans); letter-spacing:-.03em; max-width:46vw; }
+  @media (max-width:759px) { .x-hero h1 { font-size:34px; max-width:none; } }
+  .x-hero__sub { margin-top:16px; max-width:460px; font:400 15px/1.45 var(--sans); color:#C9D6CD; }
+  .x-hero__btns { margin-top:22px; display:flex; gap:10px; flex-wrap:wrap; }
+  .x-fab { position:fixed; right:20px; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:20; width:56px; height:56px; border-radius:50%; background:var(--wa); color:#06210F; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 28px rgba(37,211,102,.35); }
+  .x-fab svg { width:28px; height:28px; }
+  @media (max-width:760px) { .x-links { display:none; } }
+  @media (max-width:640px) { .x-nav { padding:10px 16px; } .x-hero__copy { left:16px; right:16px; bottom:calc(92px + env(safe-area-inset-bottom)); } .x-hero__btns .x-pill { flex:1 1 auto; } }
+  /* categories scene, as a 100vh section */
+  #categories { position:relative; height:100vh; overflow:hidden; background: radial-gradient(ellipse at 50% 55%, var(--bg1) 0%, var(--bg0) 70%); touch-action:manipulation; }
+  #gl { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity 1.2s ease; display:block; }
+  #gl.on { opacity:1; }
+  .ui { position:absolute; z-index:5; }
+  .brand { top:22px; left:24px; display:flex; align-items:center; gap:10px; font:600 13px/1 var(--mono); letter-spacing:.18em; color:#E8F5DA; transition:opacity .5s; }
+  .wa { top:16px; right:20px; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; border-radius:999px; background:var(--wa); color:#06210F; font:600 14px var(--sans); text-decoration:none; box-shadow:0 6px 24px rgba(37,211,102,.25); }
+  .wa svg { width:18px; height:18px; }
+  .head { top:76px; left:0; right:0; text-align:center; pointer-events:none; padding:0 20px; transition:opacity .6s, transform .6s; }
+  .head .k { font:500 12px var(--mono); letter-spacing:.3em; color:var(--lime); }
+  .head h1 { margin-top:12px; font:800 clamp(26px,4.6vw,58px)/1.02 var(--sans); letter-spacing:-.02em; }
+  .head p { margin-top:12px; font:400 15px var(--sans); color:var(--grey); }
+  body.focus .head { opacity:0; transform:translateY(-12px); }
+  #load { position:absolute; left:50%; top:50%; width:160px; height:2px; margin-left:-80px; background:rgba(163,230,53,.15); overflow:hidden; border-radius:2px; transition:opacity .5s; z-index:4; }
+  #load i { display:block; height:100%; width:0; background:var(--lime); transition:width .3s; }
+  #load.done { opacity:0; }
+  .lbl { position:absolute; left:0; top:0; z-index:3; text-align:center; pointer-events:none; width:240px; margin-left:-120px; transition:opacity .4s; will-change:transform; opacity:0; }
+  .lbl b { display:block; font:600 12px var(--mono); color:var(--lime); letter-spacing:.2em; }
+  .lbl strong { display:block; margin-top:4px; font:800 17px var(--sans); letter-spacing:.02em; }
+  .lbl span { display:block; margin-top:4px; font:400 12.5px var(--sans); color:var(--grey); }
+  .ov { left:48px; bottom:48px; width:min(460px, calc(100vw - 96px)); text-align:left; opacity:0; transform:translateY(20px); pointer-events:none; transition:opacity .6s, transform .6s; }
+  body.focus .ov { opacity:1; transform:none; }
+  body.focus .ov .btns { pointer-events:auto; }
+  .ov .n { font:500 12px var(--mono); color:var(--lime); letter-spacing:.3em; }
+  .ov h2 { margin-top:6px; font:800 clamp(32px,2.9vw,40px)/1.05 var(--sans); letter-spacing:-.02em; }
+  .ov p { margin-top:8px; color:var(--grey); font-size:14px; line-height:1.4; }
+  .btns { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+  .btns a { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 16px; border-radius:999px; font:600 14px var(--sans); text-decoration:none; }
+  .b1 { background:var(--lime); color:#0B1F14; }
+  .b2 { background:var(--wa); color:#06210F; }
+  .foot { bottom:16px; left:0; right:0; text-align:center; font:400 12px var(--mono); color:#8A9E91; letter-spacing:.06em; pointer-events:none; transition:opacity .5s; }
+  body.focus .foot { opacity:0; }
+  .x-fb { position:absolute; left:50%; top:54%; transform:translate(-50%,-50%); z-index:3; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; width:min(1400px, 96vw); }
+  .x-fb figure { position:relative; text-align:center; transition:transform .9s cubic-bezier(.2,.8,.2,1), opacity .6s; }
+  .x-st { position:relative; aspect-ratio:1; }
+  .x-st img { position:absolute; object-fit:contain; transition:transform .9s cubic-bezier(.2,.8,.2,1), opacity .6s; }
+  .x-st .h { left:10%; top:4%; width:80%; height:72%; z-index:2; cursor:pointer; filter:drop-shadow(0 24px 24px rgba(0,0,0,.45)); animation:x-bob 4s ease-in-out infinite; }
+  .x-fb figure:nth-child(2) .h { animation-delay:-1s } .x-fb figure:nth-child(3) .h { animation-delay:-2s } .x-fb figure:nth-child(4) .h { animation-delay:-3s }
+  .x-st .m { width:30%; height:30%; z-index:1; opacity:.85; }
+  .x-st .m:nth-of-type(2) { left:-6%; top:30% } .x-st .m:nth-of-type(3) { right:-6%; top:30% } .x-st .m:nth-of-type(4) { left:35%; top:68% }
+  .x-ring { position:absolute; z-index:2; border:3px solid rgba(163,230,53,.6); border-radius:50%; opacity:0; pointer-events:none; transition:opacity .6s; box-shadow:0 0 22px rgba(163,230,53,.22), inset 0 0 22px rgba(163,230,53,.12); }
+  body.focus .x-ring { opacity:1; }
+  .x-gh { position:absolute; z-index:1; width:24vmin; height:24vmin; object-fit:contain; filter:blur(14px); opacity:0; pointer-events:none; transition:opacity .8s; }
+  body.focus .x-gh.on { opacity:.22; }
+  .x-fb .lbl { position:static; width:auto; margin:4px 0 0; opacity:1; transform:none !important; }
+  .x-st .h:hover { filter:drop-shadow(0 0 22px rgba(163,230,53,.35)) drop-shadow(0 24px 24px rgba(0,0,0,.45)); }
+  body.focus .x-fb figure { opacity:0; transform:scale(.85); pointer-events:none; }
+  body.focus .x-fb figure.on { opacity:1; pointer-events:auto; z-index:2; }
+  body.focus .x-fb figure.on .lbl { opacity:0; }
+  @keyframes x-bob { 50% { transform:translateY(-6px) rotate(-1deg); } }
+  @media (max-width:760px), (orientation:portrait) { .x-fb { grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; width:min(560px, 94vw); top:57%; } }
+  @media (prefers-reduced-motion: reduce) { .x-fb img.h { animation:none; } }
+  .src { display:none; }
+  @media (max-width:640px) {
+    .brand span { font-size:12px; letter-spacing:.12em; } .wa { padding:0 14px; font-size:13px; }
+    .head { top:72px; } .head p { font-size:13px; } .lbl { width:170px; margin-left:-85px; }
+    .ov { left:16px; right:84px; width:auto; bottom:calc(16px + env(safe-area-inset-bottom)); }
+    .ov h2 { font-size:26px; } .ov p { margin-top:6px; } .btns { margin-top:12px; gap:8px; } .btns a { flex:1 1 0; min-height:44px; padding:0 12px; white-space:nowrap; }
+    .lbl strong { font-size:14px; } .lbl span { font-size:12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration:.01s !important; } }
+</style>
+</head>
+<body>
+<nav class="x-nav" aria-label="Main">
+  <a class="x-brand" href="#top">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#A3E635" stroke-width="1.6" aria-hidden="true">
+      <circle cx="13" cy="13" r="11"/><ellipse cx="13" cy="13" rx="4.8" ry="11"/><path d="M2 13h22M4 7.5h18M4 18.5h18"/>
+    </svg>
+    <span>GLOBAL SOURCING</span>
+  </a>
+  <div class="x-links">
+    <a href="#categories">Categories</a><a href="#process">Process</a><a href="#products">Products</a><a href="#contact">Contact</a>
+  </div>
+  <a class="x-pill x-green" data-wa href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<section id="top" class="x-hero">
+  <div class="x-hero__bg" id="heroBg" role="img" aria-label="Products sourced worldwide"></div>
+  <div class="x-hero__copy">
+    <p class="x-hero__k">01 / GLOBAL SOURCING</p>
+    <h1>WE SOURCE IT.<br />YOU SELL IT.</h1>
+    <p class="x-hero__sub">Products for Noon, Amazon &amp; Alibaba sellers — found, checked, packed and shipped.</p>
+    <div class="x-hero__btns">
+      <a class="x-pill x-lime" href="#categories">Explore categories →</a>
+      <a class="x-pill x-green" data-wa href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="categories">
+<canvas id="gl"></canvas>
+<div id="load"><i></i></div>
+
+<header class="ui head">
+  <div class="k">02 / CATEGORIES</div>
+  <h1>WHAT DO YOU WANT TO SOURCE?</h1>
+  <p id="sub">Hover a product. Explore its world.</p>
+</header>
+
+<div id="labels"></div>
+
+<div class="ui ov" id="ov" aria-live="polite">
+  <div class="n" id="ovn">01</div>
+  <h2 id="ovt">ELECTRONICS</h2>
+  <p id="ove">Headphones, handsfree, chargers, cables &amp; more</p>
+  <div class="btns">
+    <a class="b1" href="#">View all products →</a>
+    <a class="b2" data-wa href="#" target="_blank" rel="noopener">Ask on WhatsApp</a>
+  </div>
+</div>
+
+
+<div class="src" aria-hidden="true">
+  <img id="p_headphones" src="p_headphones.webp" alt="" /><img id="p_earbuds" src="p_earbuds.webp" alt="" /><img id="p_charger" src="p_charger.webp" alt="" /><img id="p_cable" src="p_cable.webp" alt="" />
+  <img id="p_sneaker" src="p_sneaker.webp" alt="" /><img id="p_bag" src="p_bag.webp" alt="" /><img id="p_watch" src="p_watch.webp" alt="" /><img id="p_sunglasses" src="p_sunglasses.webp" alt="" />
+  <img id="p_blender" src="p_blender.webp" alt="" /><img id="p_pan" src="p_pan.webp" alt="" /><img id="p_kettle" src="p_kettle.webp" alt="" /><img id="p_mug" src="p_mug.webp" alt="" />
+  <img id="p_serum" src="p_serum.webp" alt="" /><img id="p_lipstick" src="p_lipstick.webp" alt="" /><img id="p_cream" src="p_cream.webp" alt="" /><img id="p_perfume" src="p_perfume.webp" alt="" />
+</div>
+</section>
+
+<a class="x-fab" data-wa href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script src="three.min.js"></script>
+<script>
+const WA_NUMBER=""; function wa(t){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t)}
+document.querySelectorAll("[data-wa]").forEach((a) => (a.href = wa("Assalam o Alaikum! I want to source products.")));
+
+// hero: background scales 1.0 → 1.08 with scroll
+(() => {
+  const bg = document.getElementById("heroBg");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let tick = false;
+  const upd = () => { tick = false; const p = Math.min(1, Math.max(0, scrollY / innerHeight)); bg.style.transform = `scale(${(1 + 0.08 * p).toFixed(4)})`; };
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();
+
+// the categories scene lives in a section: pointer y is measured from its top
+const SEC = document.getElementById("categories");
+const secTop = () => SEC.getBoundingClientRect().top;
+
+(async () => {
+
+const CATS = [
+  { name: "ELECTRONICS", hero: "p_headphones", moons: ["p_earbuds", "p_charger", "p_cable"], ex: "Headphones, handsfree, chargers, cables & more" },
+  { name: "FASHION", hero: "p_sneaker", moons: ["p_bag", "p_watch", "p_sunglasses"], ex: "Shoes, bags, watches, sunglasses & more" },
+  { name: "HOME & KITCHEN", hero: "p_blender", moons: ["p_pan", "p_kettle", "p_mug"], ex: "Blenders, cookware, kettles, mugs & more" },
+  { name: "BEAUTY & HEALTH", hero: "p_serum", moons: ["p_lipstick", "p_cream", "p_perfume"], ex: "Serums, makeup, skincare, perfumes & more" },
+];
+const LIME = 0xa3e635;
+const touchDev = matchMedia("(hover: none)").matches;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile = touchDev || innerWidth < 760;
+if (touchDev) document.getElementById("sub").textContent = "Touch a product. Explore its world.";
+
+// labels (HTML, visible instantly)
+const labelsEl = document.getElementById("labels");
+CATS.forEach((c, i) => {
+  const d = document.createElement("div");
+  d.className = "lbl";
+  d.innerHTML = `<b>0${i + 1}</b><strong></strong><span></span>`;
+  d.querySelector("strong").textContent = c.name;
+  d.querySelector("span").textContent = c.ex;
+  labelsEl.appendChild(d);
+  c.label = d;
+});
+
+// renderer (falls back to an HTML/CSS version when WebGL is unavailable)
+const canvas = document.getElementById("gl");
+const hasGL = (() => {
+  try {
+    const t = document.createElement("canvas");
+    const gl = window.WebGLRenderingContext && (t.getContext("webgl2") || t.getContext("webgl"));
+    if (gl && gl.getExtension("WEBGL_lose_context")) gl.getExtension("WEBGL_lose_context").loseContext();
+    return !!gl;
+  } catch (err) { return false; }
+})();
+let renderer;
+try {
+  if (!window.THREE || !hasGL) throw new Error("no webgl");
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch (err) { fallback(); return; }
+
+// the text block's box, which the focus scene must stay clear of
+function ovBox() {
+  const ov = document.getElementById("ov"), cs = getComputedStyle(ov);
+  return { top: innerHeight - parseFloat(cs.bottom) - ov.offsetHeight, right: parseFloat(cs.left) + ov.offsetWidth };
+}
+// place the big focus scene (px extents around the hero centre) in the upper/centre area;
+// when its foot would reach the text block's rows, move it up, then right
+function placeScene(p) {
+  const W = innerWidth, H = innerHeight, T = 72, B = H - 36;
+  const cy = T + p.up + Math.max(0, (B - T - p.up - p.down) / 2);
+  const cx = W / 2;
+  const fit = cy + p.down <= B && p.rA + p.moonR <= W / 2 - 32;
+  return { cx, cy, fit };
+}
+// sizes of the focus scene in px: hero ~38% of the viewport height, ring ~66% of its width
+function focusPx(heroH, heroW, moonR) {
+  const W = innerWidth, H = innerHeight, small = W < 700, rA = Math.min((small ? 0.36 : 0.25) * W, 0.78 * (H - 110));
+  const hh = heroH / 2, dyR = 0.3 * hh, need = hh + moonR - dyR + 10;
+  const hi = Math.min(need, (small ? 0.8 : 0.6) * rA);
+  let r, P;
+  for (const rB of [hi, Math.max(0.3 * rA, hi * 0.7)]) {
+    P = { up: Math.max(hh + 8, rB - dyR + moonR), down: dyR + rB + moonR, ringDy: dyR, rA, rB, moonR, hh, hw: heroW / 2 };
+    r = placeScene(P);
+    if (r.fit) break;
+  }
+  return { r, P };
+}
+
+// shared focus behaviour (3D and fallback)
+function makeCtl(api) {
+  let focus = -1, t = 0;
+  const ovn = document.getElementById("ovn"), ovt = document.getElementById("ovt"), ove = document.getElementById("ove");
+  const inBtns = (el) => el && el.closest && el.closest("#ov .btns");
+  const cancel = () => { clearTimeout(t); t = 0; };
+  const later = () => { if (!t) t = setTimeout(() => { t = 0; set(-1); }, 200); };
+  function set(i) {
+    cancel();
+    if (focus === i) return;
+    focus = i;
+    if (i >= 0) { ovn.textContent = "0" + (i + 1); ovt.textContent = CATS[i].name; ove.textContent = CATS[i].ex; }
+    document.body.classList.toggle("focus", i >= 0);
+    api.apply(i);
+  }
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    if (focus < 0) { const i = api.pickAny(e); if (i >= 0) set(i); return; }
+    // open while the cursor is inside the ring (+40px), on the product, on the buttons, or while it flies in
+    if (inBtns(e.target) || api.overFocused(e, focus) || api.inRing(e.clientX, e.clientY - secTop(), focus) || !api.settled(focus)) { cancel(); return; }
+    later();
+  });
+  document.documentElement.addEventListener("mouseleave", () => { if (focus >= 0) { cancel(); later(); } });
+  addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch") return;
+    if (inBtns(e.target)) return;
+    if (focus >= 0) { set(-1); return; }
+    const i = api.pickAny(e);
+    if (i >= 0) set(i);
+  });
+  addEventListener("wheel", () => { if (focus >= 0) set(-1); }, { passive: true });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") set(-1); });
+  return { get focus() { return focus; } };
+}
+
+function fallback() {
+  canvas.remove();
+  document.getElementById("load").classList.add("done");
+  const grid = document.createElement("div"); grid.className = "x-fb";
+  const ring = document.createElement("div"); ring.className = "x-ring";
+  const heroes = [], ghostSets = [];
+  let ringE = null, openedAt = 0;
+  const figs = CATS.map((c, i) => {
+    const f = document.createElement("figure");
+    const st = document.createElement("div"); st.className = "x-st";
+    const h = document.getElementById(c.hero).cloneNode(); h.removeAttribute("id"); h.className = "h"; h.alt = c.name; h.dataset.i = i; st.appendChild(h);
+    ghostSets.push(c.moons.map((m) => {
+      const im = document.getElementById(m).cloneNode(); im.removeAttribute("id"); im.className = "m"; st.appendChild(im);
+      const gh = im.cloneNode(); gh.className = "x-gh"; SEC.appendChild(gh); return gh;
+    }));
+    f.append(st, c.label); heroes.push(h);
+    grid.appendChild(f); return f;
+  });
+  const IDLE = [[-0.41, 0.05], [0.41, 0.05], [0, 0.43]];
+  const api = {
+    pickAny: (e) => { const h = e.target && e.target.closest && e.target.closest(".x-st .h"); return h ? +h.dataset.i : -1; },
+    overFocused: (e, i) => e.target === heroes[i],
+    inRing: (x, y) => !!ringE && ((x - ringE.x) / (ringE.a + 40)) ** 2 + ((y - ringE.y) / (ringE.b + 40)) ** 2 <= 1,
+    settled: () => performance.now() - openedAt > 900,
+    apply: (i) => {
+      figs.forEach((f, j) => {
+        f.classList.toggle("on", j === i);
+        ghostSets[j].forEach((gh) => gh.classList.toggle("on", j === i));
+        if (j !== i) { f.style.transform = ""; f.querySelectorAll(".m").forEach((m) => (m.style.transform = "")); }
+      });
+      if (i < 0) { ringE = null; return; }
+      const W = innerWidth, H = innerHeight, f = figs[i], w = f.querySelector(".x-st").offsetWidth;
+      let k, L;
+      for (let sc = 1; sc > 0.5; sc -= 0.07) {
+        const heroPx = Math.min(0.31 * H, (W < 700 ? 0.52 : 0.34) * W) * sc;
+        k = heroPx / (0.72 * w);
+        L = focusPx(heroPx, 0.8 * w * k, 0.15 * w * k);
+        if (L.r.fit) break;
+      }
+      const { r, P } = L, g = grid.getBoundingClientRect();
+      const hx = g.left + f.offsetLeft + 0.5 * w, hy = g.top - secTop() + f.offsetTop + 0.4 * w;
+      f.style.transformOrigin = `50% ${(0.4 * w).toFixed(1)}px`;
+      f.style.transform = `translate(${(r.cx - hx).toFixed(1)}px, ${(r.cy - hy).toFixed(1)}px) scale(${k.toFixed(3)})`;
+      // moons onto the ring: left, right and front; any that meet the product sit behind it
+      const T = [[-P.rA, P.ringDy], [P.rA, P.ringDy], [0, P.ringDy + P.rB]];
+      f.querySelectorAll(".m").forEach((m, j) => {
+        m.style.transform = `translate(${(T[j][0] / k - IDLE[j][0] * w).toFixed(1)}px, ${(T[j][1] / k - IDLE[j][1] * w).toFixed(1)}px)`;
+      });
+      ringE = { x: r.cx, y: r.cy + P.ringDy, a: P.rA, b: P.rB };
+      ring.style.cssText = `left:${(r.cx - P.rA).toFixed(1)}px;top:${(ringE.y - P.rB).toFixed(1)}px;width:${(2 * P.rA).toFixed(1)}px;height:${(2 * P.rB).toFixed(1)}px`;
+      const GP = [[-1.15, -0.9], [0.95, -1.1], [0.55, 0.6]], gs = Math.min(W, H) * 0.24;
+      ghostSets[i].forEach((gh, j) => {
+        gh.style.left = (r.cx + GP[j][0] * P.rA - gs / 2).toFixed(1) + "px";
+        gh.style.top = (ringE.y + GP[j][1] * P.rB - gs / 2).toFixed(1) + "px";
+      });
+      openedAt = performance.now();
+    },
+  };
+  const ctl = makeCtl(api);
+  addEventListener("resize", () => { if (ctl.focus >= 0) api.apply(ctl.focus); });
+  SEC.append(ring, grid);
+}
+const setCS = (t) => { if ("colorSpace" in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding; };
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+if ("outputColorSpace" in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace; else renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+const camTarget = new THREE.Vector3(0, -0.3, 0);
+
+// helper textures
+function radialTex(stops) {
+  const c = document.createElement("canvas"); c.width = c.height = 128;
+  const g = c.getContext("2d"), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  stops.forEach(([o, col]) => gr.addColorStop(o, col));
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); setCS(t); return t;
+}
+// soft, blurred copy of a product for the focus background (downscale, then smooth upscale)
+function blurTex(img) {
+  const s = document.createElement("canvas"); s.width = s.height = 24;
+  const a = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
+  const w = a >= 1 ? 16 : 16 * a, h = a >= 1 ? 16 / a : 16;
+  s.getContext("2d").drawImage(img, (24 - w) / 2, (24 - h) / 2, w, h);
+  const b = document.createElement("canvas"); b.width = b.height = 128;
+  const g = b.getContext("2d"); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(s, 0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(b); setCS(t); return t;
+}
+const glowTex = radialTex([[0, "rgba(163,230,53,0.9)"], [0.35, "rgba(163,230,53,0.28)"], [1, "rgba(163,230,53,0)"]]);
+const shadowTex = radialTex([[0, "rgba(0,0,0,0.75)"], [0.5, "rgba(0,0,0,0.3)"], [1, "rgba(0,0,0,0)"]]);
+const dotTex = radialTex([[0, "rgba(255,255,255,1)"], [0.4, "rgba(255,255,255,0.4)"], [1, "rgba(255,255,255,0)"]]);
+
+// dust
+const DUST = mobile ? 260 : 520;
+const dpos = new Float32Array(DUST * 3), dvel = new Float32Array(DUST);
+for (let i = 0; i < DUST; i++) {
+  dpos[i * 3] = (Math.random() - 0.5) * 26; dpos[i * 3 + 1] = (Math.random() - 0.5) * 16; dpos[i * 3 + 2] = (Math.random() - 0.5) * 12 - 2;
+  dvel[i] = 0.05 + Math.random() * 0.15;
+}
+const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute("position", new THREE.BufferAttribute(dpos, 3));
+const dust = new THREE.Points(dgeo, new THREE.PointsMaterial({ color: LIME, size: 0.07, map: dotTex, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+scene.add(dust);
+
+// load textures from the page's own <img> tags
+const loadBar = document.querySelector("#load i");
+const ids = CATS.flatMap((c) => [c.hero, ...c.moons]);
+let loaded = 0;
+const tex = {};
+await Promise.all(ids.map((id) => {
+  const img = document.getElementById(id);
+  return (img.complete && img.naturalWidth ? Promise.resolve() : img.decode().catch(() => new Promise((r) => { img.onload = r; img.onerror = r; })))
+    .then(() => {
+      const t = new THREE.Texture(img); setCS(t); t.anisotropy = 4; t.needsUpdate = true;
+      tex[id] = { t, a: img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1, img };
+      loadBar.style.width = (++loaded / ids.length) * 100 + "%";
+    });
+}));
+
+// build categories
+const BW = 2, BH = 1.6; // hero box (world units)
+const circlePts = [];
+for (let i = 0; i <= 96; i++) { const a = (i / 96) * Math.PI * 2; circlePts.push(new THREE.Vector3(Math.cos(a), 0, Math.sin(a))); }
+const circleGeo = new THREE.BufferGeometry().setFromPoints(circlePts);
+const hitPlanes = [];
+
+// idle orbit: a little wider than the hero; the front half dips under it.
+// Any moon that still meets the hero's silhouette is drawn behind it (depth), never over it.
+function idle(c, n) {
+  const ms = 0.56 * (1 + 0.1 * n);
+  const mW = c.mw * ms, mH = c.mh * ms, hh = c.h / 2, oy = -0.3 * hh;
+  const rx = Math.max(1.05, c.w / 2 + mW * 0.6 + 0.12) + 0.08 * n;
+  const ry = Math.min(hh + mH + oy + 0.06, 0.62 * rx);
+  return { ms, mW, mH, rx, ry, oy };
+}
+// orbit blended from idle (e=0) to the big focus ring (e=1)
+function geo(c, e, n) {
+  const I = idle(c, n), L = THREE.MathUtils.lerp;
+  const ms = L(I.ms, c.fMs, e), rx = L(I.rx, c.fRx, e), ry = L(I.ry, c.fRy, e);
+  const rz = Math.max(rx * 0.9, ry / 0.85);
+  return { ms, mW: c.mw * ms, mH: c.mh * ms, hh: c.h / 2, rx, ry, rz, oy: I.oy, th: Math.asin(ry / rz) };
+}
+// the focus ring: a tube of a fixed ~3px on screen, at the focus size
+function buildRing(c, f) {
+  const rz = Math.max(c.fRx * 0.9, c.fRy / 0.85), pts = [];
+  c.fRz = rz;
+  for (let k = 0; k < 128; k++) { const a = (k / 128) * Math.PI * 2; pts.push(new THREE.Vector3(c.fRx * Math.cos(a), 0, rz * Math.sin(a))); }
+  const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 256, 1.5 / f, 6, true);
+  c.ring.geometry.dispose(); c.ring.geometry = g;
+}
+
+CATS.forEach((c, i) => {
+  const g = new THREE.Group(); scene.add(g); c.g = g;
+  const { t, a } = tex[c.hero];
+  const w = Math.min(BH * a, BW), h = w / a;
+  c.hero = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.02, color: 0xdddddd }));
+  c.h = h; c.w = w;
+  c.mw = Math.max(...c.moons.map((m) => Math.min(tex[m].a, 1.4))) / 2;
+  c.mh = Math.max(...c.moons.map((m) => Math.min(tex[m].a, 1.4) / tex[m].a)) / 2;
+  c.fPos = new THREE.Vector3(0, 0, 1.2); c.fS = 1; c.fy = innerHeight / 2;
+  c.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  c.glow.position.z = -0.6; c.glow.scale.setScalar(4.2);
+  c.shadow = new THREE.Mesh(new THREE.PlaneGeometry(2, 0.7), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.4, depthWrite: false }));
+  c.shadow.rotation.x = -Math.PI / 2; c.shadow.position.y = -h / 2 - 0.9;
+  c.hit = new THREE.Mesh(new THREE.PlaneGeometry(1.15 * w, 1.15 * h), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
+  c.hit.userData.i = i; hitPlanes.push(c.hit);
+  c.orbit = new THREE.Group();
+  c.line = new THREE.LineLoop(circleGeo, new THREE.LineBasicMaterial({ color: LIME, transparent: true, opacity: 0.3, depthWrite: false }));
+  c.ring = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: LIME, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  c.orbit.add(c.line, c.ring);
+  c.fRx = 2; c.fRy = 0.8; c.fRz = 2; c.fMs = 0.7; c.rank = 0;
+  c.moonS = []; c.ghosts = [];
+  c.moons.forEach((m) => {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex[m].t, transparent: true, alphaTest: 0.02, depthTest: false, depthWrite: false }));
+    s.userData.a = tex[m].a; s.userData.b = 0; g.add(s); c.moonS.push(s);
+    const gh = new THREE.Sprite(new THREE.SpriteMaterial({ map: blurTex(tex[m].img), transparent: true, opacity: 0, depthTest: false, depthWrite: false }));
+    gh.renderOrder = -50; g.add(gh); c.ghosts.push(gh);
+  });
+  g.add(c.glow, c.shadow, c.hero, c.hit, c.orbit);
+  c.f = 0; c.o = 0; c.n = 0; c.home = new THREE.Vector3(); c.homeS = 1;
+});
+
+// layout
+let portrait = false;
+const TAN = Math.tan(THREE.MathUtils.degToRad(20));
+function layout() {
+  const W = innerWidth, Ht = innerHeight;
+  renderer.setSize(W, Ht, false);
+  camera.aspect = W / Ht; camera.updateProjectionMatrix();
+  portrait = W / Ht < 0.85;
+  const visH = 20 * TAN, visW = visH * camera.aspect, pu = Ht / visH;
+  const hd = document.querySelector("#categories .head"), hb = hd.offsetTop + hd.offsetHeight + 14;
+  const topL = -0.4 + (Ht / 2 - hb) / pu, botL = -0.4 - (Ht / 2 - 44) / pu, availV = topL - botL;
+  // columns are spaced by the hero, not the orbit: neighbouring orbits may overlap a little
+  const ex = CATS.map((c) => {
+    const I = idle(c, 1);
+    return { hw: portrait ? c.w / 2 + 0.14 : Math.max(c.w / 2 + 0.32, 0.85 * (I.rx + I.mW / 2)), top: Math.max(c.h / 2 + 0.1, I.oy + I.ry + I.mH), bot: I.oy - I.ry - I.mH - 0.7 };
+  });
+  if (portrait) {
+    const cw = [Math.max(ex[0].hw, ex[2].hw), Math.max(ex[1].hw, ex[3].hw)], gap = 0.12;
+    const total = 2 * cw[0] + 2 * cw[1] + gap;
+    const rows = [0, 1].map((r) => ({ top: Math.max(ex[2 * r].top, ex[2 * r + 1].top), bot: Math.min(ex[2 * r].bot, ex[2 * r + 1].bot) }));
+    const rh = rows.map((r) => r.top - r.bot), used = rh[0] + rh[1] + 0.2;
+    const s = Math.min(1, (0.96 * visW) / total, availV / used);
+    const pad = Math.max(0, (availV - used * s) / 2);
+    CATS.forEach((c, i) => {
+      const col = i % 2, row = i >> 1;
+      const x = col ? total / 2 - cw[1] : -total / 2 + cw[0];
+      c.home.set(x * s, topL - pad - (row ? rh[0] + 0.2 : 0) * s - rows[row].top * s, 0); c.homeS = s;
+    });
+  } else {
+    const gap = 0.16, arc = 0.25;
+    const total = ex.reduce((a, e) => a + 2 * e.hw, 0) + 3 * gap;
+    const top = Math.max(...ex.map((e) => e.top)), bot = Math.min(...ex.map((e) => e.bot)), used = top - bot + arc;
+    const s = Math.min(1.3, (0.84 * visW) / total, availV / used);
+    const pad = Math.max(0, (availV - used * s) / 2) * 0.6;
+    let acc = -total / 2;
+    const xs = ex.map((e) => { const x = acc + e.hw; acc += 2 * e.hw + gap; return x; });
+    const xm = Math.max(...xs.map(Math.abs));
+    CATS.forEach((c, i) => {
+      const k = Math.abs(xs[i]) / xm;
+      c.home.set(xs[i] * s, topL - pad - top * s - arc * k * k * s, 0.5 * k * s); c.homeS = s;
+    });
+  }
+  fitFocus();
+}
+// focused product + ring sit in the band above the text block, clear of it
+function fitFocus() {
+  const W = innerWidth, Ht = innerHeight, pu = Ht / (14 * TAN), yc = 0.165;
+  CATS.forEach((c) => {
+    let S, f, ms, L;
+    for (let sc = 1; sc > 0.3; sc -= 0.05) {
+      const heroPx = Math.min(0.30 * Ht, ((W < 700 ? 0.52 : 0.34) * W * c.h) / c.w) * sc;
+      S = heroPx / (c.h * pu); f = S * pu;
+      ms = 0.45 * Math.max(c.h, 0.8 * c.w);
+      L = focusPx(heroPx, c.w * f, c.mh * ms * f);
+      if (L.r.fit) break;
+    }
+    const { r, P } = L;
+    c.fS = S; c.fMs = ms; c.fRx = P.rA / f; c.fRy = P.rB / f; c.fy = r.cy;
+    c.fPos.set((r.cx - W / 2) / pu, yc + (Ht / 2 - r.cy) / pu, 1.2);
+    buildRing(c, f);
+  });
+}
+layout();
+addEventListener("resize", layout);
+
+// interaction
+let focus = -1;
+const ptr = new THREE.Vector2(9, 9), par = new THREE.Vector2(), parT = new THREE.Vector2(), ndc = new THREE.Vector2();
+let ptrType = "mouse", ptrIn = false;
+const ray = new THREE.Raycaster();
+function pick(x, y, list) {
+  y -= secTop();
+  ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(list, false)[0];
+  return hit ? hit.object.userData.i : -1;
+}
+const track = (e) => {
+  ptrType = e.pointerType; ptrIn = true;
+  const cy = e.clientY - secTop();
+  ptr.set((e.clientX / innerWidth) * 2 - 1, -(cy / innerHeight) * 2 + 1);
+  parT.set((e.clientX / innerWidth) * 2 - 1, THREE.MathUtils.clamp((cy / innerHeight) * 2 - 1, -1, 1));
+};
+addEventListener("pointermove", track);
+addEventListener("pointerdown", track);
+document.documentElement.addEventListener("mouseleave", () => { ptrIn = false; ptr.set(9, 9); });
+// the ring projected to the screen, as an ellipse
+const sv = new THREE.Vector3();
+function scr(c, x, z) { sv.set(x, 0, z); c.orbit.localToWorld(sv).project(camera); return [(sv.x * 0.5 + 0.5) * innerWidth, (-sv.y * 0.5 + 0.5) * innerHeight]; }
+makeCtl({
+  pickAny: (e) => pick(e.clientX, e.clientY, hitPlanes),
+  overFocused: (e, i) => pick(e.clientX, e.clientY, [CATS[i].hit]) >= 0,
+  inRing: (x, y, i) => {
+    const c = CATS[i], G = c.G;
+    if (!G) return false;
+    const R = scr(c, G.rx, 0), Lf = scr(c, -G.rx, 0), F = scr(c, 0, G.rz), B = scr(c, 0, -G.rz);
+    const a = Math.abs(R[0] - Lf[0]) / 2 + 40, b = Math.abs(F[1] - B[1]) / 2 + 40;
+    return ((x - (R[0] + Lf[0]) / 2) / a) ** 2 + ((y - (F[1] + B[1]) / 2) / b) ** 2 <= 1;
+  },
+  settled: (i) => CATS[i].f > 0.92,
+  apply: (i) => { fitFocus(); focus = i; },
+});
+
+// loop
+const clock = new THREE.Clock();
+let time = 0, running = !document.hidden, gf = 0, visible = false, looping = false;
+const tmp = new THREE.Vector3(), proj = new THREE.Vector3();
+const lerp = THREE.MathUtils.lerp, ease = (x) => x * x * (3 - 2 * x);
+function start() {
+  if (looping || !running || !visible) return;
+  looping = true; clock.getDelta(); requestAnimationFrame(frame);
+}
+document.addEventListener("visibilitychange", () => { running = !document.hidden; start(); });
+// render only while the categories section is on screen
+new IntersectionObserver((en) => {
+  visible = en[en.length - 1].isIntersecting;
+  if (!visible && focus >= 0) dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+  start();
+}, { threshold: 0 }).observe(SEC);
+
+function frame() {
+  if (!running || !visible) { looping = false; return; }
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const m = reduce ? 0 : 1;
+  time += dt * m;
+  const k = 1 - Math.exp(-dt * 5.2), k2 = 1 - Math.exp(-dt * 6);
+  par.lerp(parT, 1 - Math.exp(-dt * 3));
+  gf += ((focus >= 0 ? 1 : 0) - gf) * k;
+  const ge = ease(gf);
+  CATS.slice().sort((a, b) => a.g.position.z - b.g.position.z).forEach((c, r) => (c.rank = r * 10));
+
+  const pm = m * (1 - 0.7 * ge);
+  camera.position.set(par.x * 0.5 * pm, -par.y * 0.3 * pm + lerp(0.2, 0.25, ge), lerp(10, 8.2, ge));
+  camera.lookAt(camTarget.set(0, lerp(-0.4, 0.15, ge), 0));
+  camera.updateMatrixWorld();
+
+  CATS.forEach((c, i) => {
+    c.f += ((focus === i ? 1 : 0) - c.f) * k;
+    c.o += ((focus >= 0 && focus !== i ? 1 : 0) - c.o) * k;
+    // teaser: cursor proximity
+    let near = 0;
+    if (focus < 0 && ptrIn && ptrType !== "touch") {
+      proj.copy(c.g.position).project(camera);
+      const dx = (proj.x - ptr.x) * camera.aspect, dy = proj.y - ptr.y;
+      near = THREE.MathUtils.clamp(1 - Math.hypot(dx, dy) / 0.55, 0, 1);
+    }
+    c.n += (near - c.n) * k2;
+    const e = ease(c.f), o = ease(c.o), n = c.n;
+
+    tmp.copy(c.home).lerp(c.fPos, e); tmp.z -= 2.2 * o; tmp.y += 0.3 * o;
+    c.g.position.copy(tmp);
+    c.g.scale.setScalar(lerp(c.homeS, c.fS, e) * (1 - 0.3 * o));
+
+    c.hero.position.y = Math.sin(time * 1.1 + i * 1.7) * 0.09;
+    c.hero.rotation.z = Math.sin(time * 0.8 + i) * 0.05 * (1 - e);
+    c.hero.rotation.y = Math.sin(time * 0.9 + i * 2) * 0.14 * (1 - e) + Math.sin(time * 0.55) * 0.35 * e;
+    c.hit.position.y = c.hero.position.y;
+    c.hero.material.opacity = 1 - 0.85 * o;
+    c.hero.material.color.setScalar(0.86 + 0.14 * Math.max(n, e));
+    c.glow.material.opacity = e * (0.42 + 0.16 * Math.sin(time * 2.6)) + n * 0.12 * (1 - e);
+    c.glow.scale.setScalar(4.2 + 0.3 * Math.sin(time * 2.6) * e);
+    c.shadow.material.opacity = 0.42 * (1 - o) * (1 - 0.5 * e);
+    c.shadow.scale.setScalar(1 - c.hero.position.y * 0.6);
+
+    // orbit
+    const G = geo(c, e, n); c.G = G;
+    c.orbit.position.y = G.oy;
+    c.orbit.rotation.set(G.th, 0, 0);
+    c.line.scale.set(G.rx, 1, G.rz);
+    c.line.material.opacity = (0.22 + 0.25 * n) * (1 - e) * (1 - o);
+    c.ring.scale.set(G.rx / c.fRx, 1, G.rz / c.fRz);
+    c.ring.material.opacity = e * 0.55;
+    // draw order: farther groups first; within a group, behind-moons, then the hero, then front moons
+    const R = c.rank, cth = Math.cos(G.th), hy = c.hero.position.y;
+    const hw = (c.w / 2) * Math.abs(Math.cos(c.hero.rotation.y)), hh = c.h / 2;
+    c.glow.renderOrder = c.shadow.renderOrder = c.line.renderOrder = c.ring.renderOrder = R + 1;
+    c.hero.renderOrder = c.hit.renderOrder = R + 5;
+    c.moonS.forEach((s, j) => {
+      const a = time * lerp(0.45, 0.3, e) + j * (Math.PI * 2 / 3) + i, sa = Math.sin(a);
+      const asp = s.userData.a, sw = G.ms * Math.min(asp, 1.4), sh = sw / asp;
+      const x = G.rx * Math.cos(a), y = G.oy - G.ry * sa, z = G.rz * cth * sa;
+      s.position.set(x, y, z);
+      s.scale.set(sw, sh, 1);
+      // a moon that meets the hero's silhouette passes behind it, dimmed
+      const over = Math.abs(x) < hw + sw * 0.35 && Math.abs(y - hy) < hh + sh * 0.35;
+      s.userData.b += ((over ? 1 : 0) - s.userData.b) * k2;
+      s.renderOrder = R + (z < 0 || over ? 2 : 8);
+      s.material.opacity = (1 - 0.45 * s.userData.b) * (1 - 0.9 * o);
+    });
+    c.ghosts.forEach((gh, j) => {
+      const a = time * 0.12 + j * 2.1 + i;
+      gh.position.set(Math.cos(a) * G.rx * 1.05, 0.5 + Math.sin(a * 1.3) * G.ry * 1.2, -2 - j * 0.6);
+      gh.scale.setScalar((1.8 + j * 0.45) * (G.ms / 0.7));
+      gh.material.opacity = e * 0.24;
+    });
+
+    // HTML label under hero
+    proj.set(0, G.oy - G.ry - G.mH - 0.12, 0);
+    c.g.localToWorld(proj).project(camera);
+    const lx = (proj.x * 0.5 + 0.5) * innerWidth, ly = (-proj.y * 0.5 + 0.5) * innerHeight;
+    c.label.style.transform = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)`;
+    c.label.style.opacity = loadedIn ? ((1 - ge) * (0.75 + 0.25 * n)).toFixed(3) : 0;
+  });
+
+  // dust drift
+  const p = dgeo.attributes.position.array;
+  for (let i = 0; i < DUST; i++) {
+    p[i * 3 + 1] += dvel[i] * dt * m;
+    p[i * 3] += Math.sin(time * 0.3 + i) * 0.002 * m;
+    if (p[i * 3 + 1] > 8) p[i * 3 + 1] = -8;
+  }
+  dgeo.attributes.position.needsUpdate = true;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+let loadedIn = false;
+renderer.compile(scene, camera);
+start();
+setTimeout(() => {
+  document.getElementById("load").classList.add("done");
+  canvas.classList.add("on");
+  loadedIn = true;
+}, 250);
+})();
+</script>
+<div id="process-imgs" hidden><img src="p_headphones.webp" alt="" /><img src="p_sneaker.webp" alt="" /><img src="p_blender.webp" alt="" /><img src="p_serum.webp" alt="" /><img src="p_watch.webp" alt="" /></div>
+    <script src="process.js"></script>
+<div id="products-imgs" hidden><img src="p_headphones.webp" alt="" /><img src="p_earbuds.webp" alt="" /><img src="p_charger.webp" alt="" /><img src="p_cable.webp" alt="" /><img src="p_watch.webp" alt="" /><img src="p_sneaker.webp" alt="" /><img src="p_bag.webp" alt="" /><img src="p_sunglasses.webp" alt="" /><img src="p_blender.webp" alt="" /><img src="p_kettle.webp" alt="" /><img src="p_mug.webp" alt="" /><img src="p_pan.webp" alt="" /><img src="p_serum.webp" alt="" /><img src="p_cream.webp" alt="" /><img src="p_lipstick.webp" alt="" /><img src="p_perfume.webp" alt="" /></div>
+    <script src="products.js"></script>
+<div id="finale-imgs" hidden><img src="hero_poster.webp" alt="" /></div>
+    <script src="finale.js"></script>
+  </body>
+</html>

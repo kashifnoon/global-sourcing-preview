@@ -1,0 +1,159 @@
+const WA_CHANNEL = "#";
+const SOCIAL = { instagram: "#", facebook: "#", tiktok: "#", youtube: "#" };
+const AD_VIDEO = "";
+const HERO_VIDEO = "";
+
+document.addEventListener("DOMContentLoaded", function () {
+  var holder = document.getElementById("finale-imgs");
+  var pimg = holder && holder.querySelector("img");
+  var POSTER = pimg ? pimg.src : "hero_poster.webp";
+  var waHref = window.wa ? window.wa("Assalam o Alaikum! I want to source products.") : "https://wa.me/";
+
+  var css = document.createElement("style");
+  css.textContent = [
+    "#contact{position:relative;overflow:hidden;background:#0B1F14;color:#fff;border-radius:var(--r-xl);padding:clamp(64px,10vw,120px) var(--gutter);margin:48px 0;text-align:center;perspective:900px}",
+    "#contact .x-eye{font:400 13px/1 'Geist Mono',monospace;letter-spacing:.12em;color:#A3E635;margin:0 0 18px}",
+    "#contact h2{font-family:var(--sans);font-weight:600;font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0 auto 16px;max-width:12em;color:#fff;position:relative;z-index:2}",
+    "#contact .x-sub{font:var(--type-body);color:rgba(255,255,255,.75);max-width:30em;margin:0 auto 28px;position:relative;z-index:2}",
+    "#contact .x-wa{display:inline-flex;align-items:center;gap:10px;min-height:var(--tap);padding:0 26px;border-radius:var(--r-pill);background:#25D366;color:#0B1F14;font:var(--type-label);font-weight:600;text-decoration:none;position:relative;z-index:2;transition:transform var(--dur-quick) var(--ease-out)}",
+    "#contact .x-wa:hover{transform:translateY(-2px)}",
+    "#contact .x-soc{position:absolute;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.06);z-index:1;animation:x-drift 9s ease-in-out infinite;transition:box-shadow var(--dur-quick),color var(--dur-quick)}",
+    "#contact .x-soc svg{width:26px;height:26px}",
+    "#contact .x-soc:hover,#contact .x-soc:focus-visible{color:#A3E635;box-shadow:0 0 0 1px #A3E635,0 0 28px rgba(163,230,53,.55);animation-play-state:paused}",
+    "#contact .x-soc:nth-of-type(1){left:9%;top:18%;animation-delay:0s}",
+    "#contact .x-soc:nth-of-type(2){right:10%;top:14%;animation-delay:-2s;animation-duration:11s}",
+    "#contact .x-soc:nth-of-type(3){left:6%;bottom:16%;animation-delay:-4s;animation-duration:10s}",
+    "#contact .x-soc:nth-of-type(4){right:7%;bottom:20%;animation-delay:-6s;animation-duration:12s}",
+    "#contact .x-soc:nth-of-type(5){left:50%;top:6%;margin-left:-28px;animation-delay:-3s;animation-duration:13s}",
+    "@keyframes x-drift{0%,100%{transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotate(0)}25%{transform:translate3d(10px,-14px,30px) rotateX(14deg) rotateY(-18deg) rotate(4deg)}50%{transform:translate3d(-6px,-22px,-20px) rotateX(-10deg) rotateY(16deg) rotate(-3deg)}75%{transform:translate3d(-12px,-6px,20px) rotateX(8deg) rotateY(-10deg) rotate(2deg)}}",
+    "#contact a.x-wa,.x-foot nav a{display:inline-flex!important;align-items:center;min-height:44px!important;min-width:44px;padding-top:12px;padding-bottom:12px;box-sizing:border-box;line-height:20px}",
+    "@media (max-width:640px){#contact .x-soc:nth-of-type(5){display:none}#contact .x-soc{width:48px;height:48px}}",
+    "@media (prefers-reduced-motion:reduce){#contact .x-soc{animation:none}}",
+    "#ad{max-width:1200px;margin:48px auto}",
+    "#ad .x-ad{position:relative;aspect-ratio:16/9;border-radius:var(--r-xl);overflow:hidden;background:#0B1F14}",
+    "#ad .x-ad video,#ad .x-ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}",
+    "#ad .x-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(var(--hark-blur,12px));-webkit-backdrop-filter:blur(var(--hark-blur,12px));color:#fff}",
+    "#ad .x-play svg{width:30px;height:30px;margin-left:4px}",
+    "#ad .x-cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;font:var(--type-small);color:#fff;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.5)}",
+    "#ad .x-sound{position:absolute;right:14px;bottom:14px;width:var(--tap);height:var(--tap);border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer}",
+    "#ad .x-sound svg{width:20px;height:20px}",
+    ".x-foot{max-width:var(--page-max);margin:0 auto;padding:40px var(--gutter) 56px;border-top:1px solid var(--stroke-secondary);display:grid;gap:14px;color:var(--text-secondary);font:var(--type-small)}",
+    ".x-foot .x-mark{font:400 14px/1 'Geist Mono',monospace;letter-spacing:.14em;color:var(--text-primary);margin:0}",
+    ".x-foot p{margin:0}",
+    ".x-foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}",
+    ".x-foot nav a{color:var(--text-primary);text-decoration:none;min-height:var(--tap);display:inline-flex;align-items:center}",
+    ".x-foot nav a:hover{text-decoration:underline}",
+    ".x-herovid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}"
+  ].join("\n");
+  document.head.appendChild(css);
+
+  var I = {
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.2 1.6 3.6 3.8 3.8v2.6c-1.3.1-2.5-.3-3.8-1.1v5.6c0 3.4-2.6 5.6-5.6 5.6-3.1 0-5.4-2.5-5.4-5.4 0-3.3 3-5.8 6.4-5.3v2.8c-1.6-.4-3.4.6-3.4 2.4 0 1.4 1.1 2.6 2.5 2.6 1.6 0 2.6-1.1 2.6-2.8V3h2.9z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1.5-1-2.5-2.5-2.7C17.3 5.2 12 5.2 12 5.2s-5.3 0-7.5.3C3 5.7 2.2 6.7 2 8.2 1.8 9.5 1.8 12 1.8 12s0 2.5.2 3.8c.2 1.5 1 2.5 2.5 2.7 2.2.3 7.5.3 7.5.3s5.3 0 7.5-.3c1.5-.2 2.3-1.2 2.5-2.7.2-1.3.2-3.8.2-3.8s0-2.5-.2-3.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.4 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>'
+  };
+  var play = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  var muted = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  var loud = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+  function soc(name, href, label) {
+    return '<a class="x-soc" href="' + href + '" target="_blank" rel="noopener" aria-label="' + label + '">' + I[name] + "</a>";
+  }
+
+  // A) Contact
+  var contact = document.createElement("section");
+  contact.id = "contact";
+  contact.setAttribute("data-nav", "Contact");
+  contact.innerHTML =
+    soc("instagram", SOCIAL.instagram, "Instagram") +
+    soc("facebook", SOCIAL.facebook, "Facebook") +
+    soc("tiktok", SOCIAL.tiktok, "TikTok") +
+    soc("youtube", SOCIAL.youtube, "YouTube") +
+    soc("whatsapp", waHref, "WhatsApp") +
+    '<p class="x-eye">04 / STAY CLOSE</p>' +
+    "<h2>New products every week.</h2>" +
+    '<p class="x-sub">Join our WhatsApp channel for new arrivals and sourcing tips.</p>' +
+    '<a class="x-wa" href="' + WA_CHANNEL + '" target="_blank" rel="noopener">' + I.whatsapp.replace("<svg ", '<svg width="20" height="20" ') + "Join WhatsApp channel</a>";
+
+  // B) Ad
+  var ad = document.createElement("section");
+  ad.id = "ad";
+  ad.setAttribute("aria-label", "Brand video");
+  var box = document.createElement("div");
+  box.className = "x-ad";
+  ad.appendChild(box);
+  if (AD_VIDEO) {
+    var v = document.createElement("video");
+    v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.preload = "none"; v.poster = POSTER; v.src = AD_VIDEO;
+    box.appendChild(v);
+    var btn = document.createElement("button");
+    btn.className = "x-sound"; btn.type = "button";
+    btn.setAttribute("aria-label", "Turn sound on");
+    btn.innerHTML = muted;
+    btn.addEventListener("click", function () {
+      v.muted = !v.muted;
+      btn.innerHTML = v.muted ? muted : loud;
+      btn.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off");
+    });
+    box.appendChild(btn);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+        });
+      }, { threshold: 0.4 }).observe(box);
+    }
+  } else {
+    box.innerHTML = '<img src="' + POSTER + '" alt="Global Sourcing brand video poster" loading="lazy" />' +
+      '<span class="x-play" aria-hidden="true">' + play + "</span>" +
+      '<p class="x-cap">Brand video coming soon</p>';
+  }
+
+  var anchor = document.getElementById("products");
+  var main = document.querySelector("main") || document.body;
+  if (anchor && anchor.parentNode) {
+    anchor.after(contact, ad);
+  } else {
+    main.appendChild(contact);
+    main.appendChild(ad);
+  }
+
+  // C) Footer
+  var foot = document.createElement("footer");
+  foot.className = "x-foot";
+  foot.innerHTML =
+    '<p class="x-mark">GLOBAL SOURCING</p>' +
+    "<p>Sourcing for Noon, Amazon &amp; Alibaba sellers.</p>" +
+    '<nav aria-label="Footer"><a href="#categories">Categories</a><a href="#process">Process</a><a href="#products">Products</a>' +
+    '<a href="' + waHref + '" target="_blank" rel="noopener">WhatsApp</a></nav>' +
+    "<p>© 2026 Global Sourcing</p>";
+  var realMain = document.querySelector("main");
+  if (realMain) realMain.after(foot); else document.body.appendChild(foot);
+
+  // D) Hero scrub video
+  var top = document.getElementById("top");
+  if (HERO_VIDEO && top) {
+    var hv = document.createElement("video");
+    hv.className = "x-herovid";
+    hv.muted = true; hv.playsInline = true;
+    hv.setAttribute("muted", ""); hv.setAttribute("playsinline", "");
+    hv.preload = "auto"; hv.poster = POSTER; hv.src = HERO_VIDEO;
+    if (getComputedStyle(top).position === "static") top.style.position = "relative";
+    top.insertBefore(hv, top.firstChild);
+    var cur = 0;
+    (function tick() {
+      var h = top.offsetHeight || 1;
+      var target = Math.min(1, Math.max(0, window.scrollY / h));
+      cur += (target - cur) * 0.12;
+      if (hv.duration && isFinite(hv.duration)) {
+        var t = cur * hv.duration;
+        if (Math.abs(hv.currentTime - t) > 0.01) hv.currentTime = t;
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
+});
