@@ -34,7 +34,7 @@
   function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
   function init() {
-    var anchor = document.getElementById("categories");
+    var anchor = (document.getElementById("cat-track") || document.getElementById("categories"));
     if (!anchor || document.getElementById("process")) return;
     var st = document.createElement("style");
     st.textContent = CSS;
