@@ -11,7 +11,7 @@
 
   var css = document.createElement("style");
   css.textContent = [
-    ".x-hero.seq{height:460vh;overflow:visible;min-height:0}",
+    ".x-hero.seq{height:280vh;overflow:visible;min-height:0}",
     ".x-hero.seq::after{display:none}",
     ".x-hero__stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}",
     ".x-hero.seq .x-hero__stick::after{content:'';position:absolute;inset:0;background:linear-gradient(to top right,rgba(6,18,11,.6) 0%,rgba(6,18,11,.2) 30%,rgba(6,18,11,0) 50%);pointer-events:none;z-index:0}",
@@ -20,7 +20,7 @@
     ".x-hero.seq .x-hero__copy{transition:none;will-change:opacity}",
     ".x-hero__cue{position:absolute;z-index:1;right:24px;bottom:96px;width:1px;height:46px;background:linear-gradient(#A3E635,transparent);animation:x-cue 1.8s ease-in-out infinite}",
     "@keyframes x-cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}",
-    "@media (max-width:759px){.x-hero.seq{height:400vh}.x-hero.seq .x-hero__stick::after{background:linear-gradient(to top,rgba(6,18,11,.92) 0%,rgba(6,18,11,.45) 34%,rgba(6,18,11,0) 52%)}.x-hero__cue{display:none}}"
+    "@media (max-width:759px){.x-hero.seq{height:250vh}.x-hero.seq .x-hero__stick::after{background:linear-gradient(to top,rgba(6,18,11,.92) 0%,rgba(6,18,11,.45) 34%,rgba(6,18,11,0) 52%)}.x-hero__cue{display:none}}"
   ].join("\n");
   document.head.appendChild(css);
 
@@ -64,7 +64,7 @@
   // where the frame sits: the whole frame always shows (no crop/zoom), under the nav,
   // right-aligned on wide screens so the text has its own space; edges fade into the page
   function rect(iw, ih) {
-    var top0 = 64;
+    var top0 = 48;
     if (mob()) {
       var w = W * 1.2, h = w * ih / iw;
       var yt = top0 + Math.max(0, (H * 0.55 - top0 - h) / 2), yc = (H - h) / 2;
@@ -144,7 +144,7 @@
   (function tick() {
     var p = progress();
     var target = frameAt(p);
-    cur += (target - cur) * 0.085;
+    cur += (target - cur) * 0.14;
     if (Math.abs(target - cur) < 0.005) cur = target;
     if (need || Math.abs(cur - shown) > 0.004) { draw(cur); shown = cur; need = false; }
     var o = 1 - sm(0.015, 0.08, p) + sm(0.88, 0.97, p);

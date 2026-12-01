@@ -2,7 +2,7 @@
 (function () {
   var N = 189;
   var CSS = `
-#process{position:relative;height:420vh;background:#0B1F14;color:#fff;margin:0 calc(50% - 50vw);width:100vw}
+#process{position:relative;height:260vh;background:#0B1F14;color:#fff;margin:0 calc(50% - 50vw);width:100vw}
 #process .x-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #process .x-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #process .x-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(6,18,11,.55) 0%,rgba(6,18,11,.15) 30%,rgba(6,18,11,0) 50%);pointer-events:none}
@@ -18,7 +18,7 @@
 #process li b{font:600 15px/1.4 var(--sans,Geist,sans-serif)}
 #process li p{grid-column:2;margin:0;font:400 14px/1.4 var(--sans,Geist,sans-serif);color:rgba(255,255,255,.78)}
 @media (max-width:759px){
-#process{height:380vh}
+#process{height:230vh}
 #process .x-stage::after{background:linear-gradient(to top,rgba(6,18,11,.9) 0%,rgba(6,18,11,.4) 40%,rgba(6,18,11,0) 52%)}
 #process .x-copy{left:20px;right:20px;top:52%;bottom:auto}
 #process h2{margin-bottom:14px}
@@ -100,7 +100,7 @@
     }
     // the whole frame always shows (no crop), under the nav, right-aligned; edges fade into the page
     function rect(iw, ih) {
-      var top0 = 64;
+      var top0 = 48;
       if (mob()) {
         var w = Math.min(W, (H * 0.46) * iw / ih), h = w * ih / iw;
         return { x: (W - w) / 2, y: top0, w: w, h: h };
@@ -159,7 +159,7 @@
     var visible = false, raf = 0, cur = 0, shown = -1;
     function tick() {
       var p = progress(), target = frameAt(p);
-      cur += (target - cur) * 0.085;
+      cur += (target - cur) * 0.14;
       if (Math.abs(target - cur) < 0.005) cur = target;
       if (need || Math.abs(cur - shown) > 0.004) { draw(cur); shown = cur; need = false; }
       steps(p);
