@@ -1,28 +1,12 @@
+// Process: box video as a scroll-driven frame sequence (189 frames, 48fps). Box opens, products rise.
 (function () {
+  var N = 189;
   var CSS = `
-#process{position:relative;height:400vh;background:#0B1F14;color:#fff;margin:0 calc(50% - 50vw);width:100vw}
-#process .x-stage{position:sticky;top:0;height:100vh;overflow:hidden}
-#process .x-scene{position:absolute;left:64%;top:54%;width:0;height:0;--s:240px}
-#process .x-glow{position:absolute;left:calc(var(--s)*-1);top:calc(var(--s)*.35);width:calc(var(--s)*2);height:calc(var(--s)*.5);border-radius:50%;background:radial-gradient(closest-side,rgba(163,230,53,.45),rgba(163,230,53,0));filter:blur(14px)}
-#process .x-view{position:absolute;left:0;top:0;perspective:1100px}
-#process .x-cube{position:absolute;width:var(--s);height:var(--s);left:calc(var(--s)/-2);top:calc(var(--s)/-2);transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-32deg)}
-#process .x-f{position:absolute;inset:0;background:#B98A57;border:1px solid rgba(0,0,0,.18);backface-visibility:visible}
-#process .x-front{transform:translateZ(calc(var(--s)/2))}
-#process .x-back{transform:rotateY(180deg) translateZ(calc(var(--s)/2));background:#a87c4c}
-#process .x-right{transform:rotateY(90deg) translateZ(calc(var(--s)/2));background:#a37548}
-#process .x-left{transform:rotateY(-90deg) translateZ(calc(var(--s)/2));background:#a37548}
-#process .x-bottom{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));background:#7d5a35}
-#process .x-lid{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
-#process .x-flap{position:absolute;top:0;width:50%;height:100%;background:#c49763;border:1px solid rgba(0,0,0,.18);transform-style:preserve-3d}
-#process .x-fl{left:0;transform-origin:0 50%}
-#process .x-fr{right:0;transform-origin:100% 50%}
-#process .x-tape{position:absolute;top:0;bottom:0;width:22%;background:#A3E635}
-#process .x-fl .x-tape{right:0}#process .x-fr .x-tape{left:0}
-#process .x-ftape{position:absolute;left:0;right:0;top:0;height:22%;background:#A3E635;display:flex;align-items:center;justify-content:center;font:600 max(12px,calc(var(--s)*.055))/1 "Geist Mono",monospace;letter-spacing:.1em;white-space:nowrap;color:#0B1F14}
-#process .x-stamp{position:absolute;left:50%;top:62%;width:44%;aspect-ratio:1;border-radius:50%;border:3px solid #A3E635;color:#A3E635;background:rgba(11,31,20,.85);display:flex;align-items:center;justify-content:center;text-align:center;font:700 calc(var(--s)*.06)/1.15 "Geist Mono",monospace;transform:translate(-50%,-50%) rotate(-12deg) scale(0);opacity:0}
-#process .x-items{position:absolute;left:0;top:0}
-#process .x-items img{position:absolute;width:140px;height:140px;object-fit:contain;left:-70px;top:-70px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));opacity:0;will-change:transform}
-#process .x-copy{position:absolute;left:var(--gutter,24px);bottom:48px;max-width:420px}
+#process{position:relative;height:420vh;background:#0B1F14;color:#fff;margin:0 calc(50% - 50vw);width:100vw}
+#process .x-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#process .x-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#process .x-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(6,18,11,.8) 0%,rgba(6,18,11,.35) 30%,rgba(6,18,11,0) 55%);pointer-events:none}
+#process .x-copy{position:absolute;z-index:1;left:var(--gutter,24px);bottom:48px;max-width:420px}
 #process .x-eye{font:400 12px/1 "Geist Mono",monospace;letter-spacing:.12em;color:#A3E635;margin:0 0 12px}
 #process h2{font:600 clamp(28px,4vw,44px)/1.1 var(--sans,Geist,sans-serif);color:#fff;margin:0 0 24px}
 #process ol{list-style:none;margin:0;padding:0 0 0 16px;position:relative}
@@ -34,12 +18,12 @@
 #process li b{font:600 15px/1.4 var(--sans,Geist,sans-serif)}
 #process li p{grid-column:2;margin:0;font:400 14px/1.4 var(--sans,Geist,sans-serif);color:rgba(255,255,255,.78)}
 @media (max-width:759px){
-#process .x-scene{left:50%;top:27%;--s:170px}
-#process .x-items img{width:calc(var(--s)*.56);height:calc(var(--s)*.56);left:calc(var(--s)*-.28);top:calc(var(--s)*-.28)}
-#process .x-copy{left:20px;right:20px;top:calc(48% + 12px);bottom:auto}
+#process{height:380vh}
+#process .x-stage::after{background:linear-gradient(to top,rgba(6,18,11,.9) 0%,rgba(6,18,11,.4) 40%,rgba(6,18,11,0) 52%)}
+#process .x-copy{left:20px;right:20px;top:52%;bottom:auto}
+#process h2{margin-bottom:14px}
 #process li{padding:3px 0}#process li p{font-size:13px}}`;
 
-  var IMGS = ["p_headphones.webp", "p_sneaker.webp", "p_blender.webp", "p_serum.webp", "p_watch.webp"];
   var CH = [
     ["Find", "We find the right supplier for your product."],
     ["Source", "Best factory price and terms, negotiated for you."],
@@ -48,7 +32,6 @@
     ["Ship", "Door-to-door or to the FBA/FBN warehouse."]
   ];
   function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function ease(t) { return 1 - Math.pow(1 - t, 3); }
 
   function init() {
     var anchor = document.getElementById("categories");
@@ -61,83 +44,134 @@
     sec.id = "process";
     sec.setAttribute("aria-label", "How we work");
     sec.innerHTML =
-      '<div class="x-stage"><div class="x-scene"><div class="x-glow"></div><div class="x-view"><div class="x-cube">' +
-      '<div class="x-f x-back"></div><div class="x-f x-left"></div><div class="x-f x-right"></div><div class="x-f x-bottom"></div>' +
-      '<div class="x-lid"><div class="x-flap x-fl"><div class="x-tape"></div></div><div class="x-flap x-fr"><div class="x-tape"></div></div></div>' +
-      '<div class="x-f x-front"><div class="x-ftape">GLOBAL SOURCING</div><div class="x-stamp">QC<br>PASSED ✓</div></div>' +
-      '</div></div><div class="x-items"></div></div>' +
+      '<div class="x-stage"><canvas class="x-cv" aria-hidden="true"></canvas>' +
       '<div class="x-copy"><p class="x-eye">02 / HOW WE WORK</p><h2>From factory to your store.</h2><ol><i class="x-bar"></i>' +
       CH.map(function (c, i) { return '<li><span>0' + (i + 1) + '</span><b>' + c[0] + '</b><p>' + c[1] + '</p></li>'; }).join("") +
       '</ol></div></div>';
     anchor.parentNode.insertBefore(sec, anchor.nextSibling);
 
-    // Images come from static <img> tags in index.html so they are bundled.
-    var holder = document.getElementById("process-imgs");
-    var box = sec.querySelector(".x-items");
-    var imgs = IMGS.map(function (n) {
-      var el = holder && holder.querySelector('img[src$="' + n + '"]');
-      if (el) { el.alt = ""; box.appendChild(el); }
-      return el;
-    });
-    var fl = sec.querySelector(".x-fl"), fr = sec.querySelector(".x-fr");
-    var stamp = sec.querySelector(".x-stamp"), bar = sec.querySelector(".x-bar");
-    var lis = sec.querySelectorAll("li"), scene = sec.querySelector(".x-scene");
+    var stage = sec.querySelector(".x-stage"), cv = sec.querySelector(".x-cv"), ctx = cv.getContext("2d");
+    var bar = sec.querySelector(".x-bar"), lis = sec.querySelectorAll("li");
     var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var cur = 0, raf = 0, visible = false, phone = false;
-    var stageEl = sec.querySelector(".x-stage");
-    // Phones: fit the box and its rising products between 90px and 48% of the stage.
-    function layout() {
-      phone = innerWidth < 760;
-      if (!phone) { scene.style.top = ""; scene.style.removeProperty("--s"); return; }
-      var h = stageEl.clientHeight || innerHeight;
-      var c = (90 + h * 0.48) / 2;
-      var s = Math.max(60, Math.min(170, (c - 86) / 1.38, (innerWidth / 2 - 8) / 1.76, (h * 0.48 - c) / 0.85));
-      scene.style.top = c + "px";
-      scene.style.setProperty("--s", s + "px");
-    }
-    layout();
-    addEventListener("resize", layout);
+    var mob = function () { return innerWidth < 760; };
+    var SET = mob() ? "m" : "d";
+    var src = function (i) { return "bf/" + SET + String(i + 1).padStart(3, "0") + ".webp"; };
 
-    function target() {
-      var r = sec.getBoundingClientRect();
-      return cl(-r.top / (r.height - innerHeight));
+    var imgs = new Array(N), ok = new Array(N).fill(false), need = true;
+    function load(i) {
+      if (imgs[i]) return;
+      var im = new Image();
+      im.decoding = "async";
+      im.onload = function () { ok[i] = true; need = true; };
+      im.src = src(i);
+      imgs[i] = im;
     }
-    function render(p, time) {
-      var s = parseFloat(getComputedStyle(scene).getPropertyValue("--s")) || 240;
-      var o = ease(cl((p - 0.1) / 0.2)) * 115;
-      fl.style.transform = "rotateY(" + -o + "deg)";
-      fr.style.transform = "rotateY(" + o + "deg)";
-      var R = s * 1.35;
-      imgs.forEach(function (im, i) {
-        if (!im) return;
-        var t = ease(cl((p - 0.3 - i * 0.05) / 0.15));
-        var a = (phone ? -80 + i * 40 : -60 + i * 30) * Math.PI / 180;
-        var bob = t >= 1 && !reduce ? Math.sin(time / 600 + i * 1.3) * 6 : 0;
-        var Rx = phone ? s * 1.5 : R, Ry = phone ? s * 0.7 : R;
-        var x = Rx * Math.sin(a) * t;
-        var y = -s * 0.25 + (-Ry * Math.cos(a) - s * 0.15) * t + bob;
-        im.style.opacity = cl(t * 3);
-        im.style.transform = "translate(" + x + "px," + y + "px) scale(" + (0.3 + 0.7 * t) + ")";
-      });
-      var k = cl((p - 0.7) / 0.1);
-      var sc = k <= 0 ? 0 : k < 0.7 ? k / 0.7 * 1.2 : 1.2 - (k - 0.7) / 0.3 * 0.2;
-      stamp.style.opacity = k > 0 ? 1 : 0;
-      stamp.style.transform = "translate(-50%,-50%) rotate(-12deg) scale(" + sc + ")";
+    function nearest(i) {
+      if (ok[i]) return i;
+      for (var d = 1; d < N; d++) {
+        if (i - d >= 0 && ok[i - d]) return i - d;
+        if (i + d < N && ok[i + d]) return i + d;
+      }
+      return -1;
+    }
+    var started = false;
+    function loadAll() {
+      if (started) return;
+      started = true;
+      var order = [];
+      for (var s = 8; s >= 1; s = s / 2 | 0) {
+        for (var i = 0; i < N; i += s) if (order.indexOf(i) < 0) order.push(i);
+        if (s === 1) break;
+      }
+      order.push(N - 1);
+      var q = 0;
+      (function next() {
+        for (var c = 0; c < 6 && q < order.length; c++) load(order[q++]);
+        if (q < order.length) setTimeout(next, 60);
+      })();
+    }
+
+    var W = 0, H = 0, dpr = 1;
+    function size() {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = stage.clientWidth; H = stage.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      need = true;
+    }
+    function rect(iw, ih) {
+      if (mob()) {
+        var w = Math.min(W * 1.04, H * 0.46 * iw / ih), h = w * ih / iw;
+        return { x: (W - w) / 2, y: 60, w: w, h: h, band: true };
+      }
+      var s = Math.max(W / iw, H / ih), w2 = iw * s, h2 = ih * s;
+      return { x: (W - w2) / 2, y: (H - h2) / 2, w: w2, h: h2, band: false };
+    }
+    function draw(f) {
+      var a = Math.floor(f), t = f - a, b = Math.min(N - 1, a + 1);
+      var ia = nearest(a);
+      if (ia < 0) return;
+      var A = imgs[ia], r = rect(A.naturalWidth, A.naturalHeight);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#0B1F14";
+      ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(A, r.x, r.y, r.w, r.h);
+      if (t > 0.02 && ok[b] && b !== ia) { ctx.globalAlpha = t; ctx.drawImage(imgs[b], r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
+      if (r.band) {
+        var e = r.w * 0.12;
+        [[0, r.y, 0, r.y + r.h * 0.14, r.y - 1, r.h * 0.14 + 1, 1],
+         [0, r.y + r.h * 0.8, 0, r.y + r.h, r.y + r.h * 0.8, r.h * 0.2 + 1, 0]].forEach(function (g) {
+          var gr = ctx.createLinearGradient(g[0], g[1], g[2], g[3]);
+          gr.addColorStop(0, "rgba(11,31,20," + g[6] + ")"); gr.addColorStop(1, "rgba(11,31,20," + (1 - g[6]) + ")");
+          ctx.fillStyle = gr; ctx.fillRect(0, g[4], W, g[5]);
+        });
+        if (r.x > -e) {
+          var gl = ctx.createLinearGradient(r.x, 0, r.x + e, 0);
+          gl.addColorStop(0, "rgba(11,31,20,1)"); gl.addColorStop(1, "rgba(11,31,20,0)");
+          ctx.fillStyle = gl; ctx.fillRect(r.x - 1, r.y, e + 1, r.h);
+          var gR = ctx.createLinearGradient(r.x + r.w - e, 0, r.x + r.w, 0);
+          gR.addColorStop(0, "rgba(11,31,20,0)"); gR.addColorStop(1, "rgba(11,31,20,1)");
+          ctx.fillStyle = gR; ctx.fillRect(r.x + r.w - e, r.y, e + 1, r.h);
+        }
+      }
+    }
+    function progress() {
+      var r = sec.getBoundingClientRect(), span = sec.offsetHeight - stage.clientHeight;
+      return span > 0 ? cl(-r.top / span) : 0;
+    }
+    // scroll -> frame: hold the closed box a moment, play slowly, hold the open box at the end
+    function frameAt(p) { return cl((p - 0.04) / 0.84) * (N - 1); }
+    function steps(p) {
       var act = Math.min(4, Math.floor(p * 5));
       lis.forEach(function (li, i) { li.classList.toggle("on", i === act); });
       bar.style.height = (p * 100) + "%";
     }
-    if (reduce) { render(1, 0); return; }
-    function loop(time) {
-      cur += (target() - cur) * 0.1;
-      render(cur, time);
-      raf = visible ? requestAnimationFrame(loop) : 0;
+
+    size();
+    addEventListener("resize", size);
+    load(0);
+    if (reduce) {
+      load(N - 1);
+      steps(1);
+      (function w() { if (ok[N - 1]) { draw(N - 1); } else setTimeout(w, 100); })();
+      addEventListener("resize", function () { draw(N - 1); });
+      return;
     }
-    cur = target();
-    render(cur, 0);
+    var visible = false, raf = 0, cur = 0, shown = -1;
+    function tick() {
+      var p = progress(), target = frameAt(p);
+      cur += (target - cur) * 0.085;
+      if (Math.abs(target - cur) < 0.005) cur = target;
+      if (need || Math.abs(cur - shown) > 0.004) { draw(cur); shown = cur; need = false; }
+      steps(p);
+      raf = visible ? requestAnimationFrame(tick) : 0;
+    }
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) loadAll();
+    }, { rootMargin: "150% 0px" }).observe(sec);
     new IntersectionObserver(function (es) {
       visible = es[0].isIntersecting;
-      if (visible && !raf) raf = requestAnimationFrame(loop);
+      if (visible) { need = true; if (!raf) raf = requestAnimationFrame(tick); }
     }).observe(sec);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
