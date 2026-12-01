@@ -13,7 +13,8 @@
   html { scroll-behavior:smooth; }
   body { -webkit-tap-highlight-color:transparent; }
   /* nav */
-  .x-nav { position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:24px; padding:14px 24px; background:transparent; }
+  .x-nav { position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:24px; padding:14px 24px; background:transparent; transition:background .3s, backdrop-filter .3s; }
+  .x-nav.is-solid { background:rgba(11,31,20,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
   .x-brand { display:flex; align-items:center; gap:10px; font:600 13px/1 var(--mono); letter-spacing:.18em; color:#E8F5DA; text-decoration:none; margin-right:auto; min-height:44px; }
   .x-links { display:flex; gap:22px; }
   .x-links a { font:500 12px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:#E8F5DA; text-decoration:none; opacity:.8; min-height:44px; display:inline-flex; align-items:center; }
@@ -25,7 +26,12 @@
   /* hero */
   .x-hero { position:relative; height:100vh; min-height:520px; overflow:hidden; background:var(--bg0); }
   .x-hero__bg { position:absolute; inset:0; background:url("hero_poster.webp") 70% center/cover no-repeat; transform:scale(1); transform-origin:50% 50%; will-change:transform; }
-  @media (max-width:759px) { .x-hero__bg { background-position:88% center; } }
+  @media (max-width:759px) {
+    .x-hero__bg, .x-hero .x-herovid { top:calc(64px + 4vh); bottom:auto; left:0; right:0; height:calc(155vw * 0.558); }
+    .x-hero__bg { background-size:cover; background-position:100% center; -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 82%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 82%, transparent 100%); }
+    .x-hero .x-herovid { width:100%; object-fit:cover; object-position:100% center; -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 82%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 82%, transparent 100%); }
+    .x-hero::after { background:linear-gradient(to top, rgba(6,18,11,.95) 0%, rgba(6,18,11,.5) 40%, rgba(6,18,11,0) 60%); }
+  }
   .x-hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top right, rgba(6,18,11,.92) 0%, rgba(6,18,11,.6) 35%, rgba(6,18,11,0) 70%); pointer-events:none; }
   .x-hero__copy { position:absolute; z-index:1; left:48px; bottom:56px; right:48px; max-width:720px; }
   .x-hero__k { font:500 12px var(--mono); letter-spacing:.3em; color:var(--lime); }
@@ -54,17 +60,17 @@
   #load i { display:block; height:100%; width:0; background:var(--lime); transition:width .3s; }
   #load.done { opacity:0; }
   .lbl { position:absolute; left:0; top:0; z-index:3; text-align:center; pointer-events:none; width:240px; margin-left:-120px; transition:opacity .4s; will-change:transform; opacity:0; }
-  .lbl b { display:block; font:600 12px var(--mono); color:var(--lime); letter-spacing:.2em; }
-  .lbl strong { display:block; margin-top:4px; font:800 17px var(--sans); letter-spacing:.02em; }
-  .lbl span { display:block; margin-top:4px; font:400 12.5px var(--sans); color:var(--grey); }
-  .ov { left:48px; bottom:48px; width:min(460px, calc(100vw - 96px)); text-align:left; opacity:0; transform:translateY(20px); pointer-events:none; transition:opacity .6s, transform .6s; }
+  .lbl b { display:block; font:600 10.5px var(--mono); color:var(--lime); letter-spacing:.2em; }
+  .lbl strong { display:block; margin-top:3px; font:800 14px var(--sans); letter-spacing:.03em; }
+  .lbl span { display:block; margin-top:3px; font:400 11.5px/1.35 var(--sans); color:var(--grey); }
+  .ov { left:28px; bottom:26px; width:min(380px, calc(100vw - 56px)); text-align:left; opacity:0; transform:translateY(20px); pointer-events:none; transition:opacity .6s, transform .6s; }
   body.focus .ov { opacity:1; transform:none; }
   body.focus .ov .btns { pointer-events:auto; }
-  .ov .n { font:500 12px var(--mono); color:var(--lime); letter-spacing:.3em; }
-  .ov h2 { margin-top:6px; font:800 clamp(32px,2.9vw,40px)/1.05 var(--sans); letter-spacing:-.02em; }
-  .ov p { margin-top:8px; color:var(--grey); font-size:14px; line-height:1.4; }
-  .btns { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
-  .btns a { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 16px; border-radius:999px; font:600 14px var(--sans); text-decoration:none; }
+  .ov .n { font:500 11px var(--mono); color:var(--lime); letter-spacing:.3em; }
+  .ov h2 { margin-top:4px; font:800 clamp(20px,1.7vw,26px)/1.05 var(--sans); letter-spacing:-.01em; }
+  .ov p { margin-top:6px; color:var(--grey); font-size:13px; line-height:1.4; }
+  .btns { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+  .btns a { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 14px; border-radius:999px; font:600 13px var(--sans); text-decoration:none; }
   .b1 { background:var(--lime); color:#0B1F14; }
   .b2 { background:var(--wa); color:#06210F; }
   .foot { bottom:16px; left:0; right:0; text-align:center; font:400 12px var(--mono); color:#8A9E91; letter-spacing:.06em; pointer-events:none; transition:opacity .5s; }
@@ -92,10 +98,10 @@
   .src { display:none; }
   @media (max-width:640px) {
     .brand span { font-size:12px; letter-spacing:.12em; } .wa { padding:0 14px; font-size:13px; }
-    .head { top:72px; } .head p { font-size:13px; } .lbl { width:170px; margin-left:-85px; }
-    .ov { left:16px; right:84px; width:auto; bottom:calc(16px + env(safe-area-inset-bottom)); }
-    .ov h2 { font-size:26px; } .ov p { margin-top:6px; } .btns { margin-top:12px; gap:8px; } .btns a { flex:1 1 0; min-height:44px; padding:0 12px; white-space:nowrap; }
-    .lbl strong { font-size:14px; } .lbl span { font-size:12px; }
+    .head { top:76px; } .head h1 { font-size:24px; } .head p { font-size:12.5px; } .lbl { width:160px; margin-left:-80px; }
+    .ov { left:14px; right:84px; width:auto; bottom:calc(18px + env(safe-area-inset-bottom)); }
+    .ov h2 { font-size:19px; } .ov p { margin-top:4px; font-size:12px; } .btns { margin-top:10px; gap:6px; } .btns a { min-height:38px; padding:0 10px; font-size:12px; white-space:nowrap; }
+    .lbl b { font-size:9.5px; } .lbl strong { font-size:12px; } .lbl span { font-size:10.5px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition-duration:.01s !important; } }
 </style>
@@ -170,6 +176,9 @@
 const WA_NUMBER=""; function wa(t){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t)}
 document.querySelectorAll("[data-wa]").forEach((a) => (a.href = wa("Assalam o Alaikum! I want to source products.")));
 
+// nav: glass background once scrolled, so it never sits over a heading
+(() => { const n = document.querySelector('.x-nav'); const u = () => n.classList.toggle('is-solid', scrollY > 40); addEventListener('scroll', u, { passive: true }); u(); })();
+
 // hero: background scales 1.0 → 1.08 with scroll
 (() => {
   const bg = document.getElementById("heroBg");
@@ -234,15 +243,15 @@ function ovBox() {
 // place the big focus scene (px extents around the hero centre) in the upper/centre area;
 // when its foot would reach the text block's rows, move it up, then right
 function placeScene(p) {
-  const W = innerWidth, H = innerHeight, T = 72, B = H - 36;
+  const W = innerWidth, H = innerHeight, small = W < 700, T = small ? 70 : 72, B = small ? ovBox().top - 10 : H - 36;
   const cy = T + p.up + Math.max(0, (B - T - p.up - p.down) / 2);
   const cx = W / 2;
-  const fit = cy + p.down <= B && p.rA + p.moonR <= W / 2 - 32;
+  const fit = cy + p.down <= B && (small || p.rA + p.moonR <= W / 2 - 32);
   return { cx, cy, fit };
 }
 // sizes of the focus scene in px: hero ~38% of the viewport height, ring ~66% of its width
 function focusPx(heroH, heroW, moonR) {
-  const W = innerWidth, H = innerHeight, small = W < 700, rA = Math.min((small ? 0.36 : 0.25) * W, 0.78 * (H - 110));
+  const W = innerWidth, H = innerHeight, small = W < 700, rA = Math.min((small ? 0.4 : 0.25) * W, 0.78 * (H - 110));
   const hh = heroH / 2, dyR = 0.3 * hh, need = hh + moonR - dyR + 10;
   const hi = Math.min(need, (small ? 0.8 : 0.6) * rA);
   let r, P;
@@ -323,7 +332,7 @@ function fallback() {
       const W = innerWidth, H = innerHeight, f = figs[i], w = f.querySelector(".x-st").offsetWidth;
       let k, L;
       for (let sc = 1; sc > 0.5; sc -= 0.07) {
-        const heroPx = Math.min(0.31 * H, (W < 700 ? 0.52 : 0.34) * W) * sc;
+        const heroPx = Math.min((W < 700 ? 0.36 : 0.31) * H, (W < 700 ? 0.7 : 0.34) * W) * sc;
         k = heroPx / (0.72 * w);
         L = focusPx(heroPx, 0.8 * w * k, 0.15 * w * k);
         if (L.r.fit) break;
@@ -519,7 +528,7 @@ function fitFocus() {
   CATS.forEach((c) => {
     let S, f, ms, L;
     for (let sc = 1; sc > 0.3; sc -= 0.05) {
-      const heroPx = Math.min(0.30 * Ht, ((W < 700 ? 0.52 : 0.34) * W * c.h) / c.w) * sc;
+      const heroPx = Math.min((W < 700 ? 0.36 : 0.30) * Ht, ((W < 700 ? 0.7 : 0.34) * W * c.h) / c.w) * sc;
       S = heroPx / (c.h * pu); f = S * pu;
       ms = 0.45 * Math.max(c.h, 0.8 * c.w);
       L = focusPx(heroPx, c.w * f, c.mh * ms * f);
@@ -666,7 +675,7 @@ function frame() {
     });
 
     // HTML label under hero
-    proj.set(0, G.oy - G.ry - G.mH - 0.12, 0);
+    proj.set(0, G.oy - G.ry - G.mH - 0.1, G.rz * cth);
     c.g.localToWorld(proj).project(camera);
     const lx = (proj.x * 0.5 + 0.5) * innerWidth, ly = (-proj.y * 0.5 + 0.5) * innerHeight;
     c.label.style.transform = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)`;

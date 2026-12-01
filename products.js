@@ -1,21 +1,25 @@
 (function () {
+  // ===== EDIT HERE: products, rate (per piece) and MOQ =====
+  // rate: just the number, CURRENCY is added in front. Leave rate "" to show "Ask rate".
+  // moq: minimum order quantity, e.g. "50 pcs". (Current numbers are SAMPLES, change them.)
+  var CURRENCY = "$";
   var PRODUCTS = [
-    { name: "Wireless Headphones", cat: "Electronics", img: "p_headphones.webp" },
-    { name: "Wireless Earbuds", cat: "Electronics", img: "p_earbuds.webp" },
-    { name: "Fast Charger", cat: "Electronics", img: "p_charger.webp" },
-    { name: "USB-C Cable", cat: "Electronics", img: "p_cable.webp" },
-    { name: "Smart Watch", cat: "Electronics", img: "p_watch.webp" },
-    { name: "Sneakers", cat: "Fashion", img: "p_sneaker.webp" },
-    { name: "Handbag", cat: "Fashion", img: "p_bag.webp" },
-    { name: "Sunglasses", cat: "Fashion", img: "p_sunglasses.webp" },
-    { name: "Blender", cat: "Home & Kitchen", img: "p_blender.webp" },
-    { name: "Electric Kettle", cat: "Home & Kitchen", img: "p_kettle.webp" },
-    { name: "Ceramic Mug", cat: "Home & Kitchen", img: "p_mug.webp" },
-    { name: "Non-stick Pan", cat: "Home & Kitchen", img: "p_pan.webp" },
-    { name: "Face Serum", cat: "Beauty & Health", img: "p_serum.webp" },
-    { name: "Face Cream", cat: "Beauty & Health", img: "p_cream.webp" },
-    { name: "Lipstick", cat: "Beauty & Health", img: "p_lipstick.webp" },
-    { name: "Perfume", cat: "Beauty & Health", img: "p_perfume.webp" }
+    { name: "Wireless Headphones", rate: "18", moq: "50 pcs", cat: "Electronics", img: "p_headphones.webp" },
+    { name: "Wireless Earbuds", rate: "12", moq: "100 pcs", cat: "Electronics", img: "p_earbuds.webp" },
+    { name: "Fast Charger", rate: "6", moq: "100 pcs", cat: "Electronics", img: "p_charger.webp" },
+    { name: "USB-C Cable", rate: "2", moq: "200 pcs", cat: "Electronics", img: "p_cable.webp" },
+    { name: "Smart Watch", rate: "22", moq: "50 pcs", cat: "Electronics", img: "p_watch.webp" },
+    { name: "Sneakers", rate: "25", moq: "30 pairs", cat: "Fashion", img: "p_sneaker.webp" },
+    { name: "Handbag", rate: "20", moq: "30 pcs", cat: "Fashion", img: "p_bag.webp" },
+    { name: "Sunglasses", rate: "5", moq: "100 pcs", cat: "Fashion", img: "p_sunglasses.webp" },
+    { name: "Blender", rate: "28", moq: "20 pcs", cat: "Home & Kitchen", img: "p_blender.webp" },
+    { name: "Electric Kettle", rate: "14", moq: "30 pcs", cat: "Home & Kitchen", img: "p_kettle.webp" },
+    { name: "Ceramic Mug", rate: "3", moq: "100 pcs", cat: "Home & Kitchen", img: "p_mug.webp" },
+    { name: "Non-stick Pan", rate: "10", moq: "50 pcs", cat: "Home & Kitchen", img: "p_pan.webp" },
+    { name: "Face Serum", rate: "4", moq: "100 pcs", cat: "Beauty & Health", img: "p_serum.webp" },
+    { name: "Face Cream", rate: "4", moq: "100 pcs", cat: "Beauty & Health", img: "p_cream.webp" },
+    { name: "Lipstick", rate: "2", moq: "200 pcs", cat: "Beauty & Health", img: "p_lipstick.webp" },
+    { name: "Perfume", rate: "9", moq: "50 pcs", cat: "Beauty & Health", img: "p_perfume.webp" }
   ];
   var CATS = ["All", "Electronics", "Fashion", "Home & Kitchen", "Beauty & Health"];
   var QUESTIONS = ["Is it available?", "Send me more details", "I'm ready — what's the process?"];
@@ -42,7 +46,11 @@
 #products .x-tilt img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.45));transition:filter .3s,transform .3s}
 #products .x-it:hover .x-tilt img{filter:drop-shadow(0 0 22px rgba(163,230,53,.55)) drop-shadow(0 18px 18px rgba(0,0,0,.4));transform:scale(1.04)}
 #products .x-row{display:flex;align-items:center;gap:8px;margin-top:10px}
-#products .x-nm{font-size:14px;color:rgba(255,255,255,.82)}
+#products .x-nm{font-size:14px;color:rgba(255,255,255,.9);display:block}
+#products .x-txt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+#products .x-meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px;line-height:1.2}
+#products .x-rate{color:#A3E635;font-weight:600}
+#products .x-moq{color:rgba(255,255,255,.6)}
 #products .x-add{position:relative;flex-shrink:0;width:46px;height:46px;border-radius:50%;border:0;background:#A3E635;color:#0B1F14;font:600 18px/1 inherit;font-family:inherit;cursor:pointer;display:grid;place-items:center;transition:transform .2s,background .2s}
 #products .x-add::before{content:"";position:absolute;inset:-6px}
 #products .x-add:hover{transform:scale(1.1)}
@@ -53,7 +61,11 @@
   #products .x-field{grid-template-columns:repeat(2,1fr);column-gap:12px}
   #products .x-tilt{width:120px;height:120px}
   #products .x-it:nth-child(even){transform:translateY(28px)}
+  #products .x-nm{font-size:13px}
+  #products .x-meta{font-size:11px;flex-direction:column}
+  #products .x-add{width:44px;height:44px}
 }
+.x-list .x-pm{display:block;font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
 @media (prefers-reduced-motion:reduce){#products .x-bob{animation:none}#products .x-it,#products .x-tilt{transition:opacity .2s}}
 .x-sbox{position:fixed;left:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;border:1px solid rgba(163,230,53,.35);background:rgba(15,42,26,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#A3E635;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:scale(0);opacity:0;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s}
 .x-sbox.is-on{transform:scale(1);opacity:1}
@@ -93,6 +105,7 @@
   var WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
   var BOX_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>';
 
+  function rateText(p) { return p.rate ? CURRENCY + p.rate + " / pc" : "Ask rate"; }
   function slug(s) { return s.toLowerCase().replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   function waLink(t) { return typeof wa === "function" ? wa(t) : "https://wa.me/?text=" + encodeURIComponent(t); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -136,7 +149,7 @@
       it.innerHTML =
         '<div class="x-bob" style="--t:' + (4 + Math.random() * 3).toFixed(2) + "s;--d:-" + (Math.random() * 6).toFixed(2) + 's">' +
         '<div class="x-tilt"><img alt="' + p.name + '" loading="lazy" decoding="async"></div></div>' +
-        '<div class="x-row"><span class="x-nm">' + p.name + '</span><button type="button" class="x-add" aria-label="Add to box">+</button></div>';
+        '<div class="x-row"><div class="x-txt"><span class="x-nm">' + p.name + '</span><span class="x-meta"><span class="x-rate">' + rateText(p) + '</span><span class="x-moq">MOQ ' + (p.moq || "ask") + '</span></span></div><button type="button" class="x-add" aria-label="Add to box">+</button></div>';
       it.querySelector("img").src = p.src;
       field.appendChild(it);
       it.querySelector(".x-add").addEventListener("click", function () { toggle(i, it); });
@@ -260,7 +273,7 @@
       cart.forEach(function (c) {
         var p = PRODUCTS[c.i];
         var li = el("li", "",
-          '<img alt=""><span class="x-n">' + p.name + '</span><span class="x-q">' +
+          '<img alt=""><span class="x-n">' + p.name + '<small class="x-pm">' + rateText(p) + ' · MOQ ' + (p.moq || "ask") + '</small></span><span class="x-q">' +
           '<button type="button" class="x-ib" data-a="dec" aria-label="Fewer ' + p.name + '">−</button><span>' + c.qty + "</span>" +
           '<button type="button" class="x-ib" data-a="inc" aria-label="More ' + p.name + '">+</button></span>' +
           '<button type="button" class="x-ib x-rm" data-a="rm" aria-label="Remove ' + p.name + '">Remove</button>');
@@ -365,7 +378,7 @@
     sheet.querySelector(".x-send").addEventListener("click", function () {
       if (!cart.length) return;
       var lines = ["Assalam o Alaikum Global Sourcing!", "My sourcing list:"];
-      cart.forEach(function (c, k) { lines.push(k + 1 + ". " + PRODUCTS[c.i].name + " x" + c.qty); });
+      cart.forEach(function (c, k) { var P = PRODUCTS[c.i]; lines.push(k + 1 + ". " + P.name + " x" + c.qty + " (" + rateText(P) + ", MOQ " + (P.moq || "ask") + ")"); });
       lines.push("Question: " + QUESTIONS[q]);
       var nm = nameIn.value.trim();
       if (nm) lines.push("Name: " + nm);

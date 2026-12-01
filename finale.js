@@ -17,17 +17,24 @@ document.addEventListener("DOMContentLoaded", function () {
     "#contact .x-sub{font:var(--type-body);color:rgba(255,255,255,.75);max-width:30em;margin:0 auto 28px;position:relative;z-index:2}",
     "#contact .x-wa{display:inline-flex;align-items:center;gap:10px;min-height:var(--tap);padding:0 26px;border-radius:var(--r-pill);background:#25D366;color:#0B1F14;font:var(--type-label);font-weight:600;text-decoration:none;position:relative;z-index:2;transition:transform var(--dur-quick) var(--ease-out)}",
     "#contact .x-wa:hover{transform:translateY(-2px)}",
-    "#contact .x-soc{position:absolute;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.06);z-index:1;animation:x-drift 9s ease-in-out infinite;transition:box-shadow var(--dur-quick),color var(--dur-quick)}",
-    "#contact .x-soc svg{width:26px;height:26px}",
-    "#contact .x-soc:hover,#contact .x-soc:focus-visible{color:#A3E635;box-shadow:0 0 0 1px #A3E635,0 0 28px rgba(163,230,53,.55);animation-play-state:paused}",
+    "#contact .x-soc{position:absolute;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#333;box-shadow:0 14px 34px rgba(0,0,0,.45);z-index:1;animation:x-drift 9s ease-in-out infinite;transition:box-shadow var(--dur-quick),color var(--dur-quick)}",
+    "#contact .x-soc svg{width:36px;height:36px}",
+    "#contact .x-soc.s-instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);box-shadow:0 12px 34px rgba(214,36,159,.45)}",
+    "#contact .x-soc.s-facebook{background:#1877F2;box-shadow:0 12px 34px rgba(24,119,242,.45)}",
+    "#contact .x-soc.s-tiktok{background:#010101;box-shadow:-3px -3px 0 #25F4EE,3px 3px 0 #FE2C55,0 12px 34px rgba(254,44,85,.35)}",
+    "#contact .x-soc.s-youtube{background:#FF0000;box-shadow:0 12px 34px rgba(255,0,0,.45)}",
+    "#contact .x-soc.s-whatsapp{background:#25D366;color:#fff;box-shadow:0 12px 34px rgba(37,211,102,.45)}",
+    "#contact .x-soc:hover,#contact .x-soc:focus-visible{outline:3px solid #A3E635;outline-offset:4px;animation-play-state:paused}",
     "#contact .x-soc:nth-of-type(1){left:9%;top:18%;animation-delay:0s}",
     "#contact .x-soc:nth-of-type(2){right:10%;top:14%;animation-delay:-2s;animation-duration:11s}",
     "#contact .x-soc:nth-of-type(3){left:6%;bottom:16%;animation-delay:-4s;animation-duration:10s}",
     "#contact .x-soc:nth-of-type(4){right:7%;bottom:20%;animation-delay:-6s;animation-duration:12s}",
-    "#contact .x-soc:nth-of-type(5){left:50%;top:6%;margin-left:-28px;animation-delay:-3s;animation-duration:13s}",
+    "#contact .x-soc:nth-of-type(5){left:20%;bottom:6%;animation-delay:-3s;animation-duration:13s}",
+    "#contact .x-socrow{display:contents}",
+    "@media (max-width:760px){footer.x-foot{padding-right:88px}}",
     "@keyframes x-drift{0%,100%{transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotate(0)}25%{transform:translate3d(10px,-14px,30px) rotateX(14deg) rotateY(-18deg) rotate(4deg)}50%{transform:translate3d(-6px,-22px,-20px) rotateX(-10deg) rotateY(16deg) rotate(-3deg)}75%{transform:translate3d(-12px,-6px,20px) rotateX(8deg) rotateY(-10deg) rotate(2deg)}}",
     "#contact a.x-wa,.x-foot nav a{display:inline-flex!important;align-items:center;min-height:44px!important;min-width:44px;padding-top:12px;padding-bottom:12px;box-sizing:border-box;line-height:20px}",
-    "@media (max-width:640px){#contact .x-soc:nth-of-type(5){display:none}#contact .x-soc{width:48px;height:48px}}",
+    "@media (max-width:760px){#contact .x-socrow{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:34px auto 0;position:relative;z-index:2}#contact .x-soc{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:0!important;width:58px;height:58px}#contact .x-soc svg{width:28px;height:28px}}",
     "@media (prefers-reduced-motion:reduce){#contact .x-soc{animation:none}}",
     "#ad{max-width:1200px;margin:48px auto}",
     "#ad .x-ad{position:relative;aspect-ratio:16/9;border-radius:var(--r-xl);overflow:hidden;background:#0B1F14}",
@@ -59,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var loud = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 
   function soc(name, href, label) {
-    return '<a class="x-soc" href="' + href + '" target="_blank" rel="noopener" aria-label="' + label + '">' + I[name] + "</a>";
+    return '<a class="x-soc s-' + name + '" href="' + href + '" target="_blank" rel="noopener" aria-label="' + label + '">' + I[name] + "</a>";
   }
 
   // A) Contact
@@ -67,15 +74,16 @@ document.addEventListener("DOMContentLoaded", function () {
   contact.id = "contact";
   contact.setAttribute("data-nav", "Contact");
   contact.innerHTML =
+    '<p class="x-eye">04 / STAY CLOSE</p>' +
+    "<h2>New products every week.</h2>" +
+    '<p class="x-sub">Join our WhatsApp channel for new arrivals and sourcing tips.</p>' +
+    '<a class="x-wa" href="' + WA_CHANNEL + '" target="_blank" rel="noopener">' + I.whatsapp.replace("<svg ", '<svg width="20" height="20" ') + "Join WhatsApp channel</a>" +
+    '<div class="x-socrow">' +
     soc("instagram", SOCIAL.instagram, "Instagram") +
     soc("facebook", SOCIAL.facebook, "Facebook") +
     soc("tiktok", SOCIAL.tiktok, "TikTok") +
     soc("youtube", SOCIAL.youtube, "YouTube") +
-    soc("whatsapp", waHref, "WhatsApp") +
-    '<p class="x-eye">04 / STAY CLOSE</p>' +
-    "<h2>New products every week.</h2>" +
-    '<p class="x-sub">Join our WhatsApp channel for new arrivals and sourcing tips.</p>' +
-    '<a class="x-wa" href="' + WA_CHANNEL + '" target="_blank" rel="noopener">' + I.whatsapp.replace("<svg ", '<svg width="20" height="20" ') + "Join WhatsApp channel</a>";
+    soc("whatsapp", waHref, "WhatsApp") + "</div>";
 
   // B) Ad
   var ad = document.createElement("section");
