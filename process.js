@@ -128,11 +128,11 @@
       var A = imgs[ia], r = rect(A.naturalWidth, A.naturalHeight);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "#0B1F14";
-      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, W, H);
       ctx.drawImage(A, r.x, r.y, r.w, r.h);
       if (t > 0.02 && ok[b] && b !== ia) { ctx.globalAlpha = t; ctx.drawImage(imgs[b], r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
-      fade(r);
+      ctx.globalCompositeOperation = "destination-out"; fade(r); ctx.globalCompositeOperation = "source-over";
     }
     function progress() {
       var r = sec.getBoundingClientRect(), span = sec.offsetHeight - stage.clientHeight;
