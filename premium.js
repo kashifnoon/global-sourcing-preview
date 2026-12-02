@@ -228,13 +228,14 @@ html[data-theme=cream] body #contact .x-direct{color:var(--ink-2)!important}
 html[data-theme=cream] .x-lensc{mix-blend-mode:difference}
 
 /* ================= LIGHT: porcelain white, black type, forest green accents ================= */
-html[data-theme=light]{--bg:#F5F4EF;--floor:#ECEAE3;--ov:245,244,239;--tint:255,255,255;--acc:#1F6B41;--acc-rgb:31,107,65;--acc1:#2E7D4F;--acc2:#165232;--on-acc:#FFFFFF;
-  --a1:rgba(208,234,215,.5);--a2:rgba(255,255,255,.95);--a3:rgba(236,222,193,.5);
+html[data-theme=light]{--bg:#E8EAEC;--floor:#DDE0E3;--ov:232,234,236;--tint:255,255,255;--acc:#1F6B41;--acc-rgb:31,107,65;--acc1:#2E7D4F;--acc2:#165232;--on-acc:#FFFFFF;
+  --a1:rgba(205,226,214,.45);--a2:rgba(255,255,255,.9);--a3:rgba(200,205,212,.5);
   --ink:#0E1310;--ink-2:rgba(14,19,16,.62);--ink-3:rgba(14,19,16,.42);--line:rgba(14,19,16,.08);--line-2:rgba(14,19,16,.14);
   --glass:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.5));
   --glass-sh:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(14,19,16,.04),0 1px 2px rgba(16,30,22,.06),0 22px 48px -24px rgba(16,44,28,.30)}
 html[data-theme=light] body{color:var(--ink)}
-html[data-theme=light] .p-aura{background:radial-gradient(70% 55% at 12% -5%,#FFFFFF 0%,rgba(255,255,255,0) 60%),radial-gradient(60% 50% at 100% 35%,rgba(214,234,220,.75),transparent 62%),radial-gradient(60% 50% at 20% 105%,rgba(238,227,204,.7),transparent 62%),linear-gradient(180deg,#F7F6F2,#F1F0EA)}
+html[data-theme=light] .p-aura{background:radial-gradient(65% 50% at 10% -8%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 60%),radial-gradient(55% 45% at 95% 20%,rgba(255,255,255,.7),transparent 60%),radial-gradient(60% 50% at 100% 70%,rgba(198,214,205,.55),transparent 62%),radial-gradient(70% 55% at 0% 100%,rgba(190,196,202,.6),transparent 62%),linear-gradient(165deg,#F2F3F4 0%,#E6E8EA 38%,#DCDFE2 70%,#E9EBEC 100%)}
+html[data-theme=light] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);opacity:.7}
 html[data-theme=light] .p-aura i{opacity:.8;filter:blur(110px)}
 html[data-theme=light] .p-grain{filter:invert(1);mix-blend-mode:multiply;opacity:.045}
 html[data-theme=light] ::selection{background:rgba(31,107,65,.18);color:var(--ink)}
@@ -268,7 +269,11 @@ html[data-theme=light] body #process li b{color:var(--ink)}
   html[data-theme=light] body #process .x-copy{max-width:none!important;transform:none!important;top:calc(74px + 42vh + 22px)!important}
 }
 /* categories */
-html[data-theme=light] body #categories{background:radial-gradient(55% 50% at 50% 55%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%)!important}
+html[data-theme=light] body #categories{background:radial-gradient(55% 50% at 50% 55%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)!important}
+html[data-theme=light] body #categories::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 65% at 50% 50%,rgba(14,22,18,.20),rgba(14,22,18,.42));opacity:0;transition:opacity .9s ease}
+html[data-theme=light] body.focus #categories::before{opacity:1}
+html[data-theme=light] body #categories #gl{z-index:1}
+html[data-theme=light] body.focus .ov{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-radius:22px;padding:18px 20px;box-shadow:inset 0 1px 0 #fff,0 20px 44px -22px rgba(0,0,0,.4)}
 html[data-theme=light] body .lbl strong{color:var(--ink)!important}
 html[data-theme=light] body .x-ring{border-color:rgba(31,107,65,.45)!important;box-shadow:0 0 22px rgba(31,107,65,.12)!important}
 html[data-theme=light] body .x-st .h{filter:drop-shadow(0 24px 22px rgba(16,40,26,.22))!important}
@@ -277,10 +282,10 @@ html[data-theme=light] body #load{background:rgba(14,19,16,.08)!important}
 html[data-theme=light] body .ov .btns .b1{color:var(--ink)!important}
 /* products */
 html[data-theme=light] body #products .x-pill[aria-pressed="true"],html[data-theme=light] body .x-chip[aria-checked="true"]{background:#0E1310!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 24px -10px rgba(14,19,16,.45)!important}
-html[data-theme=light] body #products .x-tilt img{filter:drop-shadow(0 22px 18px rgba(30,40,30,.20)) saturate(1.04)!important}
-html[data-theme=light] body #products .x-it:hover .x-tilt img{filter:drop-shadow(0 32px 26px rgba(30,44,32,.24)) brightness(1.03)!important}
+html[data-theme=light] body #products .x-tilt img{filter:drop-shadow(0 1px 1.5px rgba(10,20,15,.28)) drop-shadow(0 10px 12px rgba(10,20,15,.18)) drop-shadow(0 28px 26px rgba(10,20,15,.22)) saturate(1.04)!important}
+html[data-theme=light] body #products .x-it:hover .x-tilt img{filter:drop-shadow(0 1px 1.5px rgba(10,20,15,.3)) drop-shadow(0 16px 16px rgba(10,20,15,.2)) drop-shadow(0 40px 34px rgba(10,20,15,.26)) brightness(1.03)!important}
 html[data-theme=light] body #products .x-tilt::before{background:radial-gradient(circle,rgba(255,255,255,1),transparent 65%)}
-html[data-theme=light] body #products .x-tilt::after{background:radial-gradient(ellipse at center,rgba(30,40,30,.30),transparent 70%)}
+html[data-theme=light] body #products .x-tilt::after{background:radial-gradient(ellipse at center,rgba(10,20,15,.42),transparent 70%)}
 html[data-theme=light] body #products .x-add:focus-visible{outline-color:#0E1310}
 /* order box + sheet */
 html[data-theme=light] body .x-sbox{color:var(--ink)!important}
@@ -315,7 +320,7 @@ html[data-theme=light] body #call .acts .c{color:var(--ink)!important}
 html[data-theme=light] body .x-foot .x-mark{color:var(--ink)!important}
 html[data-theme=light] body .x-foot::before{background:linear-gradient(90deg,transparent,rgba(14,19,16,.14),transparent)}
 html[data-theme=light] .x-lensc{mix-blend-mode:difference}
-html[data-theme=light] .p-intro{background:#F5F4EF}
+html[data-theme=light] .p-intro{background:linear-gradient(165deg,#F2F3F4,#DCDFE2)}
 html[data-theme=light] .p-intro div{background-image:linear-gradient(100deg,rgba(14,19,16,.3) 30%,#0E1310 50%,rgba(14,19,16,.3) 70%)}
 html[data-theme=light] .p-intro svg{stroke:#1F6B41}
 `;

@@ -466,6 +466,7 @@ CATS.forEach((c, i) => {
   const w = Math.min(BH * a, BW), h = w / a;
   c.hero = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.02, color: LIGHT ? 0xffffff : 0xdddddd }));
   c.h = h; c.w = w;
+  if (LIGHT) { c.dsh = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.12, h * 1.12), new THREE.MeshBasicMaterial({ map: blurTex(t.image), color: 0x0a1410, transparent: true, opacity: 0, depthWrite: false })); c.dshM = []; }
   c.mw = Math.max(...c.moons.map((m) => Math.min(tex[m].a, 1.4))) / 2;
   c.mh = Math.max(...c.moons.map((m) => Math.min(tex[m].a, 1.4) / tex[m].a)) / 2;
   c.fPos = new THREE.Vector3(0, 0, 1.2); c.fS = 1; c.fy = innerHeight / 2;
@@ -486,8 +487,10 @@ CATS.forEach((c, i) => {
     s.userData.a = tex[m].a; s.userData.b = 0; g.add(s); c.moonS.push(s);
     const gh = new THREE.Sprite(new THREE.SpriteMaterial({ map: blurTex(tex[m].img), transparent: true, opacity: 0, depthTest: false, depthWrite: false }));
     gh.renderOrder = -50; g.add(gh); c.ghosts.push(gh);
+    if (LIGHT) { const sd = new THREE.Sprite(new THREE.SpriteMaterial({ map: blurTex(tex[m].img), color: 0x0a1410, transparent: true, opacity: 0, depthTest: false, depthWrite: false })); g.add(sd); c.dshM.push(sd); }
   });
   g.add(c.glow, c.shadow, c.hero, c.hit, c.orbit);
+  if (c.dsh) g.add(c.dsh);
   c.f = 0; c.o = 0; c.n = 0; c.home = new THREE.Vector3(); c.homeS = 1;
 });
 
@@ -683,6 +686,7 @@ function frame() {
     const hw = (c.w / 2) * Math.abs(Math.cos(c.hero.rotation.y)), hh = c.h / 2;
     c.glow.renderOrder = c.shadow.renderOrder = c.line.renderOrder = c.ring.renderOrder = R + 1;
     c.hero.renderOrder = c.hit.renderOrder = R + 5;
+    if (c.dsh) { c.dsh.position.set(c.hero.position.x + 0.07, c.hero.position.y - 0.16, c.hero.position.z - 0.08); c.dsh.rotation.copy(c.hero.rotation); c.dsh.renderOrder = R + 4; c.dsh.material.opacity = 0.34 * c.hero.material.opacity; }
     c.moonS.forEach((s, j) => {
       const a = time * lerp(0.45, 0.3, e) + j * (Math.PI * 2 / 3) + i, sa = Math.sin(a);
       const asp = s.userData.a, sw = G.ms * Math.min(asp, 1.4), sh = sw / asp;
@@ -694,6 +698,7 @@ function frame() {
       s.userData.b += ((over ? 1 : 0) - s.userData.b) * k2;
       s.renderOrder = R + (z < 0 || over ? 2 : 8);
       s.material.opacity = (1 - 0.45 * s.userData.b) * (1 - 0.9 * o) * inP;
+      if (c.dshM) { const sd = c.dshM[j]; sd.position.set(x + sw * 0.04, y - sh * 0.09, z - 0.01); sd.scale.set(sw * 1.12, sh * 1.12, 1); sd.renderOrder = s.renderOrder - 1; sd.material.opacity = 0.3 * s.material.opacity; }
     });
     c.ghosts.forEach((gh, j) => {
       const a = time * 0.12 + j * 2.1 + i;
@@ -733,14 +738,14 @@ setTimeout(() => {
 }, 250);
 })();
 </script>
-<script src="hero-seq.js?v=1796212866"></script>
-    <script src="process.js?v=1796212866"></script>
+<script src="hero-seq.js?v=1796214463"></script>
+    <script src="process.js?v=1796214463"></script>
 <div id="products-imgs" hidden><img src="p_headphones.webp" alt="" /><img src="p_earbuds.webp" alt="" /><img src="p_charger.webp" alt="" /><img src="p_cable.webp" alt="" /><img src="p_watch.webp" alt="" /><img src="p_sneaker.webp" alt="" /><img src="p_bag.webp" alt="" /><img src="p_sunglasses.webp" alt="" /><img src="p_blender.webp" alt="" /><img src="p_kettle.webp" alt="" /><img src="p_mug.webp" alt="" /><img src="p_pan.webp" alt="" /><img src="p_serum.webp" alt="" /><img src="p_cream.webp" alt="" /><img src="p_lipstick.webp" alt="" /><img src="p_perfume.webp" alt="" /></div>
-    <script src="products.js?v=1796212866"></script>
+    <script src="products.js?v=1796214463"></script>
 <div id="finale-imgs" hidden><img src="hero_poster.webp" alt="" /></div>
-    <script src="finale.js?v=1796212866"></script>
+    <script src="finale.js?v=1796214463"></script>
     <script src="lenis.min.js"></script>
-    <script src="premium.js?v=1796212866"></script>
+    <script src="premium.js?v=1796214463"></script>
 <style>
 html.x-lens, html.x-lens * { cursor:none !important; }
 html.x-lens input, html.x-lens textarea { cursor:text !important; }
