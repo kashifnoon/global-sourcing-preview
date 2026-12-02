@@ -270,7 +270,7 @@ html[data-theme=light] body #process li b{color:var(--ink)}
 }
 /* categories */
 html[data-theme=light] body #categories{background:radial-gradient(55% 50% at 50% 55%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)!important}
-html[data-theme=light] body #categories::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 65% at 50% 50%,rgba(14,22,18,.20),rgba(14,22,18,.42));opacity:0;transition:opacity .9s ease}
+html[data-theme=light] body #categories::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 65% at 50% 50%,rgba(14,22,18,.28),rgba(14,22,18,.52));opacity:0;transition:opacity .9s ease}
 html[data-theme=light] body.focus #categories::before{opacity:1}
 html[data-theme=light] body #categories #gl{z-index:1}
 html[data-theme=light] body.focus .ov{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-radius:22px;padding:18px 20px;box-shadow:inset 0 1px 0 #fff,0 20px 44px -22px rgba(0,0,0,.4)}
