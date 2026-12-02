@@ -301,7 +301,8 @@ html[data-theme=light] body .ov .btns .b1{color:var(--ink)!important}
 html[data-theme=light] body #products .x-pill[aria-pressed="true"],html[data-theme=light] body .x-chip[aria-checked="true"]{background:#0E1310!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 24px -10px rgba(14,19,16,.45)!important}
 html[data-theme=light] body #products .x-tilt img{filter:drop-shadow(0 1px 1.5px rgba(10,20,15,.28)) drop-shadow(0 10px 12px rgba(10,20,15,.18)) drop-shadow(0 28px 26px rgba(10,20,15,.22)) saturate(1.04)!important}
 html[data-theme=light] body #products .x-it:hover .x-tilt img{filter:drop-shadow(0 1px 1.5px rgba(10,20,15,.3)) drop-shadow(0 16px 16px rgba(10,20,15,.2)) drop-shadow(0 40px 34px rgba(10,20,15,.26)) brightness(1.03)!important}
-html[data-theme=light] body #products .x-tilt::before{background:radial-gradient(circle,rgba(255,255,255,1),transparent 65%)}
+html[data-theme=light] body #products .x-tilt::before{inset:-4% -4% 0;background:radial-gradient(circle at 50% 52%,rgba(163,230,53,.6) 0%,rgba(46,125,79,.42) 34%,rgba(46,125,79,.14) 55%,transparent 70%);filter:blur(6px);transform:scale(.85);transition:opacity .6s var(--e),transform .8s var(--e)}
+html[data-theme=light] body #products .x-it:hover .x-tilt::before{opacity:1;transform:scale(1.05)}
 html[data-theme=light] body #products .x-tilt::after{background:radial-gradient(ellipse at center,rgba(10,20,15,.42),transparent 70%)}
 html[data-theme=light] body #products .x-add:focus-visible{outline-color:#0E1310}
 /* order box + sheet */
