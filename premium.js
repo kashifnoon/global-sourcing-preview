@@ -345,12 +345,13 @@ html[data-theme=light] .gl{background-image:radial-gradient(220px circle at var(
 `;
 
   // intro first, so the page never flashes unstyled
-  var intro = document.createElement("div");
+  var pre = document.getElementById("gs-pre"), intro = pre || document.createElement("div");
   intro.className = "p-intro";
   intro.setAttribute("aria-hidden", "true");
-  intro.innerHTML = '<div><svg viewBox="0 0 26 26" fill="none" stroke-width="1.6"><circle cx="13" cy="13" r="11"/><ellipse cx="13" cy="13" rx="4.8" ry="11"/><path d="M2 13h22M4 7.5h18M4 18.5h18"/></svg>Global Sourcing</div>';
-  if (!reduce) document.body.appendChild(intro);
-  var t0 = Date.now();
+  if (!pre) intro.innerHTML = '<div><svg viewBox="0 0 26 26" fill="none" stroke-width="1.6"><circle cx="13" cy="13" r="11"/><ellipse cx="13" cy="13" rx="4.8" ry="11"/><path d="M2 13h22M4 7.5h18M4 18.5h18"/></svg>Global Sourcing</div>';
+  if (!reduce && !pre) document.body.appendChild(intro);
+  if (reduce && pre) pre.remove();
+  var t0 = Date.now() - (pre ? 400 : 0);
   function hideIntro() { setTimeout(function () { intro.classList.add("p-off"); setTimeout(function () { intro.remove(); }, 1000); }, Math.max(0, 650 - (Date.now() - t0))); }
   window.addEventListener("load", hideIntro);
   setTimeout(hideIntro, 2200);
