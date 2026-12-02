@@ -440,6 +440,7 @@ html[data-theme=light] .gl{background-image:radial-gradient(220px circle at var(
 /* ===== water float: the page drifts like it sits on water, and ripples with scroll speed ===== */
 (function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (matchMedia("(pointer: coarse)").matches || innerWidth < 760) return; /* phones: no float loop, keeps scroll smooth */
   var SEL = ".x-hero__copy,#process canvas,#process .x-copy,#categories .head,#gl,#products h2,#products .x-pills,#products .x-it,#contact,#ad .x-ad,#call .k,#call .num,#call .acts,.x-foot";
   var els = [], hov = [], last = null, v = 0, run = 0, mx = -9999, my = -9999;
   var HOV = "#process .x-copy li,#products .x-pill,.p-eye,.p-gloss,.x-foot nav a,.x-links a,#call .k,.x-soc a,.x-ib";

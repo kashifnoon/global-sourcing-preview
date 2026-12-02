@@ -13,7 +13,7 @@ window.GSCard = window.GSCard || {
   },
   hero: function (ctx, A, B, t, W, H, mob) {
     /* wide view: whole frame visible (truck never leaves the screen), edges melt into deep green */
-    var iw = A.naturalWidth, ih = A.naturalHeight, G = "6,40,20";
+    var iw = (A.naturalWidth || A.width), ih = (A.naturalHeight || A.height), G = "6,40,20";
     var rh = mob ? Math.min(H * 0.62, W / 1.3 + 74) : H;
     var s = mob ? (W / iw) * 1.0 : Math.min(W / iw, rh / ih) * 0.9;
     var w = iw * s, h = ih * s, x = (W - w) / 2, y = mob ? 56 + (rh - 56 - h) / 2 : (H - h) / 2 - H * 0.02;
@@ -99,10 +99,20 @@ window.GSCard = window.GSCard || {
     }
     return -1;
   }
+  /* smooth on phones: keep decoded bitmaps of the frames around the current one */
+  var bm = [], pend = [], lastK = -99, RAD = 10;
+  function pic(i) { return bm[i] || imgs[i]; }
+  function warm(c) {
+    var k = Math.round(c); if (k === lastK || !window.createImageBitmap) return; lastK = k;
+    for (var d = -RAD; d <= RAD; d++) { var i = k + d; if (i < 0 || i >= N || !ok[i] || bm[i] || pend[i]) continue;
+      pend[i] = 1; (function (i) { createImageBitmap(imgs[i]).then(function (b) { pend[i] = 0; if (Math.abs(i - lastK) > RAD + 6) { b.close && b.close(); return; } bm[i] = b; }, function () { pend[i] = 0; }); })(i); }
+    for (var j = 0; j < N; j++) if (bm[j] && Math.abs(j - k) > RAD + 6) { bm[j].close && bm[j].close(); bm[j] = null; }
+  }
+
 
   var W = 0, H = 0, dpr = 1;
   function size() {
-    dpr = Math.min(2, devicePixelRatio || 1);
+    dpr = Math.min(mob() ? 1.5 : 2, devicePixelRatio || 1);
     W = stick.clientWidth; H = stick.clientHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     need = true;
@@ -133,16 +143,17 @@ window.GSCard = window.GSCard || {
     if (r.x + r.w < W - 1 || mob()) { e = r.w * 0.06; band(r.x + r.w, 0, r.x + r.w - e, 0, r.x + r.w - e, 0, e + 1, H); band(r.x, 0, r.x + e, 0, r.x - 1, 0, e + 1, H); }
   }
   function draw(f) {
+    if (mob()) f = Math.round(f);
     var a = Math.floor(f), t = f - a, b = Math.min(N - 1, a + 1);
     var ia = nearest(a);
     if (ia < 0) return;
-    var A = imgs[ia], r = rect(A.naturalWidth, A.naturalHeight);
+    var A = pic(ia), r = rect((A.naturalWidth || A.width), (A.naturalHeight || A.height));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, W, H);
-    if (window.GSCard.on()) { window.GSCard.hero(ctx, A, (t > 0.02 && ok[b] && b !== ia) ? imgs[b] : null, t, W, H, mob()); } else { ctx.drawImage(A, r.x, r.y, r.w, r.h);
-    if (t > 0.02 && ok[b] && b !== ia) { ctx.globalAlpha = t; ctx.drawImage(imgs[b], r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
+    if (window.GSCard.on()) { window.GSCard.hero(ctx, A, (t > 0.02 && ok[b] && b !== ia) ? pic(b) : null, t, W, H, mob()); } else { ctx.drawImage(A, r.x, r.y, r.w, r.h);
+    if (t > 0.02 && ok[b] && b !== ia) { ctx.globalAlpha = t; ctx.drawImage(pic(b), r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
     ctx.globalCompositeOperation = "destination-out"; fade(r); ctx.globalCompositeOperation = "source-over"; }
   }
 
@@ -187,12 +198,16 @@ window.GSCard = window.GSCard || {
   }
   if (document.readyState === "complete") rest(); else addEventListener("load", rest);
 
-  (function tick() {
+  var hvis = true, hraf = 0;
+  new IntersectionObserver(function (es) { hvis = es[0].isIntersecting; if (hvis && !hraf) { need = true; hraf = requestAnimationFrame(tick); } }).observe(top);
+  function tick() {
+    if (!hvis) { hraf = 0; return; }
     var p = progress();
     var target = frameAt(p);
     cur += (target - cur) * 0.14;
     if (Math.abs(target - cur) < 0.005) cur = target;
-    if (need || Math.abs(cur - shown) > 0.004) { draw(cur); shown = cur; need = false; }
+    warm(cur);
+    if (need || Math.abs(cur - shown) > (mob() ? 0.5 : 0.004)) { draw(cur); shown = cur; need = false; }
     var o = 1 - sm(0.015, 0.08, p) + sm(0.88, 0.97, p);
     o = Math.min(1, Math.max(0, o));
     var zt = mob() ? 1 - o : 0;
@@ -200,6 +215,7 @@ window.GSCard = window.GSCard || {
     copy.style.opacity = o.toFixed(3);
     copy.style.pointerEvents = o < 0.3 ? "none" : "";
     cue.style.opacity = (1 - sm(0, 0.05, p)).toFixed(3);
-    requestAnimationFrame(tick);
-  })();
+    hraf = requestAnimationFrame(tick);
+  }
+  hraf = requestAnimationFrame(tick);
 })();

@@ -74,6 +74,16 @@
       }
       return -1;
     }
+  /* smooth on phones: keep decoded bitmaps of the frames around the current one */
+  var bm = [], pend = [], lastK = -99, RAD = 10;
+  function pic(i) { return bm[i] || imgs[i]; }
+  function warm(c) {
+    var k = Math.round(c); if (k === lastK || !window.createImageBitmap) return; lastK = k;
+    for (var d = -RAD; d <= RAD; d++) { var i = k + d; if (i < 0 || i >= N || !ok[i] || bm[i] || pend[i]) continue;
+      pend[i] = 1; (function (i) { createImageBitmap(imgs[i]).then(function (b) { pend[i] = 0; if (Math.abs(i - lastK) > RAD + 6) { b.close && b.close(); return; } bm[i] = b; }, function () { pend[i] = 0; }); })(i); }
+    for (var j = 0; j < N; j++) if (bm[j] && Math.abs(j - k) > RAD + 6) { bm[j].close && bm[j].close(); bm[j] = null; }
+  }
+
     var started = false;
     function loadAll() {
       if (started) return;
@@ -93,7 +103,7 @@
 
     var W = 0, H = 0, dpr = 1;
     function size() {
-      dpr = Math.min(2, devicePixelRatio || 1);
+      dpr = Math.min(mob() ? 1.5 : 2, devicePixelRatio || 1);
       W = stage.clientWidth; H = stage.clientHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       need = true;
@@ -122,18 +132,19 @@
       if (r.x + r.w < W - 1 || mob()) { e = r.w * 0.08; band(r.x + r.w, 0, r.x + r.w - e, 0, r.x + r.w - e, 0, e + 1, H); }
     }
     function draw(f) {
-      var a = Math.floor(f), t = f - a, b = Math.min(N - 1, a + 1);
+      if (mob()) f = Math.round(f);
+    var a = Math.floor(f), t = f - a, b = Math.min(N - 1, a + 1);
       var ia = nearest(a);
       if (ia < 0) return;
-      var A = imgs[ia], r = rect(A.naturalWidth, A.naturalHeight);
+      var A = pic(ia), r = rect((A.naturalWidth || A.width), (A.naturalHeight || A.height));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, W, H);
-      if (window.GSCard.on()) { var M = mob(), iw = A.naturalWidth, ih = A.naturalHeight, z = M ? 1.12 : 1.3, cx = M ? 0.44 : 0.65, cyy = M ? 0.5 : 0.48;
+      if (window.GSCard.on()) { var M = mob(), iw = (A.naturalWidth || A.width), ih = (A.naturalHeight || A.height), z = M ? 1.12 : 1.3, cx = M ? 0.44 : 0.65, cyy = M ? 0.5 : 0.48;
         var sw = iw / z, sh = ih / z, sx = Math.max(0, Math.min(iw - sw, cx * iw - sw / 2)), sy = Math.max(0, Math.min(ih - sh, cyy * ih - sh / 2));
-        var R = window.GSCard.rect(W, H, sw, sh, M, null, true); window.GSCard.draw(ctx, A, (t > 0.02 && ok[b] && b !== ia) ? imgs[b] : null, t, R, M, { x: sx, y: sy, w: sw, h: sh }); } else { ctx.drawImage(A, r.x, r.y, r.w, r.h);
-      if (t > 0.02 && ok[b] && b !== ia) { ctx.globalAlpha = t; ctx.drawImage(imgs[b], r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
+        var R = window.GSCard.rect(W, H, sw, sh, M, null, true); window.GSCard.draw(ctx, A, (t > 0.02 && ok[b] && b !== ia) ? pic(b) : null, t, R, M, { x: sx, y: sy, w: sw, h: sh }); } else { ctx.drawImage(A, r.x, r.y, r.w, r.h);
+      if (t > 0.02 && ok[b] && b !== ia) { ctx.globalAlpha = t; ctx.drawImage(pic(b), r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
       ctx.globalCompositeOperation = "destination-out"; fade(r); ctx.globalCompositeOperation = "source-over"; }
     }
     function progress() {
@@ -163,7 +174,8 @@
       var p = progress(), target = frameAt(p);
       cur += (target - cur) * 0.14;
       if (Math.abs(target - cur) < 0.005) cur = target;
-      if (need || Math.abs(cur - shown) > 0.004) { draw(cur); shown = cur; need = false; }
+      warm(cur);
+    if (need || Math.abs(cur - shown) > (mob() ? 0.5 : 0.004)) { draw(cur); shown = cur; need = false; }
       steps(p);
       raf = visible ? requestAnimationFrame(tick) : 0;
     }
