@@ -228,13 +228,13 @@ html[data-theme=cream] body #contact .x-direct{color:var(--ink-2)!important}
 html[data-theme=cream] .x-lensc{mix-blend-mode:difference}
 
 /* ================= LIGHT: porcelain white, black type, forest green accents ================= */
-html[data-theme=light]{--bg:#E8EAEC;--floor:#DDE0E3;--ov:232,234,236;--tint:255,255,255;--acc:#1F6B41;--acc-rgb:31,107,65;--acc1:#2E7D4F;--acc2:#165232;--on-acc:#FFFFFF;
-  --a1:rgba(205,226,214,.45);--a2:rgba(255,255,255,.9);--a3:rgba(200,205,212,.5);
+html[data-theme=light]{--bg:#C8CCCC;--floor:#BCC1C1;--ov:200,204,204;--tint:255,255,255;--acc:#1F6B41;--acc-rgb:31,107,65;--acc1:#2E7D4F;--acc2:#165232;--on-acc:#FFFFFF;
+  --a1:rgba(170,196,182,.4);--a2:rgba(235,238,237,.55);--a3:rgba(150,158,162,.4);
   --ink:#0E1310;--ink-2:rgba(14,19,16,.62);--ink-3:rgba(14,19,16,.42);--line:rgba(14,19,16,.08);--line-2:rgba(14,19,16,.14);
   --glass:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.5));
   --glass-sh:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(14,19,16,.04),0 1px 2px rgba(16,30,22,.06),0 22px 48px -24px rgba(16,44,28,.30)}
 html[data-theme=light] body{color:var(--ink)}
-html[data-theme=light] .p-aura{background:radial-gradient(65% 50% at 10% -8%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 60%),radial-gradient(55% 45% at 95% 20%,rgba(255,255,255,.7),transparent 60%),radial-gradient(60% 50% at 100% 70%,rgba(198,214,205,.55),transparent 62%),radial-gradient(70% 55% at 0% 100%,rgba(190,196,202,.6),transparent 62%),linear-gradient(165deg,#F2F3F4 0%,#E6E8EA 38%,#DCDFE2 70%,#E9EBEC 100%)}
+html[data-theme=light] .p-aura{background:radial-gradient(60% 45% at 12% -6%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 60%),radial-gradient(50% 40% at 92% 18%,rgba(240,243,242,.45),transparent 60%),radial-gradient(60% 50% at 100% 75%,rgba(150,170,160,.35),transparent 62%),radial-gradient(70% 55% at 0% 100%,rgba(140,148,150,.4),transparent 62%),linear-gradient(165deg,#D6D9D9 0%,#C8CCCC 40%,#BCC1C1 72%,#CBCFCF 100%)}
 html[data-theme=light] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);opacity:.7}
 html[data-theme=light] .p-aura i{opacity:.8;filter:blur(110px)}
 html[data-theme=light] .p-grain{filter:invert(1);mix-blend-mode:multiply;opacity:.045}
@@ -269,11 +269,19 @@ html[data-theme=light] body #process li b{color:var(--ink)}
   html[data-theme=light] body #process .x-copy{max-width:none!important;transform:none!important;top:calc(74px + 42vh + 22px)!important}
 }
 /* categories */
-html[data-theme=light] body #categories{background:radial-gradient(55% 50% at 50% 55%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)!important}
-html[data-theme=light] body #categories::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 65% at 50% 50%,rgba(14,22,18,.28),rgba(14,22,18,.52));opacity:0;transition:opacity .9s ease}
+html[data-theme=light] body #categories{background:radial-gradient(55% 50% at 50% 55%,rgba(235,238,237,.55),rgba(235,238,237,0) 70%)!important}
+html[data-theme=light] body #categories::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 65% at 50% 50%,rgba(8,14,11,.48),rgba(8,14,11,.74));opacity:0;transition:opacity .9s ease}
 html[data-theme=light] body.focus #categories::before{opacity:1}
 html[data-theme=light] body #categories #gl{z-index:1}
-html[data-theme=light] body.focus .ov{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-radius:22px;padding:18px 20px;box-shadow:inset 0 1px 0 #fff,0 20px 44px -22px rgba(0,0,0,.4)}
+html[data-theme=light] body .ov{background:none!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;padding:0!important;width:auto!important;pointer-events:none!important}
+html[data-theme=light] body .ov::before,html[data-theme=light] body .ov::after{display:none!important}
+html[data-theme=light] body .ov .n,html[data-theme=light] body .ov p,html[data-theme=light] body .ov .btns{display:none!important}
+html[data-theme=light] body .ov h2{font:600 clamp(40px,5.2vw,78px)/1 var(--sans)!important;letter-spacing:-.04em!important;color:#fff!important;text-shadow:0 1px 0 rgba(255,255,255,.4),0 18px 40px rgba(0,0,0,.35);white-space:nowrap;animation:gsFloat 4.5s ease-in-out infinite}
+html[data-theme=light] body .ov h2 span{display:inline-block;background:linear-gradient(180deg,#FFFFFF 0%,#EEF1F0 50%,#BFC7C3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=light] body.focus .ov h2 span{animation:gsLetter .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--k) * 32ms)}
+@keyframes gsLetter{0%{opacity:0;transform:translateY(.55em) rotateX(70deg);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes gsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (max-width:759px){html[data-theme=light] body .ov h2{font-size:38px!important}}
 html[data-theme=light] body .lbl strong{color:var(--ink)!important}
 html[data-theme=light] body .x-ring{border-color:rgba(31,107,65,.45)!important;box-shadow:0 0 22px rgba(31,107,65,.12)!important}
 html[data-theme=light] body .x-st .h{filter:drop-shadow(0 24px 22px rgba(16,40,26,.22))!important}
@@ -320,9 +328,10 @@ html[data-theme=light] body #call .acts .c{color:var(--ink)!important}
 html[data-theme=light] body .x-foot .x-mark{color:var(--ink)!important}
 html[data-theme=light] body .x-foot::before{background:linear-gradient(90deg,transparent,rgba(14,19,16,.14),transparent)}
 html[data-theme=light] .x-lensc{mix-blend-mode:difference}
-html[data-theme=light] .p-intro{background:linear-gradient(165deg,#F2F3F4,#DCDFE2)}
+html[data-theme=light] .p-intro{background:linear-gradient(165deg,#D6D9D9,#BCC1C1)}
 html[data-theme=light] .p-intro div{background-image:linear-gradient(100deg,rgba(14,19,16,.3) 30%,#0E1310 50%,rgba(14,19,16,.3) 70%)}
 html[data-theme=light] .p-intro svg{stroke:#1F6B41}
+html[data-theme=light] .gl{background-image:radial-gradient(220px circle at var(--mx,50%) var(--my,-60%),rgba(255,255,255,.7),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.25))!important}
 `;
 
   // intro first, so the page never flashes unstyled
@@ -416,4 +425,33 @@ html[data-theme=light] .p-intro svg{stroke:#1F6B41}
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
   else apply();
+})();
+
+/* ===== water float: the page drifts like it sits on water, and ripples with scroll speed ===== */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var SEL = ".x-hero__copy,.x-hero canvas,#process canvas,#process .x-copy,#categories .head,#gl,#products h2,#products .x-pills,#products .x-it,#contact,#ad .x-ad,#call .k,#call .num,#call .acts,.x-foot";
+  var els = [], last = null, v = 0, run = 0;
+  function collect() { els = [].slice.call(document.querySelectorAll(SEL)); }
+  function y0() { return window.__lenis ? window.__lenis.scroll : (window.scrollY || 0); }
+  function tick(now) {
+    var y = y0(); if (last === null) last = y;
+    var d = y - last; last = y;
+    v += (Math.max(-60, Math.min(60, d)) - v) * 0.08;
+    var t = now / 1000, H = innerHeight, W = innerWidth;
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i], r = e.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > H + 100) continue;
+      var cy = (r.top + r.height / 2) / H, cx = (r.left + r.width / 2) / W;
+      var big = r.height > H * 0.6 ? 0.35 : 1;
+      var idle = Math.sin(t * 0.9 + cy * 3 + cx * 4) * 3.2 * big;
+      var wave = v * 0.55 * Math.sin(cx * Math.PI * 2 + cy * 2.4 + t * 1.6) * big;
+      var tilt = (v * 0.012 * Math.cos(cx * Math.PI * 2 + t)) * big;
+      e.style.translate = "0 " + (idle + wave).toFixed(2) + "px";
+      e.style.rotate = tilt.toFixed(3) + "deg";
+    }
+    requestAnimationFrame(tick);
+  }
+  function start() { collect(); setTimeout(collect, 2500); requestAnimationFrame(tick); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
