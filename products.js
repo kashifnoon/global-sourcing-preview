@@ -405,8 +405,10 @@
 
     sheet.querySelector(".x-send").addEventListener("click", function () {
       if (!cart.length) return;
-      var lines = ["Assalam o Alaikum Global Sourcing!", "My sourcing list:"];
-      cart.forEach(function (c, k) { var P = PRODUCTS[c.i]; lines.push(k + 1 + ". " + P.name + " x" + c.qty + " (" + rateText(P) + ", MOQ " + (P.moq || "ask") + ")"); });
+      var lines = ["Hi Global Sourcing!", "My sourcing list:"];
+      cart.forEach(function (c, k) { var P = PRODUCTS[c.i]; lines.push("", k + 1 + ". " + P.name + " x" + c.qty + " (" + rateText(P) + ", MOQ " + (P.moq || "ask") + ")");
+        if (P.img) { try { lines.push("Photo: " + new URL(P.img, location.href).href); } catch (e) {} } });
+      lines.push("");
       lines.push("Question: " + QUESTIONS[q]);
       var nm = nameIn.value.trim();
       if (nm) lines.push("Name: " + nm);

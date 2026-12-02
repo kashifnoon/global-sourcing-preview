@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var holder = document.getElementById("finale-imgs");
   var pimg = holder && holder.querySelector("img");
   var POSTER = pimg ? pimg.src : "hero_poster.webp";
-  var waHref = window.wa ? window.wa("Assalam o Alaikum! I want to source products.") : "https://wa.me/";
+  var waHref = window.wa ? window.wa("Hi! I want to source products.") : "https://wa.me/";
 
   var css = document.createElement("style");
   css.textContent = [
