@@ -1,3 +1,29 @@
+/* light theme: frame sequences sit in a floating rounded "cinema" card */
+window.GSCard = window.GSCard || {
+  on: function () { return document.documentElement.getAttribute("data-theme") === "light"; },
+  rect: function (W, H, iw, ih, mob, top) {
+    var pad = mob ? 12 : 28, t = mob ? 74 : 84, w, h, x, y;
+    if (mob) { w = W - pad * 2; h = w * ih / iw; if (h > H * 0.42) { h = H * 0.42; w = h * iw / ih; } x = (W - w) / 2; y = top != null ? top : t; }
+    else { var aw = W * 0.6 - pad, ah = H - t - 40; w = aw; h = w * ih / iw; if (h > ah) { h = ah; w = h * iw / ih; } x = W - pad - w - Math.max(0, (W - 1240) / 2 - 24); y = t + (ah - h) / 2; }
+    return { x: x, y: y, w: w, h: h };
+  },
+  path: function (ctx, r, rad) {
+    ctx.beginPath(); ctx.moveTo(r.x + rad, r.y); ctx.arcTo(r.x + r.w, r.y, r.x + r.w, r.y + r.h, rad); ctx.arcTo(r.x + r.w, r.y + r.h, r.x, r.y + r.h, rad);
+    ctx.arcTo(r.x, r.y + r.h, r.x, r.y, rad); ctx.arcTo(r.x, r.y, r.x + r.w, r.y, rad); ctx.closePath();
+  },
+  draw: function (ctx, A, B, t, r, mob) {
+    var rad = mob ? 22 : 30;
+    ctx.save(); ctx.shadowColor = "rgba(20,44,30,.30)"; ctx.shadowBlur = mob ? 40 : 80; ctx.shadowOffsetY = mob ? 18 : 36;
+    this.path(ctx, r, rad); ctx.fillStyle = "#0B1F14"; ctx.fill(); ctx.restore();
+    ctx.save(); this.path(ctx, r, rad); ctx.clip();
+    ctx.drawImage(A, r.x, r.y, r.w, r.h);
+    if (B) { ctx.globalAlpha = t; ctx.drawImage(B, r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
+    var g = ctx.createLinearGradient(0, r.y, 0, r.y + r.h * 0.5); g.addColorStop(0, "rgba(255,255,255,.10)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g; ctx.fillRect(r.x, r.y, r.w, r.h * 0.5);
+    ctx.restore();
+    ctx.save(); this.path(ctx, { x: r.x + .5, y: r.y + .5, w: r.w - 1, h: r.h - 1 }, rad); ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+  }
+};
 // Hero: truck video as a scroll-driven frame sequence (221 frames, 48fps).
 // The hero pins for a few screens; scrolling plays the truck in, drifts it (slow-mo), opens the door.
 (function () {
@@ -95,9 +121,9 @@
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, W, H);
-    ctx.drawImage(A, r.x, r.y, r.w, r.h);
+    if (window.GSCard.on()) { var R = window.GSCard.rect(W, H, A.naturalWidth, A.naturalHeight, mob()); window.GSCard.draw(ctx, A, (t > 0.02 && ok[b] && b !== ia) ? imgs[b] : null, t, R, mob()); } else { ctx.drawImage(A, r.x, r.y, r.w, r.h);
     if (t > 0.02 && ok[b] && b !== ia) { ctx.globalAlpha = t; ctx.drawImage(imgs[b], r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
-    ctx.globalCompositeOperation = "destination-out"; fade(r); ctx.globalCompositeOperation = "source-over";
+    ctx.globalCompositeOperation = "destination-out"; fade(r); ctx.globalCompositeOperation = "source-over"; }
   }
 
   // scroll -> frame: even speed, like the box section

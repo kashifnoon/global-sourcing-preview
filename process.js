@@ -130,9 +130,9 @@
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(A, r.x, r.y, r.w, r.h);
+      if (window.GSCard.on()) { var R = window.GSCard.rect(W, H, A.naturalWidth, A.naturalHeight, mob()); window.GSCard.draw(ctx, A, (t > 0.02 && ok[b] && b !== ia) ? imgs[b] : null, t, R, mob()); } else { ctx.drawImage(A, r.x, r.y, r.w, r.h);
       if (t > 0.02 && ok[b] && b !== ia) { ctx.globalAlpha = t; ctx.drawImage(imgs[b], r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
-      ctx.globalCompositeOperation = "destination-out"; fade(r); ctx.globalCompositeOperation = "source-over";
+      ctx.globalCompositeOperation = "destination-out"; fade(r); ctx.globalCompositeOperation = "source-over"; }
     }
     function progress() {
       var r = sec.getBoundingClientRect(), span = sec.offsetHeight - stage.clientHeight;
