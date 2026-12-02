@@ -1,23 +1,35 @@
 /* light theme: frame sequences sit in a floating rounded "cinema" card */
 window.GSCard = window.GSCard || {
   on: function () { return document.documentElement.getAttribute("data-theme") === "light"; },
-  rect: function (W, H, iw, ih, mob, top) {
+  rect: function (W, H, iw, ih, mob, top, big) {
     var pad = mob ? 12 : 28, t = mob ? 74 : 84, w, h, x, y;
     if (mob) { w = W - pad * 2; h = w * ih / iw; if (h > H * 0.42) { h = H * 0.42; w = h * iw / ih; } x = (W - w) / 2; y = top != null ? top : t; }
-    else { var aw = W * 0.6 - pad, ah = H - t - 40; w = aw; h = w * ih / iw; if (h > ah) { h = ah; w = h * iw / ih; } x = W - pad - w - Math.max(0, (W - 1240) / 2 - 24); y = t + (ah - h) / 2; }
+    else { var aw = W * (big ? 0.66 : 0.6) - pad, ah = H - t - 40; w = aw; h = w * ih / iw; if (h > ah) { h = ah; w = h * iw / ih; } x = W - pad - w - Math.max(0, (W - 1240) / 2 - 24); y = t + (ah - h) / 2; }
     return { x: x, y: y, w: w, h: h };
   },
   path: function (ctx, r, rad) {
     ctx.beginPath(); ctx.moveTo(r.x + rad, r.y); ctx.arcTo(r.x + r.w, r.y, r.x + r.w, r.y + r.h, rad); ctx.arcTo(r.x + r.w, r.y + r.h, r.x, r.y + r.h, rad);
     ctx.arcTo(r.x, r.y + r.h, r.x, r.y, rad); ctx.arcTo(r.x, r.y, r.x + r.w, r.y, rad); ctx.closePath();
   },
-  draw: function (ctx, A, B, t, r, mob) {
+  hero: function (ctx, A, B, t, W, H, mob) {
+    var iw = A.naturalWidth, ih = A.naturalHeight, rh = mob ? Math.min(H * 0.62, W / 1.3 + 74) : H, s = Math.max(W / iw, rh / ih);
+    var w = iw * s, h = ih * s, x = (W - w) / 2, y = mob ? 0 : (H - h) / 2, r = { x: x, y: mob ? (rh - h) / 2 + 20 : y, w: w, h: h };
+    ctx.drawImage(A, r.x, r.y, r.w, r.h);
+    if (B) { ctx.globalAlpha = t; ctx.drawImage(B, r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
+    if (!mob) { var g0 = ctx.createLinearGradient(0, H, W * 0.35, H * 0.45); g0.addColorStop(0, "rgba(5,16,10,.7)"); g0.addColorStop(1, "rgba(5,16,10,0)"); ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H); }
+    ctx.globalCompositeOperation = "destination-out";
+    var fb = mob ? rh * 0.32 : H * 0.12, yb = mob ? rh : H, g = ctx.createLinearGradient(0, yb - fb, 0, yb);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)"); ctx.fillStyle = g; ctx.fillRect(0, yb - fb, W, fb + 1);
+    if (mob) ctx.fillRect(0, yb, W, H);
+    ctx.globalCompositeOperation = "source-over";
+  },
+  draw: function (ctx, A, B, t, r, mob, src) {
     var rad = mob ? 22 : 30;
     ctx.save(); ctx.shadowColor = "rgba(20,44,30,.30)"; ctx.shadowBlur = mob ? 40 : 80; ctx.shadowOffsetY = mob ? 18 : 36;
     this.path(ctx, r, rad); ctx.fillStyle = "#0B1F14"; ctx.fill(); ctx.restore();
     ctx.save(); this.path(ctx, r, rad); ctx.clip();
-    ctx.drawImage(A, r.x, r.y, r.w, r.h);
-    if (B) { ctx.globalAlpha = t; ctx.drawImage(B, r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
+    if (src) { ctx.drawImage(A, src.x, src.y, src.w, src.h, r.x, r.y, r.w, r.h); if (B) { ctx.globalAlpha = t; ctx.drawImage(B, src.x, src.y, src.w, src.h, r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; } }
+    else { ctx.drawImage(A, r.x, r.y, r.w, r.h); if (B) { ctx.globalAlpha = t; ctx.drawImage(B, r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; } }
     var g = ctx.createLinearGradient(0, r.y, 0, r.y + r.h * 0.5); g.addColorStop(0, "rgba(255,255,255,.10)"); g.addColorStop(1, "rgba(255,255,255,0)");
     ctx.fillStyle = g; ctx.fillRect(r.x, r.y, r.w, r.h * 0.5);
     ctx.restore();
@@ -121,7 +133,7 @@ window.GSCard = window.GSCard || {
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, W, H);
-    if (window.GSCard.on()) { var R = window.GSCard.rect(W, H, A.naturalWidth, A.naturalHeight, mob()); window.GSCard.draw(ctx, A, (t > 0.02 && ok[b] && b !== ia) ? imgs[b] : null, t, R, mob()); } else { ctx.drawImage(A, r.x, r.y, r.w, r.h);
+    if (window.GSCard.on()) { window.GSCard.hero(ctx, A, (t > 0.02 && ok[b] && b !== ia) ? imgs[b] : null, t, W, H, mob()); } else { ctx.drawImage(A, r.x, r.y, r.w, r.h);
     if (t > 0.02 && ok[b] && b !== ia) { ctx.globalAlpha = t; ctx.drawImage(imgs[b], r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
     ctx.globalCompositeOperation = "destination-out"; fade(r); ctx.globalCompositeOperation = "source-over"; }
   }

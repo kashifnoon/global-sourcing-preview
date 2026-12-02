@@ -130,7 +130,9 @@
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, W, H);
-      if (window.GSCard.on()) { var R = window.GSCard.rect(W, H, A.naturalWidth, A.naturalHeight, mob()); window.GSCard.draw(ctx, A, (t > 0.02 && ok[b] && b !== ia) ? imgs[b] : null, t, R, mob()); } else { ctx.drawImage(A, r.x, r.y, r.w, r.h);
+      if (window.GSCard.on()) { var M = mob(), iw = A.naturalWidth, ih = A.naturalHeight, z = M ? 1.12 : 1.3, cx = M ? 0.44 : 0.65, cyy = M ? 0.5 : 0.48;
+        var sw = iw / z, sh = ih / z, sx = Math.max(0, Math.min(iw - sw, cx * iw - sw / 2)), sy = Math.max(0, Math.min(ih - sh, cyy * ih - sh / 2));
+        var R = window.GSCard.rect(W, H, sw, sh, M, null, true); window.GSCard.draw(ctx, A, (t > 0.02 && ok[b] && b !== ia) ? imgs[b] : null, t, R, M, { x: sx, y: sy, w: sw, h: sh }); } else { ctx.drawImage(A, r.x, r.y, r.w, r.h);
       if (t > 0.02 && ok[b] && b !== ia) { ctx.globalAlpha = t; ctx.drawImage(imgs[b], r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
       ctx.globalCompositeOperation = "destination-out"; fade(r); ctx.globalCompositeOperation = "source-over"; }
     }
