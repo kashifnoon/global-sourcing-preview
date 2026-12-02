@@ -440,8 +440,22 @@ html[data-theme=light] .gl{background-image:radial-gradient(220px circle at var(
 (function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var SEL = ".x-hero__copy,#process canvas,#process .x-copy,#categories .head,#gl,#products h2,#products .x-pills,#products .x-it,#contact,#ad .x-ad,#call .k,#call .num,#call .acts,.x-foot";
-  var els = [], last = null, v = 0, run = 0;
-  function collect() { els = [].slice.call(document.querySelectorAll(SEL)); }
+  var els = [], hov = [], last = null, v = 0, run = 0, mx = -9999, my = -9999;
+  var HOV = "#process .x-copy li,#products .x-pill,.p-eye,.p-gloss,.x-foot nav a,.x-links a,#call .k,.x-soc a,.x-ib";
+  addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") { mx = e.clientX; my = e.clientY; } }, { passive: true });
+  document.addEventListener("pointerleave", function () { mx = my = -9999; });
+  /* hover: the thing under the mouse rises a little and waves like a flag */
+  function lift(e, r, t, big) {
+    var inside = mx >= r.left && mx <= r.right && my >= r.top && my <= r.bottom;
+    var h = e.__h || 0; h += ((inside ? 1 : 0) - h) * 0.12; e.__h = h;
+    if (h < 0.002) return { y: 0, r: 0, s: e.__h2 ? (e.__h2 = 0, 1) : 0 };
+    e.__h2 = 1;
+    var small = r.height < 260 && r.width < 700, k = small ? 1 : 0.4;
+    var px = (mx - r.left) / Math.max(1, r.width) - 0.5;
+    return { y: -(small ? 9 : 6) * h, r: h * k * (Math.sin(t * 3.1 + px * 5) * 1.1 + px * 0.6), s: 1 + (small ? 0.035 : 0.012) * h };
+  }
+  function collect() { els = [].slice.call(document.querySelectorAll(SEL)); hov = [].slice.call(document.querySelectorAll(HOV)).filter(function (x) { return els.indexOf(x) < 0; });
+    document.documentElement.classList.add("gs-hov"); }
   function y0() { return window.__lenis ? window.__lenis.scroll : (window.scrollY || 0); }
   function tick(now) {
     var y = y0(); if (last === null) last = y;
@@ -456,8 +470,16 @@ html[data-theme=light] .gl{background-image:radial-gradient(220px circle at var(
       var idle = Math.sin(t * 0.9 + cy * 3 + cx * 4) * 5 * big;
       var wave = v * 0.9 * Math.sin(cx * Math.PI * 2 + cy * 2.4 + t * 1.6) * big;
       var tilt = (v * 0.018 * Math.cos(cx * Math.PI * 2 + t)) * big;
-      e.style.translate = "0 " + (idle + wave).toFixed(2) + "px";
-      e.style.rotate = tilt.toFixed(3) + "deg";
+      var hv = lift(e, r, t, big);
+      e.style.translate = "0 " + (idle + wave + hv.y).toFixed(2) + "px";
+      e.style.rotate = (tilt + hv.r).toFixed(3) + "deg";
+      if (hv.s) e.style.scale = hv.s.toFixed(4);
+    }
+    for (var j = 0; j < hov.length; j++) {
+      var q = hov[j], rq = q.getBoundingClientRect();
+      if (rq.bottom < -50 || rq.top > H + 50) continue;
+      var hq = lift(q, rq, t, 1);
+      q.style.translate = "0 " + hq.y.toFixed(2) + "px"; q.style.rotate = hq.r.toFixed(3) + "deg"; q.style.scale = (hq.s || 1).toFixed(4);
     }
     requestAnimationFrame(tick);
   }
@@ -465,48 +487,15 @@ html[data-theme=light] .gl{background-image:radial-gradient(220px circle at var(
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 
-/* ===== bubbles: tiny water bubbles follow the cursor / finger and rise when you scroll ===== */
+/* ===== flag wave on hovered product photos (SVG ripple filter) ===== */
 (function () {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var c = document.createElement("canvas"); c.setAttribute("aria-hidden", "true");
-  c.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:45";
-  document.body.appendChild(c);
-  var x = c.getContext("2d"), P = [], R = [], dpr = Math.min(2, devicePixelRatio || 1), W, H, lx = -1, ly = -1, last = null;
-  function size() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  size(); addEventListener("resize", size);
-  function add(px, py, r, vy) { if (P.length > 140) P.shift(); P.push({ x: px, y: py, r: r, vy: vy, vx: (Math.random() - 0.5) * 0.3, ph: Math.random() * 6.28, life: 1, d: 0.006 + Math.random() * 0.006 }); }
-  function move(px, py) {
-    if (lx < 0) { lx = px; ly = py; return; }
-    var dist = Math.hypot(px - lx, py - ly);
-    if (dist > 14) { var n = Math.min(3, Math.floor(dist / 14)); for (var i = 0; i < n; i++) add(px + (Math.random() - 0.5) * 10, py + (Math.random() - 0.5) * 10, 2 + Math.random() * 5, -0.4 - Math.random() * 0.8); lx = px; ly = py; }
-  }
-  addEventListener("pointermove", function (e) { move(e.clientX, e.clientY); }, { passive: true });
-  addEventListener("pointerdown", function (e) { R.push({ x: e.clientX, y: e.clientY, r: 4, a: 0.5 }); for (var i = 0; i < 6; i++) add(e.clientX, e.clientY, 2 + Math.random() * 6, -0.6 - Math.random() * 1.2); }, { passive: true });
-  function bubble(b) {
-    var a = b.life;
-    var g = x.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.1, b.x, b.y, b.r);
-    g.addColorStop(0, "rgba(255,255,255," + (0.0 * a) + ")"); g.addColorStop(0.7, "rgba(255,255,255," + (0.08 * a) + ")"); g.addColorStop(1, "rgba(255,255,255," + (0.55 * a) + ")");
-    x.fillStyle = g; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 6.283); x.fill();
-    x.strokeStyle = "rgba(255,255,255," + (0.6 * a) + ")"; x.lineWidth = 0.8; x.stroke();
-    x.strokeStyle = "rgba(20,40,30," + (0.16 * a) + ")"; x.beginPath(); x.arc(b.x, b.y, b.r + 0.8, 0.3, 2.8); x.stroke();
-    x.fillStyle = "rgba(255,255,255," + (0.9 * a) + ")"; x.beginPath(); x.arc(b.x - b.r * 0.38, b.y - b.r * 0.4, Math.max(0.6, b.r * 0.18), 0, 6.283); x.fill();
-  }
-  function tick() {
-    var y = window.__lenis ? window.__lenis.scroll : scrollY; if (last === null) last = y;
-    var d = Math.abs(y - last); last = y;
-    if (d > 2) { var n = Math.min(4, Math.floor(d / 12) + (Math.random() < d / 40 ? 1 : 0)); for (var i = 0; i < n; i++) add(Math.random() * W, H + 10, 2 + Math.random() * 7, -1 - Math.random() * 2.2); }
-    x.clearRect(0, 0, W, H);
-    for (var i = P.length - 1; i >= 0; i--) {
-      var b = P[i]; b.ph += 0.06; b.x += b.vx + Math.sin(b.ph) * 0.35; b.y += b.vy; b.vy *= 0.995; b.life -= b.d;
-      if (b.life <= 0 || b.y < -20) { P.splice(i, 1); continue; }
-      bubble(b);
-    }
-    for (var j = R.length - 1; j >= 0; j--) {
-      var q = R[j]; q.r += 2.2; q.a *= 0.94; if (q.a < 0.02) { R.splice(j, 1); continue; }
-      x.strokeStyle = "rgba(255,255,255," + q.a + ")"; x.lineWidth = 1.2; x.beginPath(); x.ellipse(q.x, q.y, q.r, q.r * 0.55, 0, 0, 6.283); x.stroke();
-      x.strokeStyle = "rgba(255,255,255," + q.a * 0.5 + ")"; x.beginPath(); x.ellipse(q.x, q.y, q.r * 0.6, q.r * 0.33, 0, 0, 6.283); x.stroke();
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
+  var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.setAttribute("aria-hidden", "true"); svg.style.position = "absolute";
+  svg.innerHTML = '<filter id="gsWave" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.022" numOctaves="1" seed="3" result="n"><animate attributeName="baseFrequency" dur="5s" values="0.006 0.022;0.009 0.03;0.006 0.022" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>';
+  (document.body || document.documentElement).appendChild(svg);
+  var st = document.createElement("style");
+  st.textContent = "html.gs-hov body #products .x-it .x-tilt img{transition:filter .4s ease}" +
+    "html[data-theme=light].gs-hov body #products .x-it:hover .x-tilt img{filter:url(#gsWave) drop-shadow(0 1px 1.5px rgba(10,20,15,.3)) drop-shadow(0 22px 20px rgba(10,20,15,.24)) drop-shadow(0 50px 40px rgba(10,20,15,.28)) brightness(1.05)!important}" +
+    "html.gs-hov body .p-gloss,html.gs-hov body #process .x-copy li{will-change:translate}";
+  document.head.appendChild(st);
 })();

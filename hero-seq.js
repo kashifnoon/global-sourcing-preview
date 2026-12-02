@@ -12,13 +12,21 @@ window.GSCard = window.GSCard || {
     ctx.arcTo(r.x, r.y + r.h, r.x, r.y, rad); ctx.arcTo(r.x, r.y, r.x + r.w, r.y, rad); ctx.closePath();
   },
   hero: function (ctx, A, B, t, W, H, mob) {
-    var iw = A.naturalWidth, ih = A.naturalHeight, rh = mob ? Math.min(H * 0.62, W / 1.3 + 74) : H, s = Math.max(W / iw, rh / ih);
-    var w = iw * s, h = ih * s, x = (W - w) / 2, y = mob ? 0 : (H - h) / 2, r = { x: x, y: mob ? (rh - h) / 2 + 20 : y, w: w, h: h };
-    ctx.drawImage(A, r.x, r.y, r.w, r.h);
-    if (B) { ctx.globalAlpha = t; ctx.drawImage(B, r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
-    if (!mob) { var g0 = ctx.createLinearGradient(0, H, W * 0.35, H * 0.45); g0.addColorStop(0, "rgba(5,16,10,.7)"); g0.addColorStop(1, "rgba(5,16,10,0)"); ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H); }
+    /* wide view: whole frame visible (truck never leaves the screen), edges melt into deep green */
+    var iw = A.naturalWidth, ih = A.naturalHeight, G = "6,40,20";
+    var rh = mob ? Math.min(H * 0.62, W / 1.3 + 74) : H;
+    var s = mob ? (W / iw) * 1.0 : Math.min(W / iw, rh / ih) * 0.9;
+    var w = iw * s, h = ih * s, x = (W - w) / 2, y = mob ? 56 + (rh - 56 - h) / 2 : (H - h) / 2 - H * 0.02;
+    ctx.fillStyle = "rgb(" + G + ")"; ctx.fillRect(0, 0, W, rh);
+    ctx.drawImage(A, x, y, w, h);
+    if (B) { ctx.globalAlpha = t; ctx.drawImage(B, x, y, w, h); ctx.globalAlpha = 1; }
+    function band(x0, y0, x1, y1, fx, fy, fw, fh) { var g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, "rgba(" + G + ",1)"); g.addColorStop(1, "rgba(" + G + ",0)"); ctx.fillStyle = g; ctx.fillRect(fx, fy, fw, fh); }
+    var ex = Math.min(140, w * 0.1), ey = Math.min(90, h * 0.12);
+    band(x, 0, x + ex, 0, x - 1, y, ex + 1, h); band(x + w, 0, x + w - ex, 0, x + w - ex, y, ex + 1, h);
+    band(0, y, 0, y + ey, x, y - 1, w, ey + 1); band(0, y + h, 0, y + h - ey, x, y + h - ey, w, ey + 1);
+    if (!mob) { var g0 = ctx.createLinearGradient(0, H, W * 0.35, H * 0.45); g0.addColorStop(0, "rgba(5,16,10,.6)"); g0.addColorStop(1, "rgba(5,16,10,0)"); ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H); }
     ctx.globalCompositeOperation = "destination-out";
-    var fb = mob ? rh * 0.32 : H * 0.12, yb = mob ? rh : H, g = ctx.createLinearGradient(0, yb - fb, 0, yb);
+    var fb = mob ? rh * 0.3 : H * 0.12, yb = rh, g = ctx.createLinearGradient(0, yb - fb, 0, yb);
     g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)"); ctx.fillStyle = g; ctx.fillRect(0, yb - fb, W, fb + 1);
     if (mob) ctx.fillRect(0, yb, W, H);
     ctx.globalCompositeOperation = "source-over";
