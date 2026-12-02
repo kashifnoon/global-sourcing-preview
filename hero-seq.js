@@ -103,7 +103,7 @@ window.GSCard = window.GSCard || {
   var bm = [], pend = [], lastK = -99, RAD = 10;
   function pic(i) { return bm[i] || imgs[i]; }
   function warm(c) {
-    var k = Math.round(c); if (k === lastK || !window.createImageBitmap) return; lastK = k;
+    var k = Math.round(c); if (k === lastK || !window.createImageBitmap || innerWidth >= 760) return; /* bitmaps only on phones */ lastK = k;
     for (var d = -RAD; d <= RAD; d++) { var i = k + d; if (i < 0 || i >= N || !ok[i] || bm[i] || pend[i]) continue;
       pend[i] = 1; (function (i) { createImageBitmap(imgs[i]).then(function (b) { pend[i] = 0; if (Math.abs(i - lastK) > RAD + 6) { b.close && b.close(); return; } bm[i] = b; }, function () { pend[i] = 0; }); })(i); }
     for (var j = 0; j < N; j++) if (bm[j] && Math.abs(j - k) > RAD + 6) { bm[j].close && bm[j].close(); bm[j] = null; }

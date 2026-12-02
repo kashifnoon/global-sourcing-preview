@@ -495,10 +495,10 @@ html[data-theme=light] .gl{background-image:radial-gradient(220px circle at var(
   var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
   svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.setAttribute("aria-hidden", "true"); svg.style.position = "absolute";
   svg.innerHTML = '<filter id="gsWave" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.022" numOctaves="1" seed="3" result="n"><animate attributeName="baseFrequency" dur="5s" values="0.006 0.022;0.009 0.03;0.006 0.022" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>';
-  (document.body || document.documentElement).appendChild(svg);
+  /* animated SVG wave filter removed: crashed GPU on some PCs */
   var st = document.createElement("style");
   st.textContent = "html.gs-hov body #products .x-it .x-tilt img{transition:filter .4s ease}" +
-    "html[data-theme=light].gs-hov body #products .x-it:hover .x-tilt img{filter:url(#gsWave) drop-shadow(0 1px 1.5px rgba(10,20,15,.3)) drop-shadow(0 22px 20px rgba(10,20,15,.24)) drop-shadow(0 50px 40px rgba(10,20,15,.28)) brightness(1.05)!important}" +
+    "html[data-theme=light].gs-hov body #products .x-it:hover .x-tilt img{filter:drop-shadow(0 1px 1.5px rgba(10,20,15,.3)) drop-shadow(0 22px 20px rgba(10,20,15,.24)) drop-shadow(0 50px 40px rgba(10,20,15,.28)) brightness(1.05)!important}" +
     "html.gs-hov body .p-gloss,html.gs-hov body #process .x-copy li{will-change:translate}";
   document.head.appendChild(st);
 })();
