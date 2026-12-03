@@ -221,9 +221,10 @@ class Widget:
         self.hwnd = u32.GetParent(t.winfo_id())
         st = u32.GetWindowLongW(self.hwnd, -20)
         u32.SetWindowLongW(self.hwnd, -20, st | 0x00080000 | 0x08000000 | 0x00000080 | 0x00000008)
-        for wdg in (t, self.f):
-            wdg.bind("<ButtonPress-1>", self.down); wdg.bind("<B1-Motion>", self.drag); wdg.bind("<ButtonRelease-1>", self.up)
-            wdg.bind("<Button-3>", app.menu); wdg.bind("<Motion>", self.hover); wdg.bind("<Leave>", lambda e: self.sethov(None))
+        # bind ONLY on the toplevel: child frame events reach it via bindtags (binding both fired every click twice)
+        t.bind("<ButtonPress-1>", self.down); t.bind("<B1-Motion>", self.drag); t.bind("<ButtonRelease-1>", self.up)
+        t.bind("<Button-3>", app.menu); t.bind("<Motion>", self.hover); t.bind("<Leave>", lambda e: self.sethov(None))
+        self.last_up = 0
         self.hov, self.shadow_cache, self.last_key = None, {}, None
         self.tick()
 
@@ -245,6 +246,8 @@ class Widget:
             self.t.geometry(f"+{self.x}+{self.y}"); self.draw(True)
     def up(self, e):
         if self.moved: CFG["x"], CFG["y"] = self.x, self.y; jsave(CFG_F, CFG); return
+        if time.time() - self.last_up < 0.35: return
+        self.last_up = time.time()
         w = self.which(e)
         if w == "note": self.app.show_clips()
         elif w in ("mic", "pill"): self.app.toggle()
