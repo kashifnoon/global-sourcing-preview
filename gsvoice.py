@@ -52,14 +52,27 @@ def transcribe(wav):
     parts.append(f"--{b}--\r\n".encode())
     return _post("https://api.groq.com/openai/v1/audio/transcriptions", b"".join(parts), "multipart/form-data; boundary=" + b).get("text", "").strip()
 
+MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b", "llama-3.3-70b-versatile"]
+_mi = [0]
+
 def roman(text, context):
     msg = [{"role": "system", "content": SYSTEM}]
     if context: msg.append({"role": "user", "content": "(Previous text, for context only, do not repeat it): " + context[-300:]})
     msg.append({"role": "user", "content": text})
-    r = _post("https://api.groq.com/openai/v1/chat/completions",
-              json.dumps({"model": "llama-3.3-70b-versatile", "temperature": 0, "max_tokens": 600, "messages": msg}).encode(),
-              "application/json")
-    return r["choices"][0]["message"]["content"].strip().strip('"')
+    last = None
+    while _mi[0] < len(MODELS):
+        m = MODELS[_mi[0]]
+        body = {"model": m, "temperature": 0, "max_completion_tokens": 1200, "messages": msg}
+        if "gpt-oss" in m: body["reasoning_effort"] = "low"
+        try:
+            r = _post("https://api.groq.com/openai/v1/chat/completions", json.dumps(body).encode(), "application/json")
+            return (r["choices"][0]["message"].get("content") or "").strip().strip('"')
+        except urllib.error.HTTPError as ex:
+            last = ex
+            if ex.code in (400, 403, 404): _mi[0] += 1; continue   # model not available -> next one
+            raise
+    _mi[0] = 0
+    raise last
 
 JUNK = {"", ".", "thank you.", "thanks for watching!", "شکریہ", "you"}
 
@@ -228,7 +241,9 @@ class App:
                     self.ctx += " " + out
                     self.ui.put(("type", out))
             except urllib.error.HTTPError as ex:
-                msg = "API key galat hai, Settings mein theek karein" if ex.code == 401 else f"Server error {ex.code}, dobara try karein"
+                try: det = json.loads(ex.read().decode()).get("error", {}).get("message", "")[:90]
+                except Exception: det = ""
+                msg = "API key galat hai, Settings mein theek karein" if ex.code == 401 else ("Limit poori, 1 minute ruk kar bolein" if ex.code == 429 else f"Error {ex.code}: {det}")
                 self.ui.put(("toast", msg))
             except Exception as ex:
                 self.ui.put(("toast", "Internet / error: " + str(ex)[:80]))
