@@ -1,5 +1,6 @@
 name: build-windows
 on: { push: { branches: [gs-voice] }, workflow_dispatch: {} }
+permissions: { contents: write }
 jobs:
   build:
     runs-on: windows-latest
@@ -9,7 +10,9 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install pyinstaller sounddevice pynput
       - run: pyinstaller --onefile --noconsole --name GSVoice --icon icon.ico gsvoice.py
-      - run: python -c "import gsvoice" 
-        continue-on-error: true
-      - uses: actions/upload-artifact@v4
-        with: { name: GSVoice, path: dist/GSVoice.exe }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: gsvoice-${{ github.run_number }}
+          name: GS Voice build ${{ github.run_number }}
+          files: dist/GSVoice.exe
+          target_commitish: gs-voice
