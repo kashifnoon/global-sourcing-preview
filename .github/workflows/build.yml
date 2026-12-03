@@ -8,7 +8,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install pyinstaller sounddevice pynput
+      - run: pip install pyinstaller sounddevice pynput pillow
       - run: pyinstaller --onefile --noconsole --name GSVoice --icon icon.ico gsvoice.py
       - uses: softprops/action-gh-release@v2
         with:
