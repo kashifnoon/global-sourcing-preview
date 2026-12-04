@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>GS Notes</title>
+<style>
+:root{--r:14px;--acc:#34D399;--acc2:#10B981;--accT:rgba(52,211,153,.14);--red:#F87171;--amber:#FBBF24;--blue:#60A5FA;--violet:#A78BFA}
+[data-theme=dark]{--bg:#0B0F0D;--bg2:#0F1512;--side:#0D1310;--card:#141B17;--card2:#19221D;--line:rgba(255,255,255,.07);--ink:#ECF2EE;--mut:#8C9A92;--soft:#5D6B63;--sh:0 10px 30px rgba(0,0,0,.35)}
+[data-theme=light]{--bg:#F4F6F5;--bg2:#FFFFFF;--side:#EDF1EE;--card:#FFFFFF;--card2:#F6F8F7;--line:rgba(10,30,20,.08);--ink:#0F1A14;--mut:#5E6D65;--soft:#97A39C;--sh:0 8px 24px rgba(15,40,25,.08);--acc:#059669;--acc2:#047857;--accT:rgba(5,150,105,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;display:flex;overflow:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background-color:var(--soft)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+input,textarea,select{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none;transition:.15s}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--accT)}
+textarea{resize:vertical;line-height:1.55}
+/* sidebar */
+#side{width:236px;flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--acc),#0E7C57);display:grid;place-items:center;font-weight:700;color:#04140C;font-size:14px;box-shadow:0 6px 16px rgba(16,185,129,.3)}
+.brand b{font-size:15px;letter-spacing:.2px}.brand small{display:block;color:var(--mut);font-size:11px;font-weight:400}
+.search-btn{display:flex;align-items:center;gap:8px;width:100%;padding:9px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--mut);margin-bottom:14px}
+.search-btn kbd{margin-left:auto;font-size:10.5px;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-family:inherit}
+.navlbl{font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--soft);padding:12px 10px 6px;display:flex;justify-content:space-between;align-items:center}
+.navlbl button{color:var(--mut);font-size:16px;line-height:1;padding:0 4px;border-radius:6px}.navlbl button:hover{color:var(--acc)}
+#nav{flex:1;overflow:auto;margin:0 -4px;padding:0 4px}
+.ni{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--mut);width:100%;text-align:left;position:relative;transition:.12s}
+.ni:hover{background:var(--card);color:var(--ink)}
+.ni.on{background:var(--accT);color:var(--ink);font-weight:600}
+.ni.on::before{content:"";position:absolute;left:-4px;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--acc)}
+.ni .em{width:20px;text-align:center;font-size:15px}
+.ni .ct{margin-left:auto;font-size:11px;color:var(--soft);font-weight:500}
+.ni .dots{margin-left:auto;opacity:0;color:var(--soft);padding:0 4px}.ni:hover .dots{opacity:1}
+.ni .dots+.ct{margin-left:4px}
+.sidefoot{display:flex;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.ib{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--mut);font-size:15px;transition:.12s}.ib:hover{background:var(--card);color:var(--ink)}
+/* main */
+#main{flex:1;overflow:auto;position:relative}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 36px 60px}
+.head{display:flex;align-items:flex-end;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.head h1{font-size:26px;font-weight:650;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+.head p{color:var(--mut);margin-top:4px}
+.head .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:550;transition:.12s;white-space:nowrap}
+.btn:hover{border-color:var(--soft)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#04140C}.btn.pri:hover{filter:brightness(1.07)}
+[data-theme=light] .btn.pri{color:#fff}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.btn.ghost{background:none;border-color:transparent;color:var(--mut)}.btn.ghost:hover{color:var(--ink);background:var(--card)}
+.btn.danger:hover{color:var(--red);border-color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.grid{display:grid;gap:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--mut);font-size:12px;background:var(--card);transition:.12s}
+.chip:hover{color:var(--ink)}.chip.on{background:var(--accT);border-color:transparent;color:var(--acc);font-weight:600}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
+.empty{text-align:center;padding:50px 20px;color:var(--mut)}.empty .big{font-size:34px;margin-bottom:8px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.toolbar input.s{width:240px}
+/* today */
+.hello{padding:26px 28px;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,rgba(52,211,153,.22),transparent 55%),radial-gradient(100% 120% at 100% 100%,rgba(96,165,250,.14),transparent 60%),var(--card);border:1px solid var(--line);margin-bottom:18px;position:relative;overflow:hidden}
+.hello h1{font-size:28px;letter-spacing:-.5px}.hello p{color:var(--mut);margin-top:6px}
+.quick{display:flex;gap:8px;margin-top:18px}.quick input{flex:1;background:var(--bg2);padding:12px 14px;border-radius:12px}
+.stats{grid-template-columns:repeat(4,1fr);margin-bottom:18px}
+.stat{padding:16px 18px}.stat .n{font-size:26px;font-weight:650;letter-spacing:-.5px}.stat .l{color:var(--mut);font-size:12px;margin-top:2px}
+.stat .ic{float:right;font-size:18px;opacity:.85}
+.cols2{grid-template-columns:1.2fr 1fr}
+.panel{padding:18px}.panel h3{font-size:13px;font-weight:650;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+.panel h3 a{font-weight:500;color:var(--acc);cursor:pointer;font-size:12px}
+/* reminders */
+.rm{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;transition:.12s}
+.rm:hover{background:var(--card2)}
+.ck{width:20px;height:20px;border-radius:7px;border:1.6px solid var(--soft);flex:none;display:grid;place-items:center;transition:.15s;color:transparent;font-size:12px}
+.ck:hover{border-color:var(--acc)}.ck.on{background:var(--acc);border-color:var(--acc);color:#04140C}
+.rm .t{flex:1;min-width:0}.rm .t b{font-weight:550;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm.done .t b{text-decoration:line-through;color:var(--soft)}
+.rm .when{font-size:12px;color:var(--mut)}.rm .when.late{color:var(--red)}
+.rm .x{opacity:0;color:var(--soft);padding:4px 6px;border-radius:6px}.rm:hover .x{opacity:1}.rm .x:hover{color:var(--red)}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--soft);margin:18px 4px 6px}
+.addrow{display:grid;grid-template-columns:1fr 150px 110px 130px auto;gap:8px;padding:12px}
+/* notes */
+.notes{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.note{padding:16px;cursor:pointer;transition:.15s;position:relative;border-top:3px solid var(--nc,transparent);min-height:120px;display:flex;flex-direction:column}
+.note:hover{transform:translateY(-2px);border-color:var(--line);border-top-color:var(--nc,transparent)}
+.note h4{font-size:14px;font-weight:600;margin-bottom:6px;padding-right:18px}
+.note p{color:var(--mut);font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;flex:1}
+.note .ft{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:11px;color:var(--soft);flex-wrap:wrap}
+.pin{position:absolute;top:12px;right:12px;font-size:12px}
+/* board */
+.board{display:grid;grid-template-columns:repeat(5,minmax(168px,1fr));gap:12px;align-items:start;overflow-x:auto;padding-bottom:10px}
+.col{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px;min-height:300px;transition:.15s}
+.col.over{border-color:var(--acc);background:var(--accT)}
+.col .ch{display:flex;align-items:center;gap:8px;padding:4px 6px 10px;font-weight:600;font-size:12.5px}
+.col .ch .d{width:8px;height:8px;border-radius:50%}
+.col .ch .n{color:var(--soft);font-weight:500}
+.col .ch button{margin-left:auto;color:var(--mut);font-size:17px;line-height:1;padding:0 4px}
+.kc{padding:12px;margin-bottom:8px;cursor:grab;border-radius:12px;background:var(--card);border:1px solid var(--line);transition:.12s}
+.kc:hover{border-color:var(--soft)}.kc.drag{opacity:.4}
+.kc b{display:block;font-weight:550;font-size:13px;margin-bottom:6px}
+.kc .m{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--mut)}
+.pf{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px;color:#fff}
+.pf.youtube{background:#E5352B}.pf.tiktok{background:#111;border:1px solid #333}.pf.instagram{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}.pf.facebook{background:#1877F2}.pf.x{background:#000;border:1px solid #333}.pf.other{background:#5D6B63}
+/* links */
+.links{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.lk{overflow:hidden;display:flex;flex-direction:column}
+.lk .th{height:150px;background:var(--card2) center/cover no-repeat;position:relative;display:grid;place-items:center;font-size:38px}
+.lk .th .pf{position:absolute;top:10px;left:10px}
+.lk .bd{padding:13px 14px;flex:1;display:flex;flex-direction:column;gap:7px}
+.lk .id{font-family:Consolas,monospace;font-size:12px;color:var(--acc);word-break:break-all}
+.lk .nt{color:var(--mut);font-size:12.5px;white-space:pre-wrap}
+.lk .ac{display:flex;gap:6px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.lk.done{opacity:.6}
+.paste{display:flex;gap:8px;padding:12px;margin-bottom:16px}.paste input{flex:1}
+/* diary */
+.diary{display:grid;grid-template-columns:240px 1fr;gap:16px;min-height:520px}
+.dlist{padding:8px;overflow:auto;max-height:calc(100vh - 170px)}
+.dli{padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.dli:hover{background:var(--card2)}.dli.on{background:var(--accT)}
+.dli .mo{font-size:18px}.dli small{display:block;color:var(--mut);font-size:11.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:150px}
+.dedit{padding:24px 28px;display:flex;flex-direction:column}
+.dedit h2{font-size:22px;letter-spacing:-.3px}.dedit .sub{color:var(--mut);margin:4px 0 14px}
+.moods{display:flex;gap:6px;margin-bottom:14px}.moods button{font-size:22px;padding:6px 8px;border-radius:10px;filter:grayscale(1);opacity:.55;transition:.15s}.moods button.on,.moods button:hover{filter:none;opacity:1;background:var(--card2)}
+.dedit textarea{flex:1;min-height:360px;background:transparent;border:0;padding:0;font-size:15px;line-height:1.75;box-shadow:none!important;resize:none}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.cal .dh{background:var(--bg2);padding:10px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--soft);text-align:center}
+.cal .dy{background:var(--card);min-height:104px;padding:8px;cursor:pointer;transition:.1s}
+.cal .dy:hover{background:var(--card2)}
+.cal .dy.out{opacity:.4}.cal .dy .nm{font-size:12px;font-weight:600;color:var(--mut);margin-bottom:4px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.cal .dy.td .nm{background:var(--acc);color:#04140C}
+.ev{font-size:11px;padding:2px 6px;border-radius:5px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.r{background:rgba(251,191,36,.15);color:var(--amber)}.ev.c{background:rgba(96,165,250,.15);color:var(--blue)}.ev.d{background:rgba(167,139,250,.15);color:var(--violet)}
+/* list */
+.li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}.li span{flex:1}.li.done span{text-decoration:line-through;color:var(--soft)}
+/* modal */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:30px}
+#ov.on{display:flex;animation:fade .15s}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}}
+.md{width:min(680px,100%);max-height:100%;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .18s}
+.md .mh{display:flex;align-items:center;padding:18px 22px 0;gap:10px}.md .mh h2{font-size:17px;flex:1}
+.md .mb{padding:16px 22px;display:grid;gap:12px}
+.md .mf{display:flex;gap:8px;padding:0 22px 20px;justify-content:flex-end;align-items:center}
+.md label{font-size:11.5px;color:var(--mut);display:grid;gap:5px;font-weight:550}
+.md .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.md .r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.md input.tt{font-size:18px;font-weight:600;background:transparent;border:0;padding:4px 0;box-shadow:none!important}
+.colors{display:flex;gap:7px}.colors button{width:22px;height:22px;border-radius:50%;border:2px solid transparent}.colors button.on{border-color:var(--ink)}
+/* palette */
+.pal{width:min(620px,100%);align-self:flex-start;margin-top:8vh}
+.pal input{width:100%;font-size:16px;padding:16px 18px;border:0;background:transparent;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none!important}
+.pres{max-height:420px;overflow:auto;padding:8px}
+.pr{padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;gap:10px;align-items:center}.pr:hover,.pr.on{background:var(--accT)}
+.pr small{color:var(--mut);margin-left:auto;font-size:11px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:11px;font-weight:550;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.fade-in{animation:pop .2s}
+</style>
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><div class="logo">GS</div><div><b>GS Notes</b><small id="sdate"></small></div></div>
+  <button class="search-btn" onclick="palette()">⌕ <span>Search sab kuch</span><kbd>Ctrl K</kbd></button>
+  <div id="nav"></div>
+  <div class="sidefoot">
+    <button class="ib" title="Light / Dark" onclick="toggleTheme()">◐</button>
+    <button class="ib" title="Settings" onclick="settings()">⚙</button>
+    <button class="ib" title="Quick note (Ctrl+Alt+N)" onclick="quick()">✎</button>
+  </div>
+</aside>
+<main id="main"></main>
+<div id="ov"></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0'), dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, today=()=>dkey(new Date());
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD=['Itwaar','Peer','Mangal','Budh','Jumeraat','Juma','Hafta'];
+const fmtD=k=>{if(!k)return'';const[y,m,d]=k.split('-');return `${+d} ${MON[m-1]} ${y}`};
+const STAGES=[['idea','💡 Idea','#FBBF24'],['script','✍️ Script','#60A5FA'],['shoot','🎬 Shoot','#F472B6'],['edit','✂️ Edit','#A78BFA'],['posted','✅ Posted','#34D399']];
+const COLORS=['','#34D399','#60A5FA','#FBBF24','#F472B6','#A78BFA','#F87171'];
+const MOODS=['😄','🙂','😐','😔','😤','🤩','😴'];
+const PLAT=['youtube','tiktok','instagram','facebook','x','other'];
+const DEF={v:1,theme:'dark',sections:[
+ {id:'today',name:'Aaj',icon:'🏠',type:'today',fixed:1},
+ {id:'reminders',name:'Daily Reminders',icon:'⏰',type:'reminders',fixed:1},
+ {id:'notes',name:'Important Notes',icon:'📌',type:'notes',fixed:1},
+ {id:'content',name:'Content Planning',icon:'🎬',type:'board',fixed:1},
+ {id:'research',name:'Research Links',icon:'🔗',type:'links',fixed:1},
+ {id:'diary',name:'Diary',icon:'📖',type:'diary',fixed:1},
+ {id:'calendar',name:'Calendar',icon:'🗓️',type:'calendar',fixed:1},
+ {id:'goals',name:'Goals',icon:'🎯',type:'list'}],
+ items:[],cats:{notes:['Business','Personal','Ideas'],research:['Competitors','Trending','Inspiration']}};
+let S=null, cur='today', sel={}, saveT=null;
+const api=()=>window.pywebview&&window.pywebview.api;
+async function boot(){
+  try{const d=api()?await api().load():null;S=d&&d.sections?d:JSON.parse(localStorage.gs||'null')||structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
+  S.cats=S.cats||{};document.documentElement.dataset.theme=S.theme||'dark';
+  $('#sdate').textContent=WD[new Date().getDay()]+', '+fmtD(today());render();
+}
+window.GS={reload:async()=>{const d=await api().load();if(d&&d.sections){S=d;render()}},quick:()=>quick(),go:id=>go(id)};
+window.addEventListener('pywebviewready',boot);
+setTimeout(()=>{if(!S)boot()},1500);
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{if(api())api().save(S);else localStorage.gs=JSON.stringify(S)},350)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+const items=sec=>S.items.filter(i=>i.sec===sec);
+const getSec=id=>S.sections.find(s=>s.id===id);
+function addItem(o){const it={id:uid(),created:Date.now(),updated:Date.now(),...o};S.items.unshift(it);save();return it}
+function upd(it,o){Object.assign(it,o,{updated:Date.now()});save()}
+function del(it){S.items=S.items.filter(i=>i!==it);save()}
+function go(id){cur=id;render();$('#main').scrollTop=0}
+/* ---------- nav ---------- */
+function count(s){
+  if(s.type==='reminders')return items(s.id).filter(i=>!i.done&&i.at&&i.at.slice(0,10)<=today()).length||'';
+  if(['notes','links','list','board'].includes(s.type))return items(s.id).length||'';return''}
+function nav(){
+  const fixed=S.sections.filter(s=>s.fixed), own=S.sections.filter(s=>!s.fixed);
+  const row=s=>`<button class="ni ${cur===s.id?'on':''}" onclick="go('${s.id}')"><span class="em">${s.icon}</span>${esc(s.name)}${s.fixed?'':`<span class="dots" onclick="event.stopPropagation();secMenu('${s.id}')">⋯</span>`}<span class="ct">${count(s)}</span></button>`;
+  $('#nav').innerHTML=fixed.map(row).join('')+`<div class="navlbl">Mere Sections <button title="Naya section" onclick="newSec()">+</button></div>`+own.map(row).join('')+(own.length?'':`<div style="color:var(--soft);font-size:12px;padding:6px 10px">+ se naya section banayein</div>`);
+}
+function render(){if(!S)return;nav();const s=getSec(cur)||getSec('today');cur=s.id;
+  const v={today:vToday,reminders:vRem,notes:vNotes,board:vBoard,links:vLinks,diary:vDiary,calendar:vCal,list:vList}[s.type];
+  $('#main').innerHTML=`<div class="wrap fade-in">${v(s)}</div>`;after[s.type]&&after[s.type](s)}
+const after={};
+function head(s,sub,right=''){return `<div class="head"><div><h1>${s.icon} ${esc(s.name)}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="sp"></div>${right}</div>`}
+/* ---------- today ---------- */
+function vToday(){
+  const h=new Date().getHours(), g=h<12?'Subah bakhair':h<17?'Assalam o Alaikum':h<21?'Shaam bakhair':'Raat bakhair';
+  const rs=S.items.filter(i=>i.sec==='reminders'&&!i.done&&i.at&&i.at.slice(0,10)<=today()).sort((a,b)=>a.at.localeCompare(b.at));
+  const wk=dkey(new Date(Date.now()+7*864e5));
+  const posts=S.items.filter(i=>i.sec==='content'&&i.date&&i.date>=today()&&i.date<=wk&&i.stage!=='posted').sort((a,b)=>a.date.localeCompare(b.date));
+  const pipe=S.items.filter(i=>i.sec==='content'&&i.stage!=='posted').length;
+  const pins=S.items.filter(i=>i.pin&&i.type!=='rem').slice(0,4);
+  const todo=S.items.filter(i=>i.sec==='research'&&!i.done).length;
+  const diary=S.items.find(i=>i.sec==='diary'&&i.date===today());
+  return `<div class="hello"><h1>${g} 👋</h1><p>${WD[new Date().getDay()]}, ${fmtD(today())} · aaj ka din behtareen banayein</p>
+  <div class="quick"><input id="qa" placeholder="Jaldi se likhein... (Enter = note, ya 'yaad: ' likh kar reminder)" onkeydown="if(event.key==='Enter')quickAdd(this)"><button class="btn pri" onclick="quickAdd($('#qa'))">Add</button></div></div>
+  <div class="grid stats">
+   <div class="card stat"><span class="ic">⏰</span><div class="n">${rs.length}</div><div class="l">Aaj ke reminders</div></div>
+   <div class="card stat"><span class="ic">🎬</span><div class="n">${pipe}</div><div class="l">Content pipeline mein</div></div>
+   <div class="card stat"><span class="ic">📅</span><div class="n">${posts.length}</div><div class="l">Is hafte post karne</div></div>
+   <div class="card stat"><span class="ic">🔗</span><div class="n">${todo}</div><div class="l">Research baqi</div></div></div>
+  <div class="grid cols2">
+   <div class="card panel"><h3>Aaj karna hai <a onclick="go('reminders')">Sab dekhein →</a></h3>${rs.length?rs.map(remRow).join(''):`<div class="empty" style="padding:24px"><div class="big">✨</div>Aaj ka koi reminder baqi nahi</div>`}</div>
+   <div class="grid" style="align-content:start">
+    <div class="card panel"><h3>Agle 7 din ki posts <a onclick="go('content')">Board →</a></h3>${posts.length?posts.map(p=>`<div class="rm" onclick="editContent('${p.id}')" style="cursor:pointer"><span class="pf ${p.plat||'other'}">${(p.plat||'post').toUpperCase()}</span><div class="t"><b>${esc(p.title)}</b></div><span class="when">${fmtD(p.date)}</span></div>`).join(''):`<div style="color:var(--mut);padding:6px">Koi post scheduled nahi</div>`}</div>
+    <div class="card panel"><h3>Diary <a onclick="go('diary')">${diary?'Kholein':'Aaj likhein'} →</a></h3><div style="color:var(--mut);white-space:pre-wrap;max-height:70px;overflow:hidden">${diary?esc(diary.mood||'')+' '+esc(diary.body.slice(0,180)):'Aaj kaisa raha? Do lafz likh lein.'}</div></div>
+   </div></div>
+  ${pins.length?`<div class="grp" style="margin-top:22px">📌 Pinned</div><div class="grid notes">${pins.map(noteCard).join('')}</div>`:''}`;
+}
+function quickAdd(inp){const v=inp.value.trim();if(!v)return;
+  if(/^(yaad|remind|reminder)\s*:/i.test(v)){const t=v.replace(/^[^:]+:\s*/,'');const d=new Date(Date.now()+36e5);d.setMinutes(0);
+    addItem({sec:'reminders',type:'rem',title:t,at:dkey(d)+'T'+pad(d.getHours())+':00',rep:'none',done:false});toast('Reminder 1 ghante baad ka laga diya')}
+  else{addItem({sec:'notes',type:'note',title:v.slice(0,60),body:v.length>60?v:'',cat:'',tags:[],color:''});toast('Important Notes mein save')}
+  inp.value='';render()}
+/* ---------- reminders ---------- */
+function whenTxt(at){if(!at)return'';const d=at.slice(0,10),t=at.slice(11,16);const tm=d===today()?'Aaj':d===dkey(new Date(Date.now()+864e5))?'Kal':fmtD(d);
+  let [hh,mm]=t.split(':');hh=+hh;const ap=hh>=12?'PM':'AM';return `${tm}, ${(hh%12)||12}:${mm} ${ap}`}
+function remRow(r){const late=!r.done&&r.at&&r.at<(today()+'T'+pad(new Date().getHours())+':'+pad(new Date().getMinutes()));
+  return `<div class="rm ${r.done?'done':''}"><button class="ck ${r.done?'on':''}" onclick="togRem('${r.id}')">✓</button><div class="t" onclick="editRem('${r.id}')" style="cursor:pointer"><b>${esc(r.title)}</b>${r.note?`<span class="when">${esc(r.note)}</span>`:''}</div>${r.rep&&r.rep!=='none'?`<span class="tag">${{daily:'Rozana',weekly:'Har hafte',monthly:'Har mahine'}[r.rep]}</span>`:''}<span class="when ${late?'late':''}">${whenTxt(r.at)}</span><button class="x" onclick="delId('${r.id}')">✕</button></div>`}
+function vRem(s){
+  const all=items('reminders'),now=today()+'T'+pad(new Date().getHours())+':'+pad(new Date().getMinutes());
+  const late=all.filter(r=>!r.done&&r.at<now),td=all.filter(r=>!r.done&&r.at>=now&&r.at.slice(0,10)===today()),up=all.filter(r=>!r.done&&r.at.slice(0,10)>today()),dn=all.filter(r=>r.done);
+  const so=a=>a.sort((x,y)=>x.at.localeCompare(y.at));
+  const d=new Date(Date.now()+36e5);
+  return head(s,'Waqt par Windows popup aur awaaz ke saath yaad dilaya jayega')+
+  `<div class="card addrow"><input id="rt" placeholder="Kya yaad dilana hai?" onkeydown="if(event.key==='Enter')addRem()"><input id="rd" type="date" value="${dkey(d)}"><input id="rh" type="time" value="${pad(d.getHours())}:00"><select id="rr"><option value="none">Aik baar</option><option value="daily">Rozana</option><option value="weekly">Har hafte</option><option value="monthly">Har mahine</option></select><button class="btn pri" onclick="addRem()">+ Add</button></div>`+
+  (all.length?[['⚠️ Late',so(late)],['Aaj',so(td)],['Aage',so(up)],['✓ Mukammal',dn.slice(0,30)]].filter(g=>g[1].length).map(g=>`<div class="grp">${g[0]} · ${g[1].length}</div><div class="card" style="padding:6px">${g[1].map(remRow).join('')}</div>`).join(''):`<div class="empty"><div class="big">⏰</div>Pehla reminder upar se add karein</div>`)}
+function addRem(){const t=$('#rt').value.trim();if(!t)return $('#rt').focus();addItem({sec:'reminders',type:'rem',title:t,at:$('#rd').value+'T'+$('#rh').value,rep:$('#rr').value,done:false});toast('Reminder set ✓');render()}
+function togRem(id){const r=S.items.find(i=>i.id===id);if(r.rep&&r.rep!=='none'&&!r.done){r.at=nextAt(r.at,r.rep);toast('Agla: '+whenTxt(r.at))}else r.done=!r.done;upd(r,{});render()}
+function nextAt(at,rep){const d=new Date(at);const n=new Date();do{if(rep==='daily')d.setDate(d.getDate()+1);else if(rep==='weekly')d.setDate(d.getDate()+7);else d.setMonth(d.getMonth()+1)}while(d<n);return dkey(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+function delId(id){const it=S.items.find(i=>i.id===id);if(it){del(it);toast('Delete ho gaya');render()}}
+function editRem(id){const r=S.items.find(i=>i.id===id);modal(`<div class="mh"><h2>⏰ Reminder</h2></div><div class="mb">
+ <label>Kya yaad dilana hai<input id="e1" value="${esc(r.title)}"></label><label>Note<textarea id="e5" rows="2">${esc(r.note||'')}</textarea></label>
+ <div class="r3"><label>Tareekh<input id="e2" type="date" value="${r.at.slice(0,10)}"></label><label>Waqt<input id="e3" type="time" value="${r.at.slice(11,16)}"></label><label>Repeat<select id="e4">${['none','daily','weekly','monthly'].map(v=>`<option value="${v}" ${r.rep===v?'selected':''}>${{none:'Aik baar',daily:'Rozana',weekly:'Har hafte',monthly:'Har mahine'}[v]}</option>`).join('')}</select></label></div></div>
+ <div class="mf"><button class="btn danger" onclick="delId('${id}');closeM()">Delete</button><div style="flex:1"></div><button class="btn" onclick="closeM()">Cancel</button><button class="btn pri" id="sv">Save</button></div>`);
+ $('#sv').onclick=()=>{upd(r,{title:$('#e1').value,note:$('#e5').value,at:$('#e2').value+'T'+$('#e3').value,rep:$('#e4').value,done:false});closeM();render()}}
+/* ---------- notes ---------- */
+function noteCard(n){return `<div class="card note" style="--nc:${n.color||'transparent'}" onclick="editNote('${n.id}')">${n.pin?'<span class="pin">📌</span>':''}<h4>${esc(n.title||'Untitled')}</h4><p>${esc(n.body||'')}</p><div class="ft">${n.cat?`<span class="tag">${esc(n.cat)}</span>`:''}${(n.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}<span style="margin-left:auto">${new Date(n.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div></div>`}
+function catBar(s){const cs=S.cats[s.id]||[],f=sel[s.id+'c']||'';
+  return `<div class="chips"><button class="chip ${!f?'on':''}" onclick="sel['${s.id}c']='';render()">Sab</button>${cs.map(c=>`<button class="chip ${f===c?'on':''}" onclick="sel['${s.id}c']='${esc(c)}';render()" oncontextmenu="event.preventDefault();delCat('${s.id}','${esc(c)}')">${esc(c)}</button>`).join('')}<button class="chip" onclick="addCat('${s.id}')" title="Nayi category">+ Category</button></div>`}
+function addCat(sid){const n=prompt('Nayi category ka naam');if(!n||!n.trim())return;(S.cats[sid]=S.cats[sid]||[]).push(n.trim());save();render()}
+function delCat(sid,c){if(confirm(`"${c}" category hatani hai? (notes delete nahi honge)`)){S.cats[sid]=(S.cats[sid]||[]).filter(x=>x!==c);save();render()}}
+function filt(s,arr){const c=sel[s.id+'c'],q=(sel[s.id+'q']||'').toLowerCase();return arr.filter(i=>(!c||i.cat===c)&&(!q||JSON.stringify([i.title,i.body,i.note,i.url,i.tags]).toLowerCase().includes(q)))}
+function vNotes(s){const ns=filt(s,items(s.id)).sort((a,b)=>(b.pin|0)-(a.pin|0)||b.updated-a.updated);
+  return head(s,'Zaroori baatein, ideas aur jo kuch bhi yaad rakhna hai',`<button class="btn pri" onclick="newNote('${s.id}')">+ Naya note</button>`)+
+  `<div class="toolbar"><input class="s" placeholder="⌕ Is section mein search" value="${esc(sel[s.id+'q']||'')}" oninput="sel['${s.id}q']=this.value;clearTimeout(window._q);window._q=setTimeout(()=>{render();const e=$('.toolbar input');e.focus();e.setSelectionRange(99,99)},250)">${catBar(s)}</div>`+
+  (ns.length?`<div class="grid notes">${ns.map(noteCard).join('')}</div>`:`<div class="empty"><div class="big">📝</div>Yahan abhi kuch nahi. "+ Naya note" dabayein</div>`)}
+function newNote(sid){const it=addItem({sec:sid,type:'note',title:'',body:'',cat:sel[sid+'c']||'',tags:[],color:''});editNote(it.id,true)}
+function editNote(id,fresh){const n=S.items.find(i=>i.id===id),cs=S.cats[n.sec]||[];
+ modal(`<div class="mh"><input class="tt" id="e1" placeholder="Title" value="${esc(n.title)}" style="flex:1"><button class="btn sm ${n.pin?'pri':''}" id="pn">📌 ${n.pin?'Pinned':'Pin'}</button></div><div class="mb">
+ <textarea id="e2" rows="12" placeholder="Yahan likhein...">${esc(n.body)}</textarea>
+ <div class="r2"><label>Category<select id="e3"><option value="">— Koi nahi —</option>${cs.map(c=>`<option ${n.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Tags (comma se alag)<input id="e4" value="${esc((n.tags||[]).join(', '))}"></label></div>
+ <label>Rang<div class="colors">${COLORS.map(c=>`<button data-c="${c}" class="${(n.color||'')===c?'on':''}" style="background:${c||'var(--card2)'}" onclick="document.querySelectorAll('.colors button').forEach(b=>b.classList.remove('on'));this.classList.add('on')"></button>`).join('')}</div></label></div>
+ <div class="mf"><button class="btn danger" id="dl">Delete</button><span style="color:var(--soft);font-size:11.5px;flex:1">Auto-save</span><button class="btn pri" id="sv">Done</button></div>`,()=>sv());
+ let pin=!!n.pin;$('#pn').onclick=()=>{pin=!pin;$('#pn').classList.toggle('pri',pin);$('#pn').textContent='📌 '+(pin?'Pinned':'Pin')};
+ const sv=()=>{const t=$('#e1').value.trim(),b=$('#e2').value;if(!t&&!b.trim()){del(n)}else upd(n,{title:t,body:b,cat:$('#e3').value,tags:$('#e4').value.split(',').map(x=>x.trim().replace(/^#/,'')).filter(Boolean),color:$('.colors .on')?.dataset.c||'',pin})};
+ $('#sv').onclick=()=>{sv();closeM(true);render()};$('#dl').onclick=()=>{if(confirm('Delete karna hai?')){del(n);closeM(true);render()}};
+ $('#e2').oninput=$('#e1').oninput=()=>{clearTimeout(window._as);window._as=setTimeout(()=>{if($('#e1'))upd(n,{title:$('#e1').value,body:$('#e2').value})},600)};
+ setTimeout(()=>(fresh?$('#e1'):$('#e2')).focus(),50)}
+/* ---------- content board ---------- */
+function vBoard(s){const all=filt(s,items(s.id));
+  return head(s,'Idea se le kar Post tak. Card ko pakar kar agle column mein chhor dein',`<button class="btn pri" onclick="newContent('idea')">+ Naya idea</button>`)+
+  `<div class="toolbar"><input class="s" placeholder="⌕ Ideas mein search" value="${esc(sel[s.id+'q']||'')}" onchange="sel['${s.id}q']=this.value;render()"><div class="chips">${['',...PLAT].map(p=>`<button class="chip ${(sel.plat||'')===p?'on':''}" onclick="sel.plat='${p}';render()">${p?p[0].toUpperCase()+p.slice(1):'Sab platforms'}</button>`).join('')}</div></div>
+  <div class="board">${STAGES.map(([k,l,c])=>{const cs=all.filter(i=>(i.stage||'idea')===k&&(!sel.plat||i.plat===sel.plat));
+   return `<div class="col" data-st="${k}"><div class="ch"><span class="d" style="background:${c}"></span>${l}<span class="n">${cs.length}</span><button onclick="newContent('${k}')">+</button></div>${cs.map(i=>`<div class="kc" draggable="true" data-id="${i.id}" onclick="editContent('${i.id}')"><b>${esc(i.title||'Untitled')}</b><div class="m">${i.plat?`<span class="pf ${i.plat}">${i.plat.toUpperCase()}</span>`:''}${i.date?`<span>📅 ${fmtD(i.date)}</span>`:''}${i.refs?'<span>🔗</span>':''}${i.script?'<span>📝</span>':''}</div></div>`).join('')}</div>`}).join('')}</div>`}
+after.board=()=>{document.querySelectorAll('.kc').forEach(k=>{k.ondragstart=e=>{e.dataTransfer.setData('id',k.dataset.id);k.classList.add('drag')};k.ondragend=()=>k.classList.remove('drag')});
+ document.querySelectorAll('.col').forEach(c=>{c.ondragover=e=>{e.preventDefault();c.classList.add('over')};c.ondragleave=()=>c.classList.remove('over');
+  c.ondrop=e=>{e.preventDefault();const it=S.items.find(i=>i.id===e.dataTransfer.getData('id'));if(it){upd(it,{stage:c.dataset.st});if(c.dataset.st==='posted')toast('Mubarak ho! Post ho gaya 🎉')}render()}})};
+function newContent(st,extra={}){const it=addItem({sec:'content',type:'content',title:'',stage:st,plat:'',date:'',hook:'',script:'',caption:'',tags:'',refs:'',...extra});editContent(it.id,true)}
+function editContent(id,fresh){const c=S.items.find(i=>i.id===id);
+ modal(`<div class="mh"><input class="tt" id="e1" placeholder="Video ka idea / title" value="${esc(c.title)}" style="flex:1"></div><div class="mb">
+ <div class="r3"><label>Stage<select id="e2">${STAGES.map(([k,l])=>`<option value="${k}" ${c.stage===k?'selected':''}>${l}</option>`).join('')}</select></label><label>Platform<select id="e3"><option value="">—</option>${PLAT.map(p=>`<option ${c.plat===p?'selected':''}>${p}</option>`).join('')}</select></label><label>Post ki tareekh<input id="e4" type="date" value="${c.date||''}"></label></div>
+ <label>Hook (pehle 3 second)<input id="e5" value="${esc(c.hook)}" placeholder="Aisi line jo scroll rok de"></label>
+ <label>Script / points<textarea id="e6" rows="7">${esc(c.script)}</textarea></label>
+ <label>Caption<textarea id="e7" rows="2">${esc(c.caption)}</textarea></label>
+ <div class="r2"><label>Hashtags<input id="e8" value="${esc(c.tags)}" placeholder="#sourcing #noon"></label><label>Reference links<input id="e9" value="${esc(c.refs)}" placeholder="https://..."></label></div></div>
+ <div class="mf"><button class="btn danger" id="dl">Delete</button>${c.refs?`<button class="btn ghost" onclick="openUrl('${esc(c.refs.split(/\s+/)[0])}')">Reference kholein ↗</button>`:''}<div style="flex:1"></div><button class="btn pri" id="sv">Save</button></div>`,()=>sv());
+ const sv=()=>{const o={title:$('#e1').value.trim(),stage:$('#e2').value,plat:$('#e3').value,date:$('#e4').value,hook:$('#e5').value,script:$('#e6').value,caption:$('#e7').value,tags:$('#e8').value,refs:$('#e9').value};if(!o.title&&!o.script.trim()&&fresh)del(c);else upd(c,o)};
+ $('#sv').onclick=()=>{sv();closeM(true);render()};$('#dl').onclick=()=>{if(confirm('Delete karna hai?')){del(c);closeM(true);render()}};setTimeout(()=>$('#e1').focus(),50)}
+/* ---------- research links ---------- */
+function parseLink(raw){let u=raw.trim(),m,r={url:u,plat:'other',kind:'link',ident:''};
+ if(!/^https?:\/\//i.test(u)){if(/^(www\.|youtu|tiktok|instagram|facebook|fb\.|x\.com|twitter)/i.test(u))u='https://'+u;else{r.url='';r.kind='id';r.ident=u;
+   r.plat=/^UC[\w-]{22}$/.test(u)?'youtube':'other';return r}}r.url=u;
+ if(/youtu\.?be/i.test(u)){r.plat='youtube';if(m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/)){r.kind=/shorts\//.test(u)?'short':'video';r.ident=m[1];r.thumb=`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`}
+   else if(m=u.match(/youtube\.com\/(@[\w.\-]+|channel\/[\w-]+|c\/[\w.\-]+|user\/[\w.\-]+)/i)){r.kind='channel';r.ident=m[1].replace(/^channel\//,'')}}
+ else if(/tiktok\.com/i.test(u)){r.plat='tiktok';m=u.match(/tiktok\.com\/(@[\w.\-]+)(?:\/video\/(\d+))?/i);if(m){r.kind=m[2]?'video':'channel';r.ident=m[2]?m[1]+' · '+m[2]:m[1]}}
+ else if(/instagram\.com/i.test(u)){r.plat='instagram';if(m=u.match(/instagram\.com\/(p|reels?|tv)\/([\w-]+)/i)){r.kind=m[1].startsWith('reel')?'reel':'post';r.ident=m[2]}else if(m=u.match(/instagram\.com\/([\w.]+)/i)){r.kind='channel';r.ident='@'+m[1]}}
+ else if(/facebook\.com|fb\.watch/i.test(u)){r.plat='facebook';m=u.match(/facebook\.com\/([\w.\-]+)/i);r.ident=m?m[1]:'';r.kind=/watch|videos|reel/.test(u)?'video':'page'}
+ else if(/(^|\.)x\.com|twitter\.com/i.test(u)){r.plat='x';m=u.match(/\.com\/([\w]+)(?:\/status\/(\d+))?/i);if(m){r.kind=m[2]?'post':'channel';r.ident='@'+m[1]}}
+ else{try{r.ident=new URL(u).hostname.replace(/^www\./,'')}catch(e){}}return r}
+const KIND={video:'Video',short:'Short',reel:'Reel',post:'Post',channel:'Channel',page:'Page',link:'Link',id:'ID'};
+const PICON={youtube:'▶️',tiktok:'🎵',instagram:'📸',facebook:'📘',x:'𝕏',other:'🌐'};
+function vLinks(s){const ls=filt(s,items(s.id)).filter(i=>!sel.lp||i.plat===sel.lp).sort((a,b)=>(a.done|0)-(b.done|0)||b.created-a.created);
+ return head(s,'Video ka link ya channel ki ID paste karein, baad mein research karke content banayein')+
+ `<div class="card paste"><input id="lu" placeholder="🔗 Yahan link ya @channel / ID paste karein aur Enter dabayein" onkeydown="if(event.key==='Enter')addLink('${s.id}')"><input id="ln" placeholder="Note (kyun save kiya?)" style="max-width:260px" onkeydown="if(event.key==='Enter')addLink('${s.id}')"><button class="btn pri" onclick="addLink('${s.id}')">Save</button></div>
+ <div class="toolbar">${catBar(s)}<div class="chips" style="margin-left:auto">${['',...PLAT].map(p=>`<button class="chip ${(sel.lp||'')===p?'on':''}" onclick="sel.lp='${p}';render()">${p?PICON[p]:'Sab'}</button>`).join('')}</div></div>`+
+ (ls.length?`<div class="grid links">${ls.map(l=>`<div class="card lk ${l.done?'done':''}"><div class="th" style="${l.thumb?`background-image:url('${l.thumb}')`:''}">${l.thumb?'':PICON[l.plat]}<span class="pf ${l.plat}">${l.plat.toUpperCase()} · ${KIND[l.kind]||''}</span></div>
+  <div class="bd"><div class="id">${esc(l.ident||l.url)}</div>${l.note?`<div class="nt">${esc(l.note)}</div>`:''}<div class="chips">${l.cat?`<span class="tag">${esc(l.cat)}</span>`:''}<span class="tag">${new Date(l.created).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div>
+  <div class="ac">${l.url?`<button class="btn sm" onclick="openUrl('${esc(l.url)}')">Kholein ↗</button>`:''}<button class="btn sm" onclick="copyT('${esc(l.url||l.ident)}')">Copy</button><button class="btn sm" onclick="linkIdea('${l.id}')">💡 Idea banao</button><button class="btn sm" onclick="editLink('${l.id}')">✎</button><button class="btn sm ${l.done?'pri':''}" onclick="togDone('${l.id}')" title="Research ho gayi">✓</button></div></div></div>`).join('')}</div>`:`<div class="empty"><div class="big">🔗</div>Koi bhi YouTube, TikTok, Instagram, Facebook link ya channel ID upar paste karein</div>`)}
+function addLink(sid){const v=$('#lu').value.trim();if(!v)return $('#lu').focus();const p=parseLink(v);
+ if(S.items.some(i=>i.sec===sid&&i.url&&i.url===p.url)){toast('Ye link pehle se save hai');return}
+ addItem({sec:sid,type:'link',...p,note:$('#ln').value.trim(),cat:sel[sid+'c']||'',done:false});toast(`${p.plat.toUpperCase()} ${KIND[p.kind]} save ✓`);render();setTimeout(()=>$('#lu')&&$('#lu').focus(),30)}
+function togDone(id){const l=S.items.find(i=>i.id===id);upd(l,{done:!l.done});render()}
+function linkIdea(id){const l=S.items.find(i=>i.id===id);closeM(true);cur='content';render();newContent('idea',{plat:l.plat==='other'?'':l.plat,refs:l.url||l.ident,script:l.note?'Reference note: '+l.note:''})}
+function editLink(id){const l=S.items.find(i=>i.id===id),cs=S.cats[l.sec]||[];
+ modal(`<div class="mh"><h2>🔗 Link</h2></div><div class="mb"><label>Link / ID<input id="e1" value="${esc(l.url||l.ident)}"></label><label>Note<textarea id="e2" rows="4">${esc(l.note||'')}</textarea></label>
+ <label>Category<select id="e3"><option value="">— Koi nahi —</option>${cs.map(c=>`<option ${l.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label></div>
+ <div class="mf"><button class="btn danger" id="dl">Delete</button><div style="flex:1"></div><button class="btn pri" id="sv">Save</button></div>`);
+ $('#sv').onclick=()=>{const p=parseLink($('#e1').value);upd(l,{...p,thumb:p.thumb||'',note:$('#e2').value,cat:$('#e3').value});closeM();render()};$('#dl').onclick=()=>{del(l);closeM();render()}}
+function openUrl(u){if(api())api().open_url(u);else window.open(u)}
+function copyT(t){navigator.clipboard.writeText(t).then(()=>toast('Copy ho gaya'),()=>api()&&api().copy(t).then(()=>toast('Copy ho gaya')))}
+/* ---------- diary ---------- */
+function vDiary(s){const ds=items('diary').sort((a,b)=>b.date.localeCompare(a.date));const dsel=sel.diary||today();let e=ds.find(i=>i.date===dsel);
+ const d=new Date(dsel+'T12:00');
+ return head(s,'Aap ki personal diary. Sirf aap ke PC par, kahin upload nahi hoti',`<input type="date" value="${dsel}" onchange="sel.diary=this.value;render()" style="width:160px"><button class="btn" onclick="sel.diary=today();render()">Aaj</button>`)+
+ `<div class="diary"><div class="card dlist">${ds.length?ds.map(i=>`<div class="dli ${i.date===dsel?'on':''}" onclick="sel.diary='${i.date}';render()"><span class="mo">${i.mood||'📄'}</span><div><b>${fmtD(i.date)}</b><small>${esc((i.body||'').slice(0,40))||'—'}</small></div></div>`).join(''):`<div style="color:var(--mut);padding:14px">Abhi koi page nahi</div>`}</div>
+ <div class="card dedit"><h2>${WD[d.getDay()]}, ${fmtD(dsel)}</h2><div class="sub">${dsel===today()?'Aaj kaisa din guzra?':''}</div>
+ <div class="moods">${MOODS.map(m=>`<button class="${e&&e.mood===m?'on':''}" onclick="setMood('${dsel}','${m}')">${m}</button>`).join('')}</div>
+ <textarea id="dt" placeholder="Likhna shuru karein... (khud save hota hai)">${esc(e?e.body:'')}</textarea></div></div>`}
+function dEntry(k){let e=S.items.find(i=>i.sec==='diary'&&i.date===k);if(!e)e=addItem({sec:'diary',type:'diary',date:k,body:'',mood:''});return e}
+function setMood(k,m){const e=dEntry(k);upd(e,{mood:e.mood===m?'':m});const v=$('#dt').value;render();$('#dt').value=v}
+after.diary=()=>{const t=$('#dt');t.oninput=()=>{clearTimeout(window._ds);window._ds=setTimeout(()=>{const e=dEntry(sel.diary||today());upd(e,{body:t.value});nav()},500)};t.focus();t.setSelectionRange(t.value.length,t.value.length)};
+/* ---------- calendar ---------- */
+function vCal(s){const base=sel.cal?new Date(sel.cal+'-01T12:00'):new Date();const y=base.getFullYear(),m=base.getMonth();
+ const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());const cells=[];
+ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);cells.push(d)}
+ const ev={};const put=(k,h)=>(ev[k]=ev[k]||[]).push(h);
+ S.items.forEach(i=>{if(i.sec==='reminders'&&i.at&&!i.done)put(i.at.slice(0,10),`<div class="ev r">⏰ ${esc(i.title)}</div>`);
+  if(i.sec==='content'&&i.date)put(i.date,`<div class="ev c">🎬 ${esc(i.title)}</div>`);if(i.sec==='diary'&&i.body)put(i.date,`<div class="ev d">${i.mood||'📖'} Diary</div>`)});
+ const mv=k=>{const d=new Date(y,m+k,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
+ return head(s,`${MON[m]} ${y}`,`<button class="btn" onclick="sel.cal='${mv(-1)}';render()">‹</button><button class="btn" onclick="sel.cal='';render()">Aaj</button><button class="btn" onclick="sel.cal='${mv(1)}';render()">›</button>`)+
+ `<div class="cal">${['Itw','Peer','Mang','Budh','Jum\'t','Juma','Hafta'].map(d=>`<div class="dh">${d}</div>`).join('')}${cells.map(d=>{const k=dkey(d);const e=ev[k]||[];return `<div class="dy ${d.getMonth()!==m?'out':''} ${k===today()?'td':''}" onclick="dayMenu('${k}')"><div class="nm">${d.getDate()}</div>${e.slice(0,3).join('')}${e.length>3?`<div class="ev" style="color:var(--mut)">+${e.length-3} aur</div>`:''}</div>`}).join('')}</div>`}
+function dayMenu(k){modal(`<div class="mh"><h2>${fmtD(k)}</h2></div><div class="mb">
+ ${S.items.filter(i=>(i.sec==='reminders'&&i.at&&i.at.slice(0,10)===k)||(i.sec==='content'&&i.date===k)).map(i=>i.sec==='reminders'?remRow(i):`<div class="rm" style="cursor:pointer" onclick="editContent('${i.id}')"><span class="pf ${i.plat||'other'}">${(i.plat||'post').toUpperCase()}</span><div class="t"><b>${esc(i.title)}</b></div></div>`).join('')||'<div style="color:var(--mut)">Is din kuch nahi</div>'}</div>
+ <div class="mf"><button class="btn" onclick="closeM();sel.diary='${k}';go('diary')">📖 Diary</button><button class="btn" onclick="newContent('idea',{date:'${k}'})">🎬 Post plan</button><button class="btn pri" onclick="closeM();go('reminders');setTimeout(()=>{$('#rd').value='${k}';$('#rt').focus()},50)">⏰ Reminder</button></div>`)}
+/* ---------- list (custom checklist) ---------- */
+function vList(s){const ls=items(s.id).sort((a,b)=>(a.done|0)-(b.done|0)||b.created-a.created);
+ return head(s,'Checklist',``)+`<div class="card paste"><input id="la" placeholder="Naya item likh kar Enter" onkeydown="if(event.key==='Enter'&&this.value.trim()){addItem({sec:'${s.id}',type:'li',title:this.value.trim(),done:false});render();setTimeout(()=>$('#la').focus(),20)}"></div>
+ <div class="card" style="padding:4px 6px">${ls.map(i=>`<div class="li ${i.done?'done':''}"><button class="ck ${i.done?'on':''}" onclick="(i=>{upd(i,{done:!i.done});render()})(S.items.find(x=>x.id==='${i.id}'))">✓</button><span>${esc(i.title)}</span><button class="btn sm ghost" onclick="delId('${i.id}')">✕</button></div>`).join('')||'<div class="empty">Khaali list</div>'}</div>`}
+/* ---------- custom sections ---------- */
+const TYPES={notes:'📝 Notes (cards + categories)',links:'🔗 Links / research',list:'☑️ Checklist',board:'🎬 Board (stages)'};
+function newSec(ed){const s=ed?getSec(ed):null;
+ modal(`<div class="mh"><h2>${s?'Section badlein':'✨ Naya section'}</h2></div><div class="mb"><div class="r2" style="grid-template-columns:90px 1fr"><label>Icon<input id="e1" value="${s?s.icon:'📁'}" style="text-align:center;font-size:18px"></label><label>Naam<input id="e2" value="${s?esc(s.name):''}" placeholder="Jaise: Business Ideas, Shopping, Quotes"></label></div>
+ ${s?'':`<label>Kis tarah ka section<select id="e3">${Object.entries(TYPES).filter(([k])=>k!=='board').map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>`}
+ <div class="chips">${['📁','💼','💡','🛒','🎯','📚','💰','✈️','🏋️','❤️','⭐','🧾'].map(e=>`<button class="chip" onclick="$('#e1').value='${e}'">${e}</button>`).join('')}</div></div>
+ <div class="mf"><button class="btn" onclick="closeM()">Cancel</button><button class="btn pri" id="sv">${s?'Save':'Banayein'}</button></div>`);
+ $('#sv').onclick=()=>{const n=$('#e2').value.trim();if(!n)return $('#e2').focus();if(s)Object.assign(s,{icon:$('#e1').value||'📁',name:n});else{const id='s'+uid();S.sections.push({id,name:n,icon:$('#e1').value||'📁',type:$('#e3').value});S.cats[id]=[];cur=id}save();closeM();render()};setTimeout(()=>$('#e2').focus(),50)}
+function secMenu(id){const s=getSec(id),i=S.sections.indexOf(s);
+ modal(`<div class="mh"><h2>${s.icon} ${esc(s.name)}</h2></div><div class="mb" style="gap:8px">
+ <button class="btn" onclick="closeM();newSec('${id}')">✎ Naam / icon badlein</button><button class="btn" onclick="moveSec('${id}',-1)">↑ Upar</button><button class="btn" onclick="moveSec('${id}',1)">↓ Neeche</button>
+ <button class="btn danger" onclick="if(confirm('Section aur is ki saari cheezen delete? (${items(id).length} items)')){S.sections=S.sections.filter(x=>x.id!=='${id}');S.items=S.items.filter(x=>x.sec!=='${id}');if(cur==='${id}')cur='today';save();closeM();render()}">🗑 Delete section</button></div>`)}
+function moveSec(id,d){const a=S.sections,i=a.findIndex(s=>s.id===id),j=i+d;if(j<0||j>=a.length||a[j].fixed)return;[a[i],a[j]]=[a[j],a[i]];save();nav()}
+/* ---------- modal / palette / settings ---------- */
+let onClose=null;
+function modal(h,oc){const o=$('#ov');o.innerHTML=`<div class="md">${h}</div>`;o.classList.add('on');onClose=oc||null;o.onmousedown=e=>{if(e.target===o)closeM()}}
+function closeM(skip){if(!skip&&onClose)try{onClose()}catch(e){}onClose=null;$('#ov').classList.remove('on');$('#ov').innerHTML='';if(!skip)render()}
+function palette(){modal(`<input id="pq" placeholder="⌕ Notes, reminders, ideas, links, diary... sab mein search">`+`<div class="pres" id="pr"></div>`);$('.md').classList.add('pal');
+ const run=()=>{const q=$('#pq').value.toLowerCase().trim();const secs=S.sections.filter(s=>!q||s.name.toLowerCase().includes(q)).map(s=>({h:`<span>${s.icon}</span><b>${esc(s.name)}</b><small>Section</small>`,f:()=>{closeM(true);go(s.id)}}));
+  const its=q?S.items.filter(i=>JSON.stringify([i.title,i.body,i.note,i.ident,i.url,i.script,i.tags]).toLowerCase().includes(q)).slice(0,40).map(i=>{const s=getSec(i.sec)||{icon:'•',name:''};
+   return {h:`<span>${s.icon}</span><span>${esc(i.title||i.ident||(i.body||'').slice(0,60)||fmtD(i.date))}</span><small>${esc(s.name)}</small>`,f:()=>{closeM(true);openItem(i)}}}):[];
+  window._pr=[...its,...secs];$('#pr').innerHTML=window._pr.map((r,k)=>`<div class="pr ${k===0?'on':''}" onclick="_pr[${k}].f()">${r.h}</div>`).join('')||'<div style="padding:14px;color:var(--mut)">Kuch nahi mila</div>'};
+ $('#pq').oninput=run;$('#pq').onkeydown=e=>{if(e.key==='Enter'&&window._pr[0])window._pr[0].f()};run();setTimeout(()=>$('#pq').focus(),30)}
+function openItem(i){cur=i.sec;render();if(i.type==='note')editNote(i.id);else if(i.type==='content')editContent(i.id);else if(i.type==='rem')editRem(i.id);else if(i.type==='link')editLink(i.id);else if(i.type==='diary'){sel.diary=i.date;render()}}
+function quick(){modal(`<div class="mh"><h2>✎ Quick note</h2></div><div class="mb"><textarea id="qn" rows="6" placeholder="Jo dimagh mein hai likh dein... (Ctrl+Enter = save)"></textarea>
+ <label>Kahan save karein<select id="qs">${S.sections.filter(s=>['notes','list'].includes(s.type)).map(s=>`<option value="${s.id}">${s.icon} ${esc(s.name)}</option>`).join('')}<option value="content">🎬 Content idea</option><option value="reminders">⏰ Reminder (1 ghante baad)</option></select></label></div>
+ <div class="mf"><button class="btn" onclick="closeM()">Cancel</button><button class="btn pri" id="sv">Save</button></div>`);
+ const sv=()=>{const v=$('#qn').value.trim();if(!v)return;const sid=$('#qs').value,s=getSec(sid);
+  if(sid==='content')addItem({sec:'content',type:'content',title:v.split('\n')[0].slice(0,80),stage:'idea',plat:'',date:'',hook:'',script:v,caption:'',tags:'',refs:''});
+  else if(sid==='reminders'){const d=new Date(Date.now()+36e5);addItem({sec:'reminders',type:'rem',title:v,at:dkey(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes()),rep:'none',done:false})}
+  else if(s.type==='list')addItem({sec:sid,type:'li',title:v,done:false});
+  else addItem({sec:sid,type:'note',title:v.split('\n')[0].slice(0,60),body:v,cat:'',tags:[],color:''});
+  toast('Save ho gaya ✓');closeM()};
+ $('#sv').onclick=sv;$('#qn').onkeydown=e=>{if(e.key==='Enter'&&e.ctrlKey)sv()};setTimeout(()=>$('#qn').focus(),40)}
+async function settings(){const auto=api()?await api().autostart_get():false;const n=S.items.length;
+ modal(`<div class="mh"><h2>⚙ Settings</h2></div><div class="mb">
+ <label style="display:flex;flex-direction:row;align-items:center;gap:10px;font-size:13px;color:var(--ink)"><input type="checkbox" id="as" ${auto?'checked':''} style="width:18px;height:18px"> Windows ke saath khud start ho (kone mein tray mein chalta rahe)</label>
+ <div class="r2"><button class="btn" onclick="toggleTheme()">◐ Light / Dark theme</button><button class="btn" onclick="api()&&api().open_folder()">📂 Data folder kholein</button></div>
+ <div class="r2"><button class="btn" onclick="api()&&api().export_backup().then(r=>r&&toast('Backup save: '+r))">⬇ Backup banayein</button><button class="btn" onclick="api()&&api().import_backup().then(r=>{if(r){GS.reload();toast('Backup wapas aa gaya')}})">⬆ Backup wapas layein</button></div>
+ <div style="color:var(--mut);font-size:12px;line-height:1.6">Shortcuts: <b>Ctrl+K</b> search · <b>Ctrl+N</b> naya note · <b>Ctrl+Alt+N</b> kahin se bhi quick note<br>Kul ${n} cheezen save hain. Rozana khud backup bhi banta hai (7 din ka).</div></div>
+ <div class="mf"><button class="btn pri" onclick="closeM()">Done</button></div>`);
+ $('#as').onchange=e=>api()&&api().autostart_set(e.target.checked)}
+function toggleTheme(){S.theme=S.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;save()}
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();palette()}
+ else if(e.ctrlKey&&!e.altKey&&e.key.toLowerCase()==='n'){e.preventDefault();const s=getSec(cur);if(s.type==='notes')newNote(s.id);else if(s.type==='board')newContent('idea');else quick()}
+ else if(e.key==='Escape'&&$('#ov').classList.contains('on'))closeM()});
+setInterval(()=>{if(S&&cur==='today'&&!$('#ov').classList.contains('on')&&document.activeElement.tagName!=='INPUT')render()},60000);
+</script>
+</body>
+</html>

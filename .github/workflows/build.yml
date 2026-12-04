@@ -1,0 +1,23 @@
+name: build-gsnotes
+on:
+  push:
+    branches: [gs-notes]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller pywebview pystray pillow pynput
+      - run: pyinstaller --onefile --noconsole --name GSNotes --icon icon.ico --add-data "ui.html;." --hidden-import pystray._win32 --collect-all webview --collect-all clr_loader --collect-all pythonnet gsnotes.py
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: gsnotes-${{ github.run_number }}
+          name: GS Notes ${{ github.run_number }}
+          target_commitish: gs-notes
+          files: dist/GSNotes.exe
