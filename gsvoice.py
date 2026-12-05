@@ -650,11 +650,37 @@ class App:
     def quit(self): self.rec.stop(); self.root.destroy()
     def run(self): self.root.mainloop()
 
+PID_F = os.path.join(DIR, "pid.txt")
+
+def takeover():
+    """If an old/hung GS Voice is still running, close it so this one always opens."""
+    m = k32.CreateMutexW(None, False, "GSVoiceSingle")
+    if k32.GetLastError() != 183: return m
+    try: old = int(open(PID_F).read().strip())
+    except Exception: old = 0
+    log("old instance running, pid", old)
+    if old and old != os.getpid():
+        os.system(f"taskkill /F /PID {old} >nul 2>&1")
+    os.system('taskkill /F /IM GSVoice.exe /FI "PID ne %d" /FI "PID ne %d" >nul 2>&1' % (os.getpid(), os.getppid()))
+    k32.CloseHandle(m); time.sleep(0.8)
+    return k32.CreateMutexW(None, False, "GSVoiceSingle")
+
+def fatal_box(text):
+    try: u32.MessageBoxW(None, text, "GS Voice", 0x10 | 0x40000)
+    except Exception: pass
+
 if __name__ == "__main__":
-    k32.CreateMutexW(None, False, "GSVoiceSingle")
-    if k32.GetLastError() == 183: sys.exit(0)
+    log("start v3", sys.executable)
+    _mx = takeover()
+    try:
+        with open(PID_F, "w") as h: h.write(str(os.getpid()))
+    except Exception: pass
     try: ctypes.windll.shcore.SetProcessDpiAwareness(1)
     except Exception: pass
-    try: App().run()
+    try:
+        app = App()
+        app.root.after(900, lambda: app.toast("GS Voice chal raha hai. Mic: click ya Ctrl+Alt+M", 3500))
+        app.run()
     except Exception as ex:
-        import traceback; log("fatal", traceback.format_exc()); raise
+        import traceback; tb = traceback.format_exc(); log("fatal", tb)
+        fatal_box("GS Voice start nahi ho saka:\n\n" + str(ex)[:300] + "\n\nDetail: %APPDATA%\\GSVoice\\log.txt")
