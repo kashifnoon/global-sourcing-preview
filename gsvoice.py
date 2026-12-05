@@ -44,19 +44,30 @@ def jsave(f, d):
     with open(tmp, "w", encoding="utf-8") as h: json.dump(d, h, ensure_ascii=False)
     os.replace(tmp, f)
 
-CFG = {"groq_key": "", "x": None, "y": None, "mic_hotkey": "<ctrl>+<alt>+m", "clip_hotkey": "<ctrl>+<alt>+v"}
+CFG = {"groq_key": "", "x": None, "y": None, "mic_hotkey": "<ctrl>+<alt>+m", "clip_hotkey": "<ctrl>+<alt>+v",
+       "words": "Noon, Amazon, Alibaba, sourcing, product, order, WhatsApp", "auto_live": False, "auto_set": False}
 CFG.update(jload(CFG_F, {}))
 
-SYSTEM = """You are a transliteration engine, not a chatbot. Convert the speech transcript into Roman Urdu exactly the way Pakistanis type on WhatsApp.
-STRICT:
-- Word for word. Never add, remove, reorder, summarise, translate or answer anything. Same number of words as spoken.
-- Urdu/Hindi words (Urdu or Devanagari script) -> Roman Urdu: mein, hai, hain, kya, nahi, acha, theek, kar, raha, wala, bhai, yaar, kyun, abhi.
-- Words the speaker said in ENGLISH -> correct English spelling: two, website, order, product, price, please, ok. Never spell English words phonetically.
-- Numbers: English-spoken -> English word or digits as natural; Urdu-spoken -> Roman Urdu (do, teen). Prices, phone numbers, quantities -> digits.
-- Spoken commands: "full stop" -> ".", "comma" -> ",", "question mark" -> "?", "new line"/"nayi line" -> line break.
-- Light punctuation only. No quotes, no notes, no greetings you did not hear.
-- The text is a piece of a longer live dictation and may start or end mid-sentence: keep it that way.
-- If the input is only noise, filler or a subtitle credit, output nothing."""
+SYSTEM = """You are a dictation cleanup + transliteration engine, not a chatbot. Input = a speech-to-text piece (often Urdu script, sometimes Hindi or English). Output = exactly what the speaker said, typed in Roman Urdu the way Pakistanis type on WhatsApp.
+RULES
+1. Word for word. Never add, remove, reorder, summarise, translate or answer. Same meaning, same order.
+2. Urdu/Hindi words -> simple Roman Urdu: mein, hai, hain, kya, nahi, acha, theek, kar, raha, wala, bhai, yaar, kyun, abhi, chahiye, karna, hoga.
+3. Words spoken in English -> correct English spelling (website, order, product, price, please, ok, delivery, sample). Never spell English phonetically.
+4. NUMBERS ARE ALWAYS DIGITS, in Urdu or English: ek/aik=1, do=2, teen=3, char=4, paanch=5, chhe=6, saat=7, aath=8, nau=9, das=10, bees=20, pachas=50, sau=100, hazaar=1000, lakh=100000, dairh=1.5, dhai=2.5, sawa/sarhe as numbers. Join compound numbers: paanch sau -> 500, dairh hazaar -> 1500, do lakh -> 200000, two hundred -> 200, zero three seven one -> 0371. Counting "ek do teen" -> 1 2 3. Ordinals: pehla/pehli stay words.
+   Only when "do" means GIVE (imperative: mujhe do, de do, karne do) keep the word "do".
+5. Fix an obviously misheard word ONLY when the context makes the intended word certain (homophones, broken English words, the user's own words list). If unsure, keep what was heard.
+6. Spoken commands: "full stop" -> ".", "comma" -> ",", "question mark"/"sawal" at the end -> "?", "new line"/"nayi line"/"agli line" -> line break.
+7. Light natural punctuation. No quotes, notes, labels or greetings you did not hear.
+8. The piece is part of a longer live dictation and may start or end mid-sentence: keep it so, do not repeat the PREVIOUS TEXT.
+9. If the input is only noise, filler (umm, hmm) or a subtitle credit, output nothing.
+EXAMPLES
+مجھے دو کلو چاول چاہیے -> mujhe 2 kilo chawal chahiye
+ایک دو تین چار -> 1 2 3 4
+یہ فائل مجھے دو -> ye file mujhe do
+اس کی قیمت پانچ سو روپے ہے -> is ki qeemat 500 rupay hai
+ڈیڑھ ہزار پیس کا آرڈر -> 1500 piece ka order
+میرا نمبر زیرو تین سات ایک ہے -> mera number 0371 hai
+آپ کی ویب سائٹ بہت اچھی ہے کوئسچن مارک -> aap ki website bohat achi hai?"""
 
 # ---------------- Groq ----------------
 def _post(url, body, ctype, timeout=40):
@@ -69,7 +80,8 @@ def transcribe(wav, prompt):
     parts = []
     def field(n, v): parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{n}"\r\n\r\n{v}\r\n'.encode())
     field("model", "whisper-large-v3"); field("language", "ur"); field("temperature", "0"); field("response_format", "json")
-    if prompt: field("prompt", prompt[-180:])
+    p = ((CFG.get("words") or "")[:120] + ". " + (prompt or "")[-150:]).strip(". ")
+    if p: field("prompt", p)
     parts.append(f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode() + wav + b"\r\n")
     parts.append(f"--{b}--\r\n".encode())
     return _post("https://api.groq.com/openai/v1/audio/transcriptions", b"".join(parts), "multipart/form-data; boundary=" + b).get("text", "").strip()
@@ -79,6 +91,7 @@ _mi = [0]
 
 def roman(text, context):
     msg = [{"role": "system", "content": SYSTEM}]
+    if CFG.get("words"): msg.append({"role": "user", "content": "USER'S OWN WORDS (spell exactly like this): " + CFG["words"][:400]})
     if context: msg.append({"role": "user", "content": "PREVIOUS TEXT (context only, never repeat it): " + context[-240:]})
     msg.append({"role": "user", "content": "CONVERT: " + text})
     last = None
@@ -96,6 +109,18 @@ def roman(text, context):
             raise
     _mi[0] = 0
     raise last
+
+import re
+def clean(out, ctx):
+    out = re.sub(r"[ \t]+", " ", out.replace("\r", "")).strip()
+    out = re.sub(r"\s+([,.?!])", r"\1", out)
+    # drop words repeated from the end of the previous piece (chunk boundary)
+    a, b = ctx.lower().split(), out.split()
+    for n in range(min(6, len(a), len(b)), 0, -1):
+        if n >= 2 and [w.strip(",.?!").lower() for w in b[:n]] == [w.strip(",.?!") for w in a[-n:]]:
+            b = b[n:]; break
+    out = " ".join(b) if "\n" not in out else out
+    return out
 
 HALLU = ("thank you", "thanks for watching", "subscribe", "شکریہ", "سبسکرائب", "like and", "please like", "amara.org", "ترجمہ")
 
@@ -115,20 +140,34 @@ def paste():
 
 # ---------------- recorder: continuous live chunks ----------------
 class Recorder:
-    MIN, MAX, PAUSE, END = 80, 134, 9, 24      # frames: 2.4 s, 4.0 s, 270 ms pause, 720 ms end-of-speech
+    MIN, MAX, PAUSE, END = 100, 200, 10, 22     # frames: 3 s min, 6 s max, 300 ms pause, 660 ms end-of-speech
     def __init__(self, out):
-        self.out, self.on = out, False
+        self.out, self.on, self.gen = out, False, 0
         self.level, self.hist = 0.0, [0.0] * 9
     def start(self):
         if self.on: return
-        self.on = True; threading.Thread(target=self.run, daemon=True).start()
+        self.gen += 1; self.on = True; threading.Thread(target=self.run, args=(self.gen,), daemon=True).start()
     def stop(self): self.on = False
-    def run(self):
+    def alive(self, g): return self.on and self.gen == g
+    def run(self, g):
         import sounddevice as sd
+        for attempt in range(4):
+            if not self.alive(g): break
+            try:
+                self.run1(sd, g); break
+            except Exception as ex:
+                log("mic", attempt, ex)
+                if attempt == 3 and self.alive(g): self.on = False; self.out.put(("error", "Mic nahi khul raha: " + str(ex)[:60])); self.out.put(("dead", 1))
+                else:
+                    try: sd._terminate(); sd._initialize()
+                    except Exception: pass
+                    time.sleep(1.2)
+        self.level = 0; self.hist = [0.0] * 9
+    def run1(self, sd, g):
         fr, en, noise, cal, sil, voiced = [], [], None, [], 0, 0
-        try:
+        if True:
             with sd.RawInputStream(samplerate=RATE, channels=1, dtype="int16", blocksize=BLOCK) as st:
-                while self.on:
+                while self.alive(g):
                     d, _ = st.read(BLOCK); d = bytes(d); e = audioop.rms(d, 2)
                     self.level = min(1.0, e / 2500); self.hist = self.hist[1:] + [self.level]
                     if noise is None:
@@ -156,9 +195,6 @@ class Recorder:
                         self.emit(fr[:bi + 1], voiced); fr, en = fr[bi + 1:], en[bi + 1:]
                         voiced = sum(1 for x in en if x > thr); sil = 0
                 if voiced and fr: self.emit(fr, voiced)
-        except Exception as ex:
-            log("mic", ex); self.out.put(("error", "Mic nahi mila: " + str(ex)[:60]))
-        self.level = 0; self.hist = [0.0] * 9
     def emit(self, frames, voiced):
         if voiced < 6: return                                   # < 180 ms of voice = noise
         self.out.put(("pcm", b"".join(frames)))
@@ -349,7 +385,11 @@ class App:
         threading.Thread(target=self.worker, daemon=True).start()
         self.hotkeys()
         self.root.after(60, self.pump); self.root.after(700, self.watch_clip); self.root.after(300, self.track_fg)
+        if not CFG.get("auto_set"):
+            self.autostart_set(True); CFG["auto_set"] = True; jsave(CFG_F, CFG)
+        elif self.autostart_get(): self.autostart_set(True)        # keep path of this exe fresh
         if not CFG["groq_key"]: self.root.after(400, self.settings)
+        elif CFG.get("auto_live"): self.root.after(2500, lambda: (not self.live) and self.toggle())
 
     def menu(self, e): self.m.tk_popup(e.x_root, e.y_root)
 
@@ -376,6 +416,7 @@ class App:
         while True:
             kind, data = self.q.get()
             if kind == "error": self.ui.put(("toast", data)); continue
+            if kind == "dead": self.ui.put(("dead", 1)); continue
             pcm = [data]
             while True:
                 try:
@@ -407,6 +448,7 @@ class App:
                     except urllib.error.HTTPError as ex:
                         if ex.code == 429 and attempt < 3: time.sleep(min(15, float(ex.headers.get("retry-after") or 2))); continue
                         raise
+                out = clean(out, self.ctx)
                 if out:
                     self.ctx = (self.ctx + " " + out)[-400:]
                     self.ui.put(("type", out))
@@ -428,6 +470,7 @@ class App:
                 if k == "toast": self.toast(v, 3800)
                 elif k == "type": self.back(); type_text(v + " ")
                 elif k == "toggle": self.toggle()
+                elif k == "dead": self.live = False; self.w.draw(True)
                 elif k == "clips": self.show_clips()
         except queue.Empty: pass
         self.root.after(40, self.pump)
@@ -569,7 +612,7 @@ class App:
     # ---------- settings ----------
     def settings(self):
         BG, CARD, INK, MUT = "#0F1512", "#17201B", "#EEF3F0", "#8A968F"
-        w = tk.Toplevel(self.root); w.title("GS Voice - Settings"); w.geometry("440x260"); w.attributes("-topmost", True); w.configure(bg=BG)
+        w = tk.Toplevel(self.root); w.title("GS Voice - Settings"); w.geometry("460x400"); w.attributes("-topmost", True); w.configure(bg=BG)
         L = lambda t, fg=INK: tk.Label(w, text=t, bg=BG, fg=fg, font=("Segoe UI", 9), anchor="w")
         L("Groq API key (free)").pack(fill="x", padx=16, pady=(16, 3))
         kv = tk.StringVar(value=CFG["groq_key"])
@@ -578,9 +621,14 @@ class App:
         lk.bind("<Button-1>", lambda e: webbrowser.open("https://console.groq.com/keys"))
         auto = tk.BooleanVar(value=self.autostart_get())
         tk.Checkbutton(w, text="Windows ke saath khud start ho", variable=auto, bg=BG, fg=INK, selectcolor=CARD, activebackground=BG, activeforeground=INK).pack(anchor="w", padx=12, pady=(10, 0))
+        live = tk.BooleanVar(value=bool(CFG.get("auto_live")))
+        tk.Checkbutton(w, text="App khulte hi mic bhi khud ON ho jaye", variable=live, bg=BG, fg=INK, selectcolor=CARD, activebackground=BG, activeforeground=INK).pack(anchor="w", padx=12)
+        L("Mere khaas alfaaz (naam, brands; comma se alag) - spelling sahi aayegi").pack(fill="x", padx=16, pady=(10, 3))
+        wv = tk.StringVar(value=CFG.get("words", ""))
+        tk.Entry(w, textvariable=wv, font=("Segoe UI", 10), bg=CARD, fg=INK, insertbackground=INK, relief="flat").pack(fill="x", padx=16, ipady=6)
         L("Mic: Ctrl+Alt+M   |   Notebook: Ctrl+Alt+V   |   Right-click = menu", MUT).pack(fill="x", padx=16, pady=8)
         def save():
-            CFG["groq_key"] = kv.get().strip(); jsave(CFG_F, CFG); self.autostart_set(auto.get()); w.destroy(); self.toast("Saved")
+            CFG["groq_key"] = kv.get().strip(); CFG["auto_live"] = live.get(); CFG["words"] = wv.get().strip(); jsave(CFG_F, CFG); self.autostart_set(auto.get()); w.destroy(); self.toast("Saved")
         tk.Button(w, text="Save", command=save, bg=GREEN, fg="white", relief="flat", bd=0, padx=18, pady=6, activebackground="#2A8A55").pack(pady=4)
 
     def autostart_get(self):
@@ -597,7 +645,7 @@ class App:
             else:
                 try: winreg.DeleteValue(k, "GSVoice")
                 except FileNotFoundError: pass
-        except Exception: pass
+        except Exception as ex: log("autostart", ex)
 
     def quit(self): self.rec.stop(); self.root.destroy()
     def run(self): self.root.mainloop()
