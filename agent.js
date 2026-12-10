@@ -1,7 +1,7 @@
 /* GS services agent: a little robot working on a laptop in the corner.
    At the end of the page it flies to the centre, shows the services tag,
-   and a circle wipe takes the visitor to services.html.
-   Edit the services list here (also in services.html). */
+   and the services tag opens WhatsApp (services page planned for later).
+   Edit the services list here. */
 (function () {
   var SERVICES = [
     ["Category & Brand Approval", "M5 12l4 4 10-10"],
@@ -11,7 +11,7 @@
     ["PPC Ads", "M4 18l6-6 4 4 6-8M14 8h6v6"],
     ["Account Health", "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"]
   ];
-  var LINE = "Sourcing ho gayi? Ab aap ka store bhi hum chalate hain!";
+  var LINE = "Sourcing done? Now let us run your store too!";
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var BOT =
@@ -101,8 +101,8 @@
     window.GA_BOT = BOT; window.GA_SERVICES = SERVICES;
     if (document.body.hasAttribute("data-noagent")) { document.dispatchEvent(new Event("ga-ready")); return; }
 
-    var dock = el("button", "ga-dock", '<span class="ga-tip">Psst! Hum <b>store bhi chalate hain</b> &rarr;</span>' + BOT);
-    dock.setAttribute("aria-label", "Hamari services dekhein");
+    var dock = el("button", "ga-dock", '<span class="ga-tip">Psst! We <b>run stores too</b> &rarr;</span>' + BOT);
+    dock.setAttribute("aria-label", "See our services");
     document.body.appendChild(dock);
     setTimeout(function () { dock.classList.add("peek"); setTimeout(function () { dock.classList.remove("peek"); }, 4200); }, 6000);
 
@@ -110,7 +110,7 @@
 
     function build() {
       stage = el("div", "ga-stage");
-      stage.setAttribute("role", "dialog"); stage.setAttribute("aria-label", "Hamari services");
+      stage.setAttribute("role", "dialog"); stage.setAttribute("aria-label", "Our services");
       stage.appendChild(el("div", "ga-veil"));
       fly = el("div", "ga-fly", BOT); stage.appendChild(fly);
       say = el("div", "ga-say"); stage.appendChild(say);
@@ -118,9 +118,9 @@
         var c = el("div", "ga-chip", '<span><svg viewBox="0 0 24 24"><path d="' + s[1] + '"/></svg></span>' + s[0]);
         stage.appendChild(c); chips.push(c);
       });
-      acts = el("div", "ga-acts", '<button class="ga-tag" type="button">Hamari Services <em>&rarr;</em></button><button class="ga-later" type="button">Baad mein</button>');
+      acts = el("div", "ga-acts", '<button class="ga-tag" type="button">Our Services <em>&rarr;</em></button><button class="ga-later" type="button">Maybe later</button>');
       stage.appendChild(acts);
-      var x = el("button", "ga-x", "&times;"); x.type = "button"; x.setAttribute("aria-label", "Band karein"); stage.appendChild(x);
+      var x = el("button", "ga-x", "&times;"); x.type = "button"; x.setAttribute("aria-label", "Close"); stage.appendChild(x);
       document.body.appendChild(stage);
       acts.querySelector(".ga-tag").addEventListener("click", go);
       acts.querySelector(".ga-later").addEventListener("click", close);
@@ -201,13 +201,10 @@
     }
 
     function go() {
-      var b = acts.querySelector(".ga-tag").getBoundingClientRect();
-      var w = el("div", "ga-wipe"); w.style.left = (b.left + b.width / 2) + "px"; w.style.top = (b.top + b.height / 2) + "px";
-      document.body.appendChild(w);
-      var need = Math.hypot(Math.max(b.left, innerWidth - b.left), Math.max(b.top, innerHeight - b.top)) * 2 / 40 + 2;
-      requestAnimationFrame(function () { w.style.transform = "scale(" + need + ")"; });
-      try { sessionStorage.setItem("ga-wipe", "1"); } catch (e) {}
-      setTimeout(function () { location.href = "services.html"; }, reduce ? 0 : 760);
+      // Services page comes later (being planned). For now the tag opens WhatsApp.
+      var url = (typeof wa === "function") ? wa("Hi! I'd like to know about your services.") : "https://wa.me/923713310242";
+      window.open(url, "_blank", "noopener");
+      close();
     }
 
     dock.addEventListener("click", open);
