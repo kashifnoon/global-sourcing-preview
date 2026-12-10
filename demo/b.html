@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style B · 3D flip cards — Services</title>
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:radial-gradient(1000px 600px at 50% 40%,#eef0ef,#cfd3d3 55%,#b3b9b9)}
+.ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);font-size:clamp(120px,17vw,260px);font-weight:900;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(13,18,16,.09);white-space:nowrap;pointer-events:none}
+.head{position:absolute;left:0;right:0;top:78px;text-align:center}
+.head h1{margin:12px 0 0;font-size:40px;letter-spacing:-.03em}
+.row{position:absolute;left:50%;top:55%;transform:translate(-50%,-46%);display:flex;gap:26px;perspective:1400px}
+.cw{--d:0s;--ry:0deg;width:280px;height:460px;animation:fl 6.5s ease-in-out var(--d) infinite;transition:z-index 0s}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(var(--ry));transition:transform .9s cubic-bezier(.3,1.25,.4,1);cursor:pointer}
+.cw.open{z-index:5}
+.cw.open .card{transform:rotateY(180deg) scale(1.12)}
+.row.has .cw:not(.open){filter:blur(1px) saturate(.8);opacity:.75;transition:filter .4s,opacity .4s}
+.f,.b{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+ background:linear-gradient(160deg,#173a28,#081a10 70%);color:#fff;box-shadow:0 40px 70px -24px rgba(6,22,13,.65),inset 0 1px 0 rgba(255,255,255,.14)}
+.f::after{content:"";position:absolute;inset:0;background:radial-gradient(260px 200px at 80% 0%,rgba(163,230,53,.28),transparent 70%)}
+.f{padding:26px;display:flex;flex-direction:column}
+.f .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(163,230,53,.12);border:1px solid rgba(163,230,53,.35)}
+.f .ic svg{width:32px;height:32px}
+.f .n{position:absolute;right:22px;top:20px;font:700 13px/1 inherit;letter-spacing:.2em;color:#A3E635}
+.f h3{margin:auto 0 10px;font-size:24px;line-height:1.12;letter-spacing:-.02em}
+.f p{margin:0 0 20px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.65)}
+.f .cta{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;font-weight:600}
+.f .cta b{color:#A3E635;font-size:28px;font-weight:800;margin-right:6px}
+.f .cta span:last-child{width:38px;height:38px;border-radius:50%;background:#A3E635;color:#0d1210;display:grid;place-items:center;font-weight:800}
+.b{transform:rotateY(180deg);padding:18px 16px;background:linear-gradient(160deg,#fbfcfb,#e3e7e5);color:#0d1210}
+.b h4{margin:0 0 12px;font-size:15px;line-height:1.2;display:flex;gap:10px;align-items:center}
+.b h4 i{flex:none;width:32px;height:32px;border-radius:10px;background:#0d1210;display:grid;place-items:center}
+.b h4 i svg{width:18px;height:18px}
+.b ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.b li{display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:550;line-height:1.25;padding:3px 6px;border-radius:8px}
+.b li:hover{background:rgba(29,143,78,.1)}
+.b li::before{content:"";flex:none;width:6px;height:6px;margin-top:5px;border-radius:50%;background:#1d8f4e;box-shadow:0 0 0 3px rgba(163,230,53,.35)}
+.b .ask{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:center;padding:10px;border-radius:999px;background:#25D366;color:#fff;font-size:13px;font-weight:700}
+</style></head><body>
+<div class="top"><a class="back" href="#">&larr; Back to site</a><a class="wa" href="#">WhatsApp us</a></div>
+<div class="ghost">SERVICES</div>
+<div class="head"><div class="eye">WHAT WE DO</div><h1>Pick a category.</h1></div>
+<div class="row" id="row"></div>
+<script src="data.js"></script>
+<script>
+var row=document.getElementById('row'),tilt=['7deg','2.5deg','-2.5deg','-7deg'];
+CATS.forEach(function(c,k){
+  var w=document.createElement('div');w.className='cw';w.style.setProperty('--d',(k*-1.4)+'s');w.style.setProperty('--ry',tilt[k]);
+  w.innerHTML='<div class="card"><div class="f"><span class="n">0'+(k+1)+'</span><div class="ic">'+ICO(c.icon,'#A3E635')+'</div><h3>'+c.name+'</h3><p>'+c.line+'</p><div class="cta"><span><b>'+c.s.length+'</b>services</span><span>&rarr;</span></div></div>'+
+   '<div class="b"><h4><i>'+ICO(c.icon,'#A3E635')+'</i>'+c.name+'</h4><ul>'+c.s.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'+(c.s.length<13?'<span class="ask">Ask on WhatsApp</span>':'')+'</div></div>';
+  w.addEventListener('mouseenter',function(){open(w)});w.addEventListener('mouseleave',function(){w.classList.remove('open');row.classList.remove('has')});
+  row.appendChild(w);
+});
+function open(w){[].forEach.call(row.children,function(x){x.classList.toggle('open',x===w)});row.classList.add('has')}
+if(OPENQ!=null)open(row.children[+OPENQ]);
+</script></body></html>
