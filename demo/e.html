@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services · Departure board</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#16181a}
+*{box-sizing:border-box}
+body{min-height:100vh;overflow:hidden;color:#f2f0ea;font-family:"JetBrains Mono",ui-monospace,monospace;background:#16181a}
+.bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 28px;font-size:13px;font-weight:700;letter-spacing:.1em;z-index:5}
+.bar a{color:#f2f0ea;text-decoration:none;border:1.5px solid #3a3d40;padding:9px 14px;border-radius:4px}
+.bar a.wa{background:#ffc21a;color:#16181a;border-color:#ffc21a}
+.wrap{position:absolute;left:50%;top:64px;transform:translateX(-50%);width:1010px;background:#0b0c0d;border-radius:10px;padding:18px 22px 22px;
+ box-shadow:0 0 0 6px #232629,0 0 0 7px #000,0 40px 80px rgba(0,0,0,.6)}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:0 2px 14px;border-bottom:2px solid #232629}
+.hd h1{margin:0;font-size:22px;letter-spacing:.14em;font-weight:800}
+.hd h1 i{font-style:normal;color:#ffc21a}
+.hd .clk{font-size:22px;font-weight:800;color:#ffc21a;letter-spacing:.08em}
+.cols{display:grid;grid-template-columns:110px 1fr 120px 150px;gap:16px;padding:12px 6px 6px;font-size:11px;font-weight:700;letter-spacing:.2em;color:#7d8186}
+.cat{display:grid;grid-template-columns:110px 1fr 120px 150px;gap:16px;align-items:center;padding:7px 6px;border-radius:6px;cursor:pointer;transition:background .2s}
+.cat:hover,.cat.on{background:#1b1d20}
+.cat.on .st{color:#16181a;background:#ffc21a}
+.st{justify-self:start;font-size:12px;font-weight:800;letter-spacing:.12em;padding:6px 9px;border-radius:3px;color:#ffc21a;border:1.5px solid #ffc21a}
+.cat:not(.on) .st{animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.35}}
+.fl{display:inline-flex;gap:3px}
+.fl s{text-decoration:none;position:relative;display:inline-grid;place-items:center;width:21px;height:30px;border-radius:3px;font-size:17px;font-weight:800;color:#f2f0ea;
+ background:linear-gradient(#25282b 0 49%,#0b0c0d 49% 51%,#1d2023 51%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.fl s.y{color:#ffc21a}
+.fl.sm s{width:17px;height:23px;font-size:13.5px}
+.svc{margin-top:16px;padding-top:14px;border-top:2px solid #232629}
+.svc .cols{grid-template-columns:50px 1fr 90px}
+.ln{display:grid;grid-template-columns:50px 1fr 90px;gap:16px;align-items:center;padding:2px 6px}
+.ln .gt{font-size:12px;font-weight:800;color:#7d8186;letter-spacing:.1em}
+.foot{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;letter-spacing:.2em;color:#7d8186}
+.foot b{color:#25D366}
+</style></head><body>
+<div class="bar"><a href="#">&larr; BACK</a><a class="wa" href="#">BOOK ON WHATSAPP &rarr;</a></div>
+<div class="wrap">
+ <div class="hd"><h1>GLOBAL SOURCING <i>&#9992;</i> SERVICES</h1><div class="clk" id="clk">00:00</div></div>
+ <div class="cols"><span>CODE</span><span>DESTINATION</span><span>SERVICES</span><span>STATUS</span></div>
+ <div id="cats"></div>
+ <div class="svc"><div class="cols"><span>NO</span><span id="lbl">SERVICES ON THIS ROUTE</span><span>GATE</span></div><div id="list"></div></div>
+ <div class="foot"><span>HOVER A DESTINATION TO CHANGE THE BOARD</span><span>ALL ROUTES <b>OPEN</b> &middot; ASK ON WHATSAPP</span></div>
+</div>
+<script src="data.js"></script>
+<script>
+var A=" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&/-+().",CODE=['AMZ','CMP','TAX','INT'],SHORT=['AMAZON & NOON','COMPANY FORMATION','VAT, TAX & ACCOUNTS','E-COM & INTERNATIONAL'],ROWS=15,W=38;
+function tiles(n,cls){return '<span class="fl '+(cls||'')+'">'+Array(n+1).join('<s> </s>')+'</span>'}
+function setF(el,txt,delay){ // split-flap: each tile cycles then lands
+  var t=el.querySelectorAll('s');txt=txt.toUpperCase();
+  t.forEach(function(s,i){var target=txt[i]||' ';if(s.textContent===target)return;var n=4+Math.floor(Math.random()*6),k=0;
+    setTimeout(function tick(){ if(k++<n){s.textContent=A[Math.floor(Math.random()*A.length)];setTimeout(tick,45)} else s.textContent=target },(delay||0)+i*14)});
+}
+var cats=document.getElementById('cats'),list=document.getElementById('list');
+CATS.forEach(function(c,k){
+  var r=document.createElement('div');r.className='cat';
+  r.innerHTML=tiles(3,'')+tiles(22,'')+tiles(2,'')+'<span class="st">BOARDING</span>';
+  r.children[0].querySelectorAll('s').forEach(function(s){s.classList.add('y')});
+  cats.appendChild(r);
+  setF(r.children[0],CODE[k],k*120);setF(r.children[1],SHORT[k],k*120+100);setF(r.children[2],String(c.s.length),k*120+300);
+  r.addEventListener('mouseenter',function(){show(k)});
+});
+for(var i=0;i<ROWS;i++){var l=document.createElement('div');l.className='ln';l.innerHTML=tiles(2,'sm')+tiles(W,'sm')+'<span class="gt"></span>';list.appendChild(l)}
+var cur=-1;
+function show(k){ if(k===cur)return;cur=k;
+  [].forEach.call(cats.children,function(r,j){r.classList.toggle('on',j===k);r.querySelector('.st').textContent=j===k?'NOW SHOWING':'BOARDING'});
+  var s=CATS[k].s;
+  [].forEach.call(list.children,function(l,i){
+    setF(l.children[0],s[i]?String(i+1).padStart(2,'0'):'',i*35);
+    setF(l.children[1],s[i]||'',i*35);
+    l.children[2].textContent=s[i]?('GATE '+CODE[k][0]+(i+1)):'';
+  });
+}
+show(OPENQ!=null?+OPENQ:0);
+function clk(){var d=new Date();document.getElementById('clk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+clk();setInterval(clk,10000);
+</script></body></html>

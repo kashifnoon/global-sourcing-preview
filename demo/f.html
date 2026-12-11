@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services · Receipt printer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#e9e4d8}
+*{box-sizing:border-box}button{font:inherit;color:inherit}
+body{min-height:100vh;overflow:hidden;color:#141414;font-family:"JetBrains Mono",ui-monospace,monospace;
+ background:#e9e4d8 radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.3px) 0 0/18px 18px}
+.bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 28px;font-size:13px;font-weight:700;letter-spacing:.08em;z-index:9}
+.bar a{color:#141414;text-decoration:none;border:2px solid #141414;padding:9px 14px;border-radius:10px;background:#e9e4d8;box-shadow:3px 3px 0 #141414}
+.bar a.wa{background:#25D366}
+.left{position:absolute;left:max(40px,calc(50% - 600px));top:120px;width:560px}
+.left h1{margin:0;font-family:"Archivo Black",sans-serif;font-size:68px;line-height:.92;letter-spacing:-.02em}
+.left h1 span{background:#ff5a1f;color:#e9e4d8;padding:0 10px;display:inline-block;transform:rotate(-2deg)}
+.left p{margin:16px 0 28px;font-size:14px;line-height:1.5;max-width:420px;opacity:.75}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.key{position:relative;height:150px;border-radius:18px;padding:16px 18px;cursor:pointer;text-align:left;border:2px solid #141414;
+ background:linear-gradient(#fbf9f4,#eeeae0);box-shadow:0 8px 0 #141414,0 14px 18px rgba(0,0,0,.18);transition:transform .12s,box-shadow .12s;
+ display:flex;flex-direction:column;justify-content:space-between}
+.key:nth-child(1){--c:#ff5a1f}.key:nth-child(2){--c:#2f6bff}.key:nth-child(3){--c:#ffc21a}.key:nth-child(4){--c:#1aa860}
+.key .k{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.14em}
+.key .k i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #141414}
+.key b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:19px;line-height:1.08}
+.key small{font-size:11px;font-weight:700;letter-spacing:.1em;opacity:.6}
+.key.on{transform:translateY(7px);box-shadow:0 1px 0 #141414,0 3px 6px rgba(0,0,0,.15);background:linear-gradient(var(--c),var(--c))}
+.pr{position:absolute;left:calc(max(40px,calc(50% - 600px)) + 640px);top:96px;width:420px}
+.body{position:relative;z-index:3;height:92px;border-radius:22px 22px 14px 14px;background:#232323;border:2px solid #141414;box-shadow:0 10px 0 #0e0e0e,0 18px 30px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#e9e4d8;font-size:11px;font-weight:800;letter-spacing:.18em}
+.body i{width:10px;height:10px;border-radius:50%;background:#3a3a3a;box-shadow:0 0 0 2px #111}
+.body.busy i{background:#25D366;box-shadow:0 0 10px #25D366,0 0 0 2px #111}
+.slot{position:relative;z-index:4;margin:-8px auto 0;width:360px;height:12px;border-radius:6px;background:#050505}
+.paper{position:relative;z-index:2;margin:-6px auto 0;width:340px;height:640px;overflow:hidden}
+.rc{position:absolute;left:0;right:0;top:0;background:#fffdf7;padding:22px 22px 18px;font-size:12.5px;line-height:1.35;box-shadow:0 12px 18px rgba(0,0,0,.14);
+ transform:translateY(-101%);
+ -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) bottom/14px 10px repeat-x;
+ mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) bottom/14px 10px repeat-x}
+.rc.go{transition:transform 1.5s steps(26)}
+.rc.in{transform:none}
+.rc .c{text-align:center}
+.rc h2{margin:0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;letter-spacing:.02em}
+.rc .dash{border-top:1.5px dashed #141414;margin:10px 0}
+.rc .r{display:flex;gap:8px}
+.rc .r span:first-child{opacity:.5;font-weight:700}
+.rc .r em{margin-left:auto;font-style:normal;font-weight:700}
+.rc .t{display:flex;justify-content:space-between;font-weight:800;font-size:14px}
+.rc .bc{height:38px;margin:12px 16px 4px;background:repeating-linear-gradient(90deg,#141414 0 2px,transparent 2px 4px,#141414 4px 7px,transparent 7px 8px,#141414 8px 9px,transparent 9px 12px)}
+.rc .thx{font-size:11px;letter-spacing:.14em;font-weight:700}
+.idle{position:absolute;left:0;right:0;top:40px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.5;transition:opacity .3s}
+</style></head><body>
+<div class="bar"><a href="#">&larr; BACK</a><a class="wa" href="#">WHATSAPP US &rarr;</a></div>
+<div class="left"><h1>Pick a key.<br><span>Get the list.</span></h1><p>Four kinds of help for online sellers. Hover a key and the printer gives you every service inside it.</p><div class="keys" id="keys"></div></div>
+<div class="pr"><div class="body" id="pb"><span>GS-PRINT 47</span><i></i></div><div class="slot"></div><div class="paper"><div class="idle" id="idle">&darr; YOUR LIST PRINTS HERE</div><div class="rc" id="rc"></div></div></div>
+<script src="data.js"></script>
+<script>
+var SH=['AMAZON & NOON','COMPANY SETUP','VAT, TAX & ACCOUNTS','E-COM & INTERNATIONAL'],keys=document.getElementById('keys'),rc=document.getElementById('rc'),pb=document.getElementById('pb'),cur=-1,tm;
+CATS.forEach(function(c,k){var b=document.createElement('button');b.className='key';
+ b.innerHTML='<span class="k">KEY 0'+(k+1)+'<i></i></span><b>'+c.name+'</b><small>'+c.s.length+' SERVICES</small>';
+ b.addEventListener('mouseenter',function(){print(k)});keys.appendChild(b)});
+function print(k){ if(k===cur)return;cur=k;
+ [].forEach.call(keys.children,function(x,j){x.classList.toggle('on',j===k)});
+ document.getElementById('idle').style.opacity=0;
+ var c=CATS[k],d=new Date();
+ rc.className='rc';
+ rc.innerHTML='<div class="c"><h2>GLOBAL SOURCING</h2><div>SERVICES RECEIPT</div><div>'+d.toLocaleDateString('en-GB')+' &middot; KEY 0'+(k+1)+'</div></div><div class="dash"></div>'+
+  '<div class="c" style="font-weight:800">'+SH[k]+'</div><div class="dash"></div>'+
+  c.s.map(function(s,i){return '<div class="r"><span>'+String(i+1).padStart(2,'0')+'</span>'+s+'<em>&#10003;</em></div>'}).join('')+
+  '<div class="dash"></div><div class="t"><span>TOTAL</span><span>'+c.s.length+' SERVICES</span></div><div class="t" style="font-size:12px"><span>PRICE</span><span>ON WHATSAPP</span></div>'+
+  '<div class="bc"></div><div class="c thx">THANK YOU &middot; ASK ON WHATSAPP</div>';
+ void rc.offsetHeight; rc.classList.add('go'); requestAnimationFrame(function(){rc.classList.add('in')});
+ pb.classList.add('busy');clearTimeout(tm);tm=setTimeout(function(){pb.classList.remove('busy')},1500);
+}
+if(OPENQ!=null){rc.style.transition='none';print(+OPENQ);rc.classList.remove('go');rc.classList.add('in')}
+</script></body></html>
