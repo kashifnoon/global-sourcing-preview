@@ -73,7 +73,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--muted);outline-offs
 <div id="hint">Drag to turn &middot; click a card to see its services</div>
 <div id="cap"><span class="n" id="capN">CATEGORY 01 / 04</span><span class="m"><span id="capT">Amazon &amp; Noon Services</span></span></div>
 <p id="fallback">These cards need WebGL2. Please open the page in a current browser.</p>
-<script src="data.js?v=1797068534"></script>
+<script src="data.js?v=1797068628"></script>
 <script>
 (function(){
 const CATS=window.CATS, SHORT=['Amazon & Noon','Company Setup','VAT, Tax & Accounts','E-com & International'];
@@ -276,7 +276,7 @@ function frame(){
   if(ob){lift=lift*(1-P)+((ob.top-H/2)/ob.zoom)*P;dist=dist*(1-P)+(R+D/ob.zoom)*P;pan=((W/2-ob.cx)/ob.zoom)*P}
   eye=[pan,lift+Math.sin(p)*dist,Math.cos(p)*dist];VP=mul(persp(Math.PI/6,W/H,20,16000),look(eye,[pan,lift,0]));
   // hover lift
-  items.forEach((it,j)=>{const t=(j===hover&&!openSt)?1:0;it.hov+=(t-it.hov)*(1-Math.exp(-10*dt));it.up=10*S*it.hov;it.out=26*S*it.hov});
+  items.forEach((it,j)=>{const t=(j===hover&&!openSt)?1:0;it.hov+=(t-it.hov)*(1-Math.exp(-10*dt));const g=1+.16*it.hov;it.w=it.bw*S*g;it.h=it.bh*S*g;it.up=(10+.08*it.bh)*S*it.hov;it.out=70*S*it.hov});
   // draw
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(PAGE[0],PAGE[1],PAGE[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -308,7 +308,7 @@ function setCap(i){const it=items[i],n=document.getElementById('capN'),t=documen
   if(!RM){t.classList.remove('rise');void t.offsetWidth;t.classList.add('rise')}}
 // ---------- hit test ----------
 function hit(mx,my){let best=-1,bc=-2;
-  items.forEach((it,j)=>{if(it.roll>.5)return;const ca=Math.cos(it.ang);if(ca<.15)return;
+  items.forEach((it,j)=>{if(it.roll>.5)return;const ca=Math.cos(it.ang);if(ca<-.3)return;
     const pts=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>project(cardPt(it,it.rel,u,v)));
     let inside=true;for(let i=0;i<4;i++){const a=pts[i],b=pts[(i+1)%4];if((b.x-a.x)*(my-a.y)-(b.y-a.y)*(mx-a.x)<0){inside=false;break}}
     if(!inside){inside=true;for(let i=0;i<4;i++){const a=pts[i],b=pts[(i+1)%4];if((b.x-a.x)*(my-a.y)-(b.y-a.y)*(mx-a.x)>0){inside=false;break}}}
