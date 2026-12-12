@@ -74,14 +74,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--muted);outline-offs
 <section id="proj" inert>
  <div class="blk hd"><span class="ln"><span class="ey" id="pEy"></span></span><span class="ln"><span class="tt" id="pTt"></span></span><span class="ln"><span class="ds" id="pDs"></span></span></div>
  <div class="blk ls" id="pLs"></div>
- <div class="blk ft"><span class="ln"><span><a href="#" id="pWa">Ask on WhatsApp</a></span></span></div>
+ <div class="blk ft"><span class="ln"><span><a href="https://wa.me/923713310242?text=Hi" id="pWa" target="_blank" rel="noopener">Ask on WhatsApp</a></span></span></div>
 </section>
 <div id="brand"><h1>Global <i>Sourcing</i></h1><a class="bk2" href="../">&larr; Back<span class="lg">&nbsp;to site</span></a></div><button id="pBack2">&larr; Return to services</button>
-<div class="ctl"><button class="fv" id="fv" style="display:none">Front view</button><a class="wa" href="#">WhatsApp</a></div>
+<div class="ctl"><button class="fv" id="fv" style="display:none">Front view</button><a class="wa" href="https://wa.me/923713310242?text=Hi%21%20I%27d%20like%20to%20know%20about%20your%20services." target="_blank" rel="noopener">WhatsApp</a></div>
 <div id="hint">Drag to turn &middot; click a card to see its services</div>
 <div id="cap"><span class="n" id="capN">CATEGORY 01 / 04</span><span class="m"><span id="capT">Amazon &amp; Noon Services</span></span></div>
 <p id="fallback">These cards need WebGL2. Please open the page in a current browser.</p>
-<script src="data.js?v=1797070278"></script>
+<script src="data.js?v=1797072388"></script>
 <script>
 (function(){
 const CATS=window.CATS, SHORT=['Amazon & Noon','Company Setup','VAT, Tax & Accounts','E-com & International'];
@@ -367,7 +367,7 @@ function close(){if(!openSt||openSt.closing)return;const now=performance.now()/1
   proj.classList.remove('in','open');document.body.classList.remove('isopen');proj.setAttribute('inert','');cv.focus({preventScroll:true});capIdx=-1;lastInput=now}
 function fill(it){const c=CATS[it.k];
   document.getElementById('pEy').textContent=c.s.length+' services';
-  document.getElementById('pTt').textContent=c.name;document.getElementById('pDs').textContent=c.line;
+  document.getElementById('pTt').textContent=c.name;document.getElementById('pWa').href='https://wa.me/923713310242?text='+encodeURIComponent("Hi! I'd like to know about your "+c.name+".");document.getElementById('pDs').textContent=c.line;
   const ls=document.getElementById('pLs');ls.innerHTML='';
   const lines=[...document.querySelectorAll('#proj .hd .ln')];
   c.s.forEach((s,i)=>{const l=document.createElement('span');l.className='ln'+(it.t==='svc'&&it.i===i?' hi':'');l.innerHTML='<span><b>'+String(i+1).padStart(2,'0')+'</b>'+s+'</span>';ls.appendChild(l);lines.push(l)});
