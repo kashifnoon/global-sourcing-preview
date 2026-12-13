@@ -39,4 +39,6 @@
   sec.innerHTML=h;
   var p=document.getElementById("products");
   if(p&&p.parentNode) p.after(sec); else (document.querySelector("main")||document.body).appendChild(sec);
+  function place(){var q=document.getElementById("products");if(q&&q.nextElementSibling!==sec)q.after(sec)}
+  setTimeout(place,0);addEventListener("DOMContentLoaded",place);addEventListener("load",function(){place();setTimeout(place,800)});
 })();
