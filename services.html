@@ -67,7 +67,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--muted);outline-offs
  #proj .ft{bottom:20px;gap:16px}#proj .ft a{height:34px;padding:0 14px;font-size:11.5px}#proj .ft button{font-size:11.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-html.emb,html.emb body{background:#d0d4d4;overscroll-behavior:auto}.emb #brand h1,.emb #brand .bk2,.emb .ctl,.emb #hint,.emb #cap{display:none}.emb canvas#gl{touch-action:pan-y}.emb #pBack2{top:16px!important}
+html.emb,html.emb body{background:#d0d4d4;overscroll-behavior:auto}.emb #brand h1,.emb #brand .bk2,.emb .ctl,.emb #hint,.emb #cap{display:none}.emb canvas#gl{touch-action:pan-y}.emb #pBack2{top:16px!important}.emb #proj .blk{left:50%;right:4%}.emb #proj .hd{top:11%}.emb #proj .hd .tt{font-size:26px;line-height:31px}.emb #proj .ls{top:calc(11% + 118px);max-height:calc(89% - 118px - 84px);padding:8px 20px}.emb #proj .ls{column-gap:22px}.emb #proj .ls .ln>span{padding:5px 0;font-size:13.5px;line-height:18px}.emb #proj .ft{bottom:22px}@media (max-aspect-ratio:21/20){.emb #proj .blk{left:20px;right:20px}.emb #proj .hd{top:calc(104px + 34vh + 14px)}.emb #proj .hd .tt{font-size:21px;line-height:26px}.emb #proj .ls{top:calc(104px + 34vh + 92px);bottom:62px;max-height:none;padding:4px 16px}.emb #proj .ls .ln>span{padding:4px 0;font-size:12.5px;line-height:16px}.emb #proj .ft{bottom:16px}}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="A ring of service cards. Left and right arrows turn it, up and down tilt it, Enter opens the front card."></canvas>
 <div id="nums" aria-hidden="true"></div>
@@ -361,13 +361,14 @@ document.getElementById('pBack2').onclick=e=>{e.stopPropagation();close()};
 const proj=document.getElementById('proj');
 proj.addEventListener('click',e=>{if(e.target.closest('a'))return;if(openSt&&!openSt.closing&&performance.now()/1e3-openSt.t0>.35)close()});
 
-function open(j){if(openSt&&!openSt.closing)return;const now=performance.now()/1e3;
+function embFull(on){if(EMB)try{parent.postMessage({gsSvcFull:on},'*')}catch(_){}}
+function open(j){if(openSt&&!openSt.closing)return;const now=performance.now()/1e3;embFull(1);
   const fr=((Math.round(pos)%N)+N)%N;let d=j-fr;if(d>N/2)d-=N;if(d<-N/2)d+=N;target=Math.round(pos)+d;goal=target;stiff=30;cam.p.t=0;
   const ranks=[];items.map((it,i)=>[i,Math.abs(wrapC(centers[i]-centers[j]))]).filter(a=>a[0]!==j).sort((a,b)=>a[1]-b[1]).forEach((a,r)=>ranks[a[0]]=r+1);ranks[j]=0;
   openSt={i:j,t0:now,closing:false,ranks,v0:veil};hover=-1;fill(items[j]);
   proj.removeAttribute('inert');proj.classList.add('open');document.body.classList.add('isopen');setTimeout(()=>{if(openSt&&!openSt.closing)proj.classList.add('in')},RM?0:420);
   document.getElementById('hint').style.opacity=0}
-function close(){if(!openSt||openSt.closing)return;const now=performance.now()/1e3;
+function close(){if(!openSt||openSt.closing)return;const now=performance.now()/1e3;embFull(0);
   openSt.closing=true;openSt.tc0=now;openSt.P0=RM?1:eOpen((now-openSt.t0)/1.0);openSt.roll0=items.map(x=>x.roll);
   proj.classList.remove('in','open');document.body.classList.remove('isopen');proj.setAttribute('inert','');cv.focus({preventScroll:true});capIdx=-1;lastInput=now}
 function fill(it){const c=CATS[it.k];
