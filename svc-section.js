@@ -5,13 +5,13 @@
   var C=window.CATS||[]; if(!C.length) return;
   var css=document.createElement("style");
   css.textContent=
-  "#services{position:relative;padding:72px 0 88px}"+
+  "#services{position:relative;padding:84px 0 24px;min-height:100vh;box-sizing:border-box}"+
   "#services .sv-in{max-width:1240px;margin:0 auto;padding:0 24px}"+
   "#services .sv-eye{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.7);font:500 13px/1 inherit;color:#1a2420}"+
   "#services .sv-eye:before{content:'';width:7px;height:7px;border-radius:50%;background:#22c55e}"+
-  "#services h2{font-size:clamp(28px,4.4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:16px 0 8px;color:#0d1210}"+
-  "#services .sv-sub{color:#4a5550;font-size:16px;margin:0 0 10px}"+
-  "#services .sv-ring{position:relative;width:100%;height:min(82vh,740px);-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}"+
+  "#services h2{font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.03em;line-height:1.08;margin:10px 0 4px;color:#0d1210}"+
+  "#services .sv-sub{color:#4a5550;font-size:15px;margin:0}"+
+  "#services .sv-ring{position:relative;width:100%;height:calc(100vh - 190px);min-height:420px;-webkit-mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}"+
   "#services .sv-ring iframe{display:block;width:100%;height:100%;border:0;background:transparent}"+
   "#services .sv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}"+
   "#services .sv-card{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#0f1714;color:#fff;text-decoration:none;box-shadow:0 18px 40px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.2,.9,.3,1),box-shadow .35s}"+
@@ -31,7 +31,7 @@
   "#services .sv-go em{font-style:normal;width:34px;height:34px;border-radius:50%;background:#fff;color:#0d1210;display:grid;place-items:center;transition:transform .3s}"+
   "#services .sv-card:hover .sv-go em{transform:translateX(4px)}"+
   "@media (max-width:1000px){#services .sv-grid{grid-template-columns:repeat(2,1fr)}}"+
-  "@media (max-width:560px){#services .sv-ring{height:100vh;height:100svh;max-height:880px}#services{padding:52px 0 40px}#services .sv-grid{grid-template-columns:1fr;gap:14px}#services .sv-top{height:96px}#services .sv-lg{width:46px;height:46px}}";
+  "@media (max-width:560px){#services .sv-ring{height:calc(100svh - 240px);min-height:520px}#services{padding:84px 0 16px}#services .sv-grid{grid-template-columns:1fr;gap:14px}#services .sv-top{height:96px}#services .sv-lg{width:46px;height:46px}}";
   document.head.appendChild(css);
   var sec=document.createElement("section"); sec.id="services"; sec.setAttribute("aria-label","Our services");
   var h='<div class="sv-in"><span class="sv-eye">Our services</span><h2>We also run your business.</h2><p class="sv-sub">47 services in 4 areas. Drag to turn, click a card to see everything inside.</p></div>'+
