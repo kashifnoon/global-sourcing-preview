@@ -267,7 +267,9 @@ function project(P){const x=VP[0]*P[0]+VP[4]*P[1]+VP[8]*P[2]+VP[12],y=VP[1]*P[0]
   const yy=y-shiftN*w;return{x:(x/w+1)/2*W,y:(1-yy/w)/2*H,w}}
 function cardPt(it,rel,u,v){const L=Math.pow(v,1.7),Y=-it.h*v+it.hem*v*v+it.up;const c=curvePt(rel,Y,kCur),fa=kCur*rel*.28,dx=(u-.5)*it.w+it.dsw*L,o=it.dfl*L+it.out;
   return[c.P[0]+Math.cos(fa)*dx+Math.sin(fa)*o,c.P[1],c.P[2]-Math.sin(fa)*dx+Math.cos(fa)*o]}
-function frame(){
+let svcVis=true,svcWait=false;
+addEventListener('message',e=>{if(e.data&&e.data.gsSvcVis!=null){svcVis=!!e.data.gsSvcVis;if(svcVis&&svcWait){svcWait=false;lastT=performance.now()/1e3;requestAnimationFrame(frame)}}});
+function frame(){if(EMB&&!svcVis){svcWait=true;return}
   const now=performance.now()/1e3;let dt=cl(now-lastT,1/240,1/30);lastT=now;
   step(dt/2,now);step(dt/2,now);
   // open progress

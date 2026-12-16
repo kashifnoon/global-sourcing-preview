@@ -67,6 +67,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--muted);outline-offs
  #proj .ft{bottom:20px;gap:16px}#proj .ft a{height:34px;padding:0 14px;font-size:11.5px}#proj .ft button{font-size:11.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+html.emb,html.emb body{background:#d0d4d4;overscroll-behavior:auto}.emb #brand h1,.emb #brand .bk2,.emb .ctl,.emb #hint,.emb #cap{display:none}.emb canvas#gl{touch-action:pan-y}.emb #pBack2{top:16px!important}.emb #proj .blk{left:50%;right:4%}.emb #proj .hd{top:11%}.emb #proj .hd .tt{font-size:26px;line-height:31px}.emb #proj .ls{top:calc(11% + 118px);max-height:calc(89% - 118px - 84px);padding:8px 20px}.emb #proj .ls{column-gap:22px}.emb #proj .ls .ln>span{padding:5px 0;font-size:13.5px;line-height:18px}.emb #proj .ft{bottom:22px}@media (max-aspect-ratio:21/20){.emb #proj .blk{left:20px;right:20px}.emb #proj .hd{top:calc(104px + 34vh + 14px)}.emb #proj .hd .tt{font-size:21px;line-height:26px}.emb #proj .ls{top:calc(104px + 34vh + 92px);bottom:62px;max-height:none;padding:4px 16px}.emb #proj .ls .ln>span{padding:4px 0;font-size:12.5px;line-height:16px}.emb #proj .ft{bottom:16px}}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="A ring of service cards. Left and right arrows turn it, up and down tilt it, Enter opens the front card."></canvas>
 <div id="nums" aria-hidden="true"></div>
@@ -76,17 +77,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--muted);outline-offs
  <div class="blk ls" id="pLs"></div>
  <div class="blk ft"><span class="ln"><span><a href="https://wa.me/923713310242?text=Hi" id="pWa" target="_blank" rel="noopener">Ask on WhatsApp</a></span></span></div>
 </section>
-<div id="brand"><h1>Global <i>Sourcing</i></h1><a class="bk2" href="../">&larr; Back<span class="lg">&nbsp;to site</span></a></div><button id="pBack2">&larr; Return to services</button>
+<div id="brand"><h1>Global <i>Sourcing</i></h1><a class="bk2" href="./">&larr; Back<span class="lg">&nbsp;to site</span></a></div><button id="pBack2">&larr; Return to services</button>
 <div class="ctl"><button class="fv" id="fv" style="display:none">Front view</button><a class="wa" href="https://wa.me/923713310242?text=Hi%21%20I%27d%20like%20to%20know%20about%20your%20services." target="_blank" rel="noopener">WhatsApp</a></div>
 <div id="hint">Drag to turn &middot; click a card to see its services</div>
 <div id="cap"><span class="n" id="capN">CATEGORY 01 / 04</span><span class="m"><span id="capT">Amazon &amp; Noon Services</span></span></div>
 <p id="fallback">These cards need WebGL2. Please open the page in a current browser.</p>
-<script src="data.js?v=1797072388"></script>
+<script src="svc-data.js?v=1797072388"></script>
 <script>
 (function(){
 const CATS=window.CATS, SHORT=['Amazon & Noon','Company Setup','VAT, Tax & Accounts','E-com & International'];
 const ACC=['#2f86ff','#38bdf8','#7c8cff','#22c3a6'];
-const PAGE=[0xf3/255,0xf8/255,0xff/255], DOT='#c6d8f2';
+const EMB=/[?&]embed=1/.test(location.search);if(EMB)document.documentElement.classList.add('emb');
+const PAGE=EMB?[0xd0/255,0xd4/255,0xd4/255]:[0xf3/255,0xf8/255,0xff/255], DOT=EMB?'#b4bbbb':'#c6d8f2';
 const BASEP=12*Math.PI/180;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ---------- items ----------
 const items=[];
@@ -199,6 +201,7 @@ function layout(){
   W=innerWidth;H=innerHeight;DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
   tier=W/H<=1.05?'tall':(H<=520||W<=860?'short':'wide');
   S=tier==='tall'?Math.min(.46*H/504,W/430):Math.min(W/1180,Math.min(.56*H,Math.max(560,.315*W))/504);
+  if(EMB)S=tier==='tall'?S*1.05:Math.min(S*1.4,.74*H/504,W/900);
   H0=504*S;U=Math.max(S,.68);let run=0;
   const Rw=tier==='tall'?Math.max(.46*W,1.15*300*S):Math.min(.25*W,420*S);
   items.forEach((it,i)=>{it.w=it.bw*S;it.h=it.bh*S;centers[i]=i*2*Math.PI*Rw/N});run=2*Math.PI*Rw;
@@ -264,7 +267,9 @@ function project(P){const x=VP[0]*P[0]+VP[4]*P[1]+VP[8]*P[2]+VP[12],y=VP[1]*P[0]
   const yy=y-shiftN*w;return{x:(x/w+1)/2*W,y:(1-yy/w)/2*H,w}}
 function cardPt(it,rel,u,v){const L=Math.pow(v,1.7),Y=-it.h*v+it.hem*v*v+it.up;const c=curvePt(rel,Y,kCur),fa=kCur*rel*.28,dx=(u-.5)*it.w+it.dsw*L,o=it.dfl*L+it.out;
   return[c.P[0]+Math.cos(fa)*dx+Math.sin(fa)*o,c.P[1],c.P[2]-Math.sin(fa)*dx+Math.cos(fa)*o]}
-function frame(){
+let svcVis=true,svcWait=false;
+addEventListener('message',e=>{if(e.data&&e.data.gsSvcVis!=null){svcVis=!!e.data.gsSvcVis;if(svcVis&&svcWait){svcWait=false;lastT=performance.now()/1e3;requestAnimationFrame(frame)}}});
+function frame(){if(EMB&&!svcVis){svcWait=true;return}
   const now=performance.now()/1e3;let dt=cl(now-lastT,1/240,1/30);lastT=now;
   step(dt/2,now);step(dt/2,now);
   // open progress
@@ -323,11 +328,13 @@ function hit(mx,my){let best=-1,bc=-2;
     if(inside&&ca>bc){bc=ca;best=j}});return best}
 // ---------- input ----------
 let drag=null;
-cv.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const now=performance.now()/1e3;
+cv.addEventListener('wheel',e=>{if(e.ctrlKey)return;if(EMB&&(openSt||Math.abs(e.deltaY)>=Math.abs(e.deltaX))){e.preventDefault();fwd(e);return}e.preventDefault();const now=performance.now()/1e3;
   if(openSt&&!openSt.closing){close();wheelBlock=now+.9;return}if(now<wheelBlock){wheelBlock=Math.max(wheelBlock,now+.25);return}
   if(now-lastWheel>.5&&now-lastInput>3)target=Math.round(pos);
   const m=e.deltaMode===1?33:e.deltaMode===2?H:1;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;target+=d*m/distNext(target);stiff=30;lastWheel=now;lastInput=now},{passive:false});
 let wheelBlock=0;
+function fwd(e){try{const P=parent,m=e.deltaMode===1?33:e.deltaMode===2?H:1;if(P.__lenis)P.dispatchEvent(new P.WheelEvent('wheel',{deltaX:0,deltaY:e.deltaY*m,deltaMode:0,bubbles:true,cancelable:true}));else P.scrollBy(0,e.deltaY*m)}catch(_){}}
+if(EMB)document.addEventListener('wheel',e=>{if(e.target!==cv&&!(e.target.closest&&e.target.closest('#proj .ls'))){e.preventDefault();fwd(e)}},{passive:false});
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drag={x0:e.clientX,y0:e.clientY,t0:target,p0:cam.p.t,live:false,hs:[[e.clientX,performance.now()/1e3]]}});
 cv.addEventListener('pointermove',e=>{const now=performance.now()/1e3;
   if(!drag){if(e.pointerType==='mouse'&&!openSt){hover=hit(e.clientX,e.clientY);cv.classList.toggle('hot',hover>=0)}return}
@@ -356,13 +363,14 @@ document.getElementById('pBack2').onclick=e=>{e.stopPropagation();close()};
 const proj=document.getElementById('proj');
 proj.addEventListener('click',e=>{if(e.target.closest('a'))return;if(openSt&&!openSt.closing&&performance.now()/1e3-openSt.t0>.35)close()});
 
-function open(j){if(openSt&&!openSt.closing)return;const now=performance.now()/1e3;
+function embFull(on){if(EMB)try{parent.postMessage({gsSvcFull:on},'*')}catch(_){}}
+function open(j){if(openSt&&!openSt.closing)return;const now=performance.now()/1e3;embFull(1);
   const fr=((Math.round(pos)%N)+N)%N;let d=j-fr;if(d>N/2)d-=N;if(d<-N/2)d+=N;target=Math.round(pos)+d;goal=target;stiff=30;cam.p.t=0;
   const ranks=[];items.map((it,i)=>[i,Math.abs(wrapC(centers[i]-centers[j]))]).filter(a=>a[0]!==j).sort((a,b)=>a[1]-b[1]).forEach((a,r)=>ranks[a[0]]=r+1);ranks[j]=0;
   openSt={i:j,t0:now,closing:false,ranks,v0:veil};hover=-1;fill(items[j]);
   proj.removeAttribute('inert');proj.classList.add('open');document.body.classList.add('isopen');setTimeout(()=>{if(openSt&&!openSt.closing)proj.classList.add('in')},RM?0:420);
   document.getElementById('hint').style.opacity=0}
-function close(){if(!openSt||openSt.closing)return;const now=performance.now()/1e3;
+function close(){if(!openSt||openSt.closing)return;const now=performance.now()/1e3;embFull(0);
   openSt.closing=true;openSt.tc0=now;openSt.P0=RM?1:eOpen((now-openSt.t0)/1.0);openSt.roll0=items.map(x=>x.roll);
   proj.classList.remove('in','open');document.body.classList.remove('isopen');proj.setAttribute('inert','');cv.focus({preventScroll:true});capIdx=-1;lastInput=now}
 function fill(it){const c=CATS[it.k];

@@ -29,16 +29,16 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* ---------- atmosphere: slow aurora + film grain behind everything ---------- */
 .p-aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:
   radial-gradient(120% 80% at 50% 120%,var(--floor) 0%,transparent 60%),var(--bg)}
-.p-aura i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
-.p-aura i:nth-child(1){width:60vmax;height:60vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle,var(--a1),transparent 65%);animation:p-drift1 26s var(--e) infinite alternate}
-.p-aura i:nth-child(2){width:50vmax;height:50vmax;right:-16vmax;top:20vh;background:radial-gradient(circle,var(--a2),transparent 65%);animation:p-drift2 32s var(--e) infinite alternate}
-.p-aura i:nth-child(3){width:46vmax;height:46vmax;left:30vw;bottom:-26vmax;background:radial-gradient(circle,var(--a3),transparent 65%);animation:p-drift3 38s var(--e) infinite alternate}
+.p-aura i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;}
+.p-aura i:nth-child(1){width:60vmax;height:60vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle,var(--a1),transparent 65%);}
+.p-aura i:nth-child(2){width:50vmax;height:50vmax;right:-16vmax;top:20vh;background:radial-gradient(circle,var(--a2),transparent 65%);}
+.p-aura i:nth-child(3){width:46vmax;height:46vmax;left:30vw;bottom:-26vmax;background:radial-gradient(circle,var(--a3),transparent 65%);}
 @keyframes p-drift1{to{transform:translate3d(14vmax,10vmax,0) scale(1.15)}}
 @keyframes p-drift2{to{transform:translate3d(-12vmax,-8vmax,0) scale(.9)}}
 @keyframes p-drift3{to{transform:translate3d(-10vmax,-6vmax,0) scale(1.1)}}
 .p-grain{position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation:p-grain 1.2s steps(4) infinite}
+  display:none}
 @keyframes p-grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
 
 /* sections let the atmosphere through */
@@ -53,7 +53,7 @@ html body #process .x-stage::after{background:linear-gradient(to top right,rgba(
 .gl{background-color:rgba(var(--tint),.34)!important;
   background-image:radial-gradient(220px circle at var(--mx,50%) var(--my,-60%),rgba(255,255,255,.16),transparent 70%),var(--glass)!important;
   border:1px solid var(--line)!important;box-shadow:var(--glass-sh)!important;
-  -webkit-backdrop-filter:blur(22px) saturate(170%)!important;backdrop-filter:blur(22px) saturate(170%)!important;color:var(--ink)}
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;color:var(--ink)}
 .gl-hi{border-color:var(--line-2)!important}
 
 /* ---------- glossy primary buttons with a light sweep ---------- */
@@ -438,67 +438,5 @@ html[data-theme=light] .gl{background-image:radial-gradient(220px circle at var(
   else apply();
 })();
 
-/* ===== water float: the page drifts like it sits on water, and ripples with scroll speed ===== */
-(function () {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (matchMedia("(pointer: coarse)").matches || innerWidth < 760) return; /* phones: no float loop, keeps scroll smooth */
-  var SEL = ".x-hero__copy,#process canvas,#process .x-copy,#categories .head,#gl,#products h2,#products .x-pills,#products .x-it,#contact,#ad .x-ad,#call .k,#call .num,#call .acts,.x-foot";
-  var els = [], hov = [], last = null, v = 0, run = 0, mx = -9999, my = -9999;
-  var HOV = "#process .x-copy li,#products .x-pill,.p-eye,.p-gloss,.x-foot nav a,.x-links a,#call .k,.x-soc a,.x-ib";
-  addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") { mx = e.clientX; my = e.clientY; } }, { passive: true });
-  document.addEventListener("pointerleave", function () { mx = my = -9999; });
-  /* hover: the thing under the mouse rises a little and waves like a flag */
-  function lift(e, r, t, big) {
-    var inside = mx >= r.left && mx <= r.right && my >= r.top && my <= r.bottom;
-    var h = e.__h || 0; h += ((inside ? 1 : 0) - h) * 0.12; e.__h = h;
-    if (h < 0.002) return { y: 0, r: 0, s: e.__h2 ? (e.__h2 = 0, 1) : 0 };
-    e.__h2 = 1;
-    var small = r.height < 260 && r.width < 700, k = small ? 1 : 0.4;
-    var px = (mx - r.left) / Math.max(1, r.width) - 0.5;
-    return { y: -(small ? 9 : 6) * h, r: h * k * (Math.sin(t * 3.1 + px * 5) * 1.1 + px * 0.6), s: 1 + (small ? 0.035 : 0.012) * h };
-  }
-  function collect() { els = [].slice.call(document.querySelectorAll(SEL)); hov = [].slice.call(document.querySelectorAll(HOV)).filter(function (x) { return els.indexOf(x) < 0; });
-    document.documentElement.classList.add("gs-hov"); }
-  function y0() { return window.__lenis ? window.__lenis.scroll : (window.scrollY || 0); }
-  function tick(now) {
-    var y = y0(); if (last === null) last = y;
-    var d = y - last; last = y;
-    v += (Math.max(-60, Math.min(60, d)) - v) * 0.08;
-    var t = now / 1000, H = innerHeight, W = innerWidth;
-    for (var i = 0; i < els.length; i++) {
-      var e = els[i], r = e.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > H + 100) continue;
-      var cy = (r.top + r.height / 2) / H, cx = (r.left + r.width / 2) / W;
-      var big = r.height > H * 0.6 ? 0.35 : 1;
-      var idle = Math.sin(t * 0.9 + cy * 3 + cx * 4) * 5 * big;
-      var wave = v * 0.9 * Math.sin(cx * Math.PI * 2 + cy * 2.4 + t * 1.6) * big;
-      var tilt = (v * 0.018 * Math.cos(cx * Math.PI * 2 + t)) * big;
-      var hv = lift(e, r, t, big);
-      e.style.translate = "0 " + (idle + wave + hv.y).toFixed(2) + "px";
-      e.style.rotate = (tilt + hv.r).toFixed(3) + "deg";
-      if (hv.s) e.style.scale = hv.s.toFixed(4);
-    }
-    for (var j = 0; j < hov.length; j++) {
-      var q = hov[j], rq = q.getBoundingClientRect();
-      if (rq.bottom < -50 || rq.top > H + 50) continue;
-      var hq = lift(q, rq, t, 1);
-      q.style.translate = "0 " + hq.y.toFixed(2) + "px"; q.style.rotate = hq.r.toFixed(3) + "deg"; q.style.scale = (hq.s || 1).toFixed(4);
-    }
-    requestAnimationFrame(tick);
-  }
-  function start() { collect(); setTimeout(collect, 2500); requestAnimationFrame(tick); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
-})();
+/* water float + flag wave removed for speed (2026-12-16) */
 
-/* ===== flag wave on hovered product photos (SVG ripple filter) ===== */
-(function () {
-  var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.setAttribute("aria-hidden", "true"); svg.style.position = "absolute";
-  svg.innerHTML = '<filter id="gsWave" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.022" numOctaves="1" seed="3" result="n"><animate attributeName="baseFrequency" dur="5s" values="0.006 0.022;0.009 0.03;0.006 0.022" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>';
-  /* animated SVG wave filter removed: crashed GPU on some PCs */
-  var st = document.createElement("style");
-  st.textContent = "html.gs-hov body #products .x-it .x-tilt img{transition:filter .4s ease}" +
-    "html[data-theme=light].gs-hov body #products .x-it:hover .x-tilt img{filter:drop-shadow(0 1px 1.5px rgba(10,20,15,.3)) drop-shadow(0 22px 20px rgba(10,20,15,.24)) drop-shadow(0 50px 40px rgba(10,20,15,.28)) brightness(1.05)!important}" +
-    "html.gs-hov body .p-gloss,html.gs-hov body #process .x-copy li{will-change:translate}";
-  document.head.appendChild(st);
-})();

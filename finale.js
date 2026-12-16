@@ -121,10 +121,10 @@ document.addEventListener("DOMContentLoaded", function () {
   var anchor = document.getElementById("products");
   var main = document.querySelector("main") || document.body;
   if (anchor && anchor.parentNode) {
-    anchor.after(contact, ad);
+    anchor.after(contact);
   } else {
     main.appendChild(contact);
-    main.appendChild(ad);
+    /* ad slot removed */
   }
 
   // C) Footer

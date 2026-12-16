@@ -187,7 +187,7 @@ window.GSCard = window.GSCard || {
     var order = [];
     for (var s = 8; s >= 1; s = s / 2 | 0) {
       for (var i = 0; i < N; i += s) if (order.indexOf(i) < 0) order.push(i);
-      if (s === 1) break; if (s === 2 && innerWidth < 760) break; /* phones: half the frames = half the data */
+      if (s === 1) break; if (s === 2) break; /* phones: half the frames = half the data */
     }
     order.push(N - 1);
     var q = 0;

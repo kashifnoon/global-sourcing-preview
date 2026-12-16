@@ -42,6 +42,7 @@
   if(p&&p.parentNode) p.after(sec); else (document.querySelector("main")||document.body).appendChild(sec);
   var ring=sec.querySelector(".sv-ring");
   addEventListener("message",function(e){if(!e.data||e.data.gsSvcFull==null)return;var on=!!e.data.gsSvcFull;ring.classList.toggle("full",on);document.documentElement.style.overflow=on?"hidden":"";var L=window.__lenis;if(L){on?L.stop():L.start()}});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(es){var f=sec.querySelector("iframe");if(f&&f.contentWindow)f.contentWindow.postMessage({gsSvcVis:es[0].isIntersecting},"*")},{rootMargin:"200px"}).observe(ring);
   function place(){var q=document.getElementById("products");if(q&&q.nextElementSibling!==sec)q.after(sec)}
   setTimeout(place,0);addEventListener("DOMContentLoaded",place);addEventListener("load",function(){place();setTimeout(place,800)});
 })();
